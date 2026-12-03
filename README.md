@@ -38,7 +38,8 @@ Die nachfolgende Grafik aus dem [Sunny Portal](https://www.sunnyportal.com/) zei
 
 ## Anforderungen
 
-Der *Smart Appliance Enabler* wurde in **Java** implementiert und läuft grundsätzlich auf jedem Gerät, für das eine Java Runtime mit Version >= 25 (*Smart Appliance Enabler* bis Version 2.5.x benötigt Java Runtime mit Version>=11) existiert. Neben dem compilierten Code werden diverse Scripts bereitgestellt, in denen von **Linux** als Betriebssystem ausgegangen wird. Falls Geräte über [GPIO](https://www.itwissen.info/GPIO-general-purpose-input-output.html) angebunden werden sollen, benötigt der *Smart Appliance Enabler* einen [**Raspberry Pi**](doc/Raspberry_DE.md) als Hardware. 
+Der *Smart Appliance Enabler* läuft grundsätzlich auf jedem Gerät mit **64-bit CPU** (*Smart Appliance Enabler* bis Version 2.5.x benötigt nur eine 32-bit CPU), für das eine **Java Runtime mit Version >= 25** existiert (*Smart Appliance Enabler* bis Version 2.5.x benötigt nur eine Java Runtime mit Version>=11). 
+Neben dem compilierten Code werden diverse Scripts bereitgestellt, in denen von **Linux** als Betriebssystem ausgegangen wird. Falls Geräte über [GPIO](https://www.itwissen.info/GPIO-general-purpose-input-output.html) angebunden werden sollen, benötigt der *Smart Appliance Enabler* einen [**Raspberry Pi**](doc/Raspberry_DE.md) als Hardware. 
 
 ## Stromzähler
 
@@ -48,7 +49,7 @@ Aktuell unterstützt der *Smart Appliance Enabler* folgende Möglichkeiten, den 
 |------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | GPIO       | [S0-Zähler](doc/S0Meter_DE.md)                                                                                                                                                                                                                       |
 | Modbus     | [Modbus Zähler](doc/ModbusMeter_DE.md)                                                                                                                                                                                                               |
-| HTTP       | [HTTP Zähler](doc/HttpMeter_DE.md) allgemein<ul></ul>kompatible Produkte<ul><li>[Shelly Plug/3EM/4PM/Plus 1PM](doc/Shelly_DE.md)</li><li>[Edimax SP-2101W](doc/EdimaxSP2101W_DE.md)</li></ul>alle Produkte mit [Tasmota](doc/Tasmota_DE.md)-Firmware |
+| HTTP       | [HTTP Zähler](doc/HttpMeter_DE.md) allgemein<ul></ul>kompatible Produkte<ul><li>[Shelly Plug/3EM/4PM/Plus 1PM](doc/Shelly_DE.md)</li></ul>alle Produkte mit [Tasmota](doc/Tasmota_DE.md)-Firmware |
 | MQTT       | [MQTT-Zähler](doc/MqttMeter_DE.md)                                                                                                                                                                                                                 |
 
 [Details zu diesen Zählern und weiteren Software-basierten Zählern (z.B. Master/Slave)](doc/Meter_DE.md)
@@ -61,7 +62,7 @@ Zum Ein-/Ausschalten eines Gerätes unterstützt der *Smart Appliance Enabler* d
 |------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | GPIO       | [GPIO Schalter](doc/GPIOSwitch_DE.md)<br>[Stufenschalter](doc/LevelSwitch_DE.md)<br>[PWM-Schalter](doc/PwmSwitch_DE.md)                                                                                                                                                                                                           |
 | Modbus     | [Modbus Schalter](doc/ModbusSwitch_DE.md)<br>[Modbus-basierte Stufenschalter](doc/LevelSwitch_DE.md)<br><br>[Wallboxen](doc/EVCharger_DE.md)                                                                                                                                                                                      |
-| HTTP       | [HTTP Schalter](doc/HttpSwitch_DE.md)<br>[HTTP-basierte Stufenschalter](doc/LevelSwitch_DE.md)<ul></ul>kompatible Produkte<ul><li>[Shelly Plug/4PM](doc/Shelly_DE.md)</li><li>[Edimax SP-2101W](doc/EdimaxSP2101W_DE.md)</li></ul>alle Produkte mit [Tasmota](doc/Tasmota_DE.md)-Firmware<ul></ul>[Wallboxen](doc/EVCharger_DE.md) |
+| HTTP       | [HTTP Schalter](doc/HttpSwitch_DE.md)<br>[HTTP-basierte Stufenschalter](doc/LevelSwitch_DE.md)<ul></ul>kompatible Produkte<ul><li>[Shelly Plug/4PM](doc/Shelly_DE.md)</li></ul>alle Produkte mit [Tasmota](doc/Tasmota_DE.md)-Firmware<ul></ul>[Wallboxen](doc/EVCharger_DE.md) |
 | MQTT       | [MQTT Schalter](doc/MqttSwitch_DE.md)<br>[MQTT-basierte Stufenschalter](doc/LevelSwitch_DE.md)                                                                                                                                                                                       |                                                                                                                                                                                                           |
 
 [Details zu diesen Schaltern und weiteren Software-basierten Schalten (z.B. Anlaufstromerkennung, Unterstützung der SG-Ready-Funktion von Wärmepumpen )](doc/Control_DE.md)
