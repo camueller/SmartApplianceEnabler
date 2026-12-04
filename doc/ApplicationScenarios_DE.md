@@ -2,6 +2,11 @@
 
 Der *Smart Appliance Enabler* ist für einige Einsatzzwecke "Out-of-the-box" geeignet. Viel interessanter sind aber oft Anwendungsszenarien, an die bei der Entwicklung des *Smart Appliance Enabler* gar nicht gedacht wurde, die ihr aber damit umgesetzt habt. Es wäre doch schön, wenn **andere auch von Euren Ideen profitieren** würden oder vielleicht sogar dazu beitragen könnten, sie noch besser zu machen.
 
+## Steuerung jeder Wärmepumpe mit stündlich dynamischem Stromtarif 
+Zu diesem Thema habe ich ein Youtube-Video erstellt.
+
+[![Video Steuerung jeder Wärmepumpe mit stündlich dynamischem Stromtarif](https://img.youtube.com/vi/rIfCkL22Q14/0.jpg)](https://www.youtube.com/watch?v=rIfCkL22Q14)
+
 ## Änderung der Solltemperatur mittels Servo zur Nutzung von Überschussenergie
 
 Von [Johannes78](https://www.photovoltaikforum.com/core/user/123174-johannes78/):
