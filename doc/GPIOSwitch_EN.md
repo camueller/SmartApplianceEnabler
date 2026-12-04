@@ -7,14 +7,14 @@ Configuring a GPIO switch involves specifying the GPIO port number and whether t
 ![GPIO Switch](../pics/fe/GPIOSwitch_EN.png)
 
 ## Log
-If a device (in this case, `F-00000001-000000000001-00`) is toggled via a GPIO-based switch, the switching command can be viewed in the [log](Logging_DE.md) using the following command:
+If a device (in this case, `F-00000001-000000000001-00`) is toggled via a GPIO-based switch, the switching command can be viewed in the [log](Logging_EN.md) using the following command:
 
 ```bash
 $ grep "c.Switch" /tmp/rolling-2026-11-07.log | grep F-00000001-000000000001-00
 2026-11-07 07:39:33,658 INFO [MQTT Call: F-00000001-000000000001-00-Switch-1] d.a.s.c.Switch [Switch.java:153] F-00000001-000000000001-00: Switching on GPIO 21
 ```
 
-*Webmin*: In [View Logfile](Logging_DE.md#user-content-webmin-logs), enter `c.Switch` in the field labeled `Only show lines with text` and click Refresh.
+*Webmin*: In [View Logfile](Logging_EN.md#user-content-webmin-logs), enter `c.Switch` in the field labeled `Only show lines with text` and click Refresh.
 
 The status of the corresponding GPIO pin can be checked as follows:
 

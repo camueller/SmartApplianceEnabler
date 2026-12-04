@@ -20,9 +20,9 @@ Linux raspi3 4.19.75-v7+ #1270 SMP Tue Sep 24 18:45:11 BST 2019 armv7l GNU/Linux
 ### Raspberry Pi OS
 Among the [Raspberry Pi OS](https://www.raspberrypi.org/software) images, the **Lite version** is sufficient, allowing you to use a *4GB SD card*.
 
-_**For Smart Appliancer Enabler versions up to and including 1.4, the following applies:**_ You must use Raspberry Pi OS **Stretch** (Raspberry Pi OS **Buster** or newer is not suitable!!!). Download: https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/
+_**For Smart Appliancer Enabler from version 2.6.x, the following applies:**_ At least Raspberry Pi OS **Trixie** in the **64-bit** variant is required. If no access to GPIO is required, the 32-bit variant may also be sufficient (untested!).
 
-_**For Smart Appliancer Enabler versions 1.5 and later, the following applies:**_ At least Raspberry Pi OS **Buster** is required. However, Raspberry Pi OS **Trixie** should currently be avoided, as it does not include the `pigpiod` package, which is necessary for accessing the GPIO pins. Furthermore, it does not contain a tested Java version (OpenJDK 11/17).
+_**For Smart Appliancer Enabler up to version 2.5.x, the following applies:**_ At least Raspberry Pi OS **Buster** is required. However, Raspberry Pi OS **Trixie** should currently not be used, as it does not include the `pigpiod` package, which is required for accessing the GPIO pins.
 
 The [Raspberry Pi Imager](https://www.raspberrypi.org/software) is suitable for writing the image to an SD card. Alternatively, you can use the following command to write the image to an SD card under Linux:
 ```console
@@ -192,50 +192,15 @@ pi@raspberrypi ~ $ sudo cp /usr/share/zoneinfo/Europe/Berlin /etc/localtime
 ## Install Java
 The following command is required to install Java:
 ```console
-pi@raspberrypi:~ $ sudo apt install openjdk-11-jre-headless
+pi@raspberrypi:~ $ sudo apt install openjdk-25-jre-headless
 ```
 
 The successful installation can be checked with the following command:
 ```console
 pi@raspberrypi:~ $ java -version
-openjdk version "11.0.5" 2019-10-15
-OpenJDK Runtime Environment (build 11.0.5+10-post-Raspbian-1deb10u1)
-OpenJDK Server VM (build 11.0.5+10-post-Raspbian-1deb10u1, mixed mode)
-```
-#### Notes on Raspberry Pi Zero
-**The following information comes from users running the *Smart Appliance Enabler* on a Raspberry Pi Zero. This platform is not officially supported, so please do not expect support if you have any problems.**
-
-Unfortunately, OpenJDK 11 is not compatible with ARMv6 and ARMv7. There is the possibility to install an alternative via "Zulu Build for OpenJDK" from Azul.
-To do this, first create a directory and then determine the architecture (soft float (armsf) or hard float (armhf)) of the OS:
-```console
-pi@raspberrypi:~ $ sudo mkdir /opt/jdk
-pi@raspberrypi:~ $ cd /opt/jdk
-pi@raspberrypi:~ $ dpkg --print-architecture
-```
-On the Azul [download page](https://www.azul.com/downloads/zulu-community/?version=java-11-lts&package=jdk) copy the download link of the current version for the appropriate architecture (armsf or armhf). Then download, unpack, clean up and link:
-```console
-pi@raspberrypi:~ $ sudo wget https://cdn.azul.com/zulu-embedded/bin/zulu11.41.75-ca-jdk11.0.8-linux_aarch32hf.tar.gz
-pi@raspberrypi:~ $ sudo tar -xzvf zulu11.41.75-ca-jdk11.0.8-linux_aarch32hf.tar.gz
-pi@raspberrypi:~ $ sudo rm *.tar.gz
-pi@raspberrypi:~ $ sudo update-alternatives --install /usr/bin/java java /opt/jdk/zulu11.41.75-ca-jdk11.0.8-linux_aarch32hf/bin/java 1
-pi@raspberrypi:~ $ sudo update-alternatives --install /usr/bin/javac javac /opt/jdk/zulu11.41.75-ca-jdk11.0.8-linux_aarch32hf/bin/javac 1
-```
-Since the Raspberry Pi 1 models or the Pi-Zero provide less computing power, the start of the SAE generally takes a little longer, so that the timeout times have to be adjusted to prevent the program from aborting. Use an editor to replace `sleep 1` with `sleep 3` in `/opt/sae/smartapplianceenabler` and change `TimeoutStartSec=90s` to `TimeoutStartSec=180s` in /lib/systemd/system/smartapplianceenabler.service.
-
-## install pigpiod
-If you want the *Smart Appliance Enabler* to access the Raspberry Pi's GPIO ports, the [pigpiod](http://abyz.me.uk/rpi/pigpio/) library must be installed. This can be achieved with the following commands:
-```console
-pi@raspberrypi:~ $ sudo apt install pigpiod
-```
-The `pigpiod` is installed by default to only accept local access. Although the *Smart Appliance Enabler* actually accesses via `localhost`, the `pigpiod` cannot be accessed when started with this restriction. To disable this restriction, in the file `/lib/systemd/system/pigpiod.service` in the line with `ExecStart` the parameter `-l` has to be removed so that it looks like this:
-```console
-ExecStart=/usr/bin/pigpiod
-```
-
-To start the deamon automatically at system startup (via systemd), the following command must be executed:
-```console
-pi@raspberrypi ~ $ sudo systemctl enable pigpiod
-Created symlink /etc/systemd/system/multi-user.target.wants/pigpiod.service → /lib/systemd/system/pigpiod.service.
+openjdk version "25.0.3" 2026-04-21
+OpenJDK Runtime Environment (build 25.0.3+9-2-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 25.0.3+9-2-deb13u1-Debian, mixed mode, sharing)
 ```
 
 ## MQTT broker
@@ -370,7 +335,7 @@ pi@raspberrypi ~ $ sudo systemctl status smartapplianceenabler.service
  Main PID: 24026 (sudo)
     Tasks: 48 (limit: 2063)
    CGroup: /system.slice/smartapplianceenabler.service
-           ├─24026 sudo -u sae /usr/bin/java -Djava.awt.headless=true -Xmx256m -Duser.language=de -Duser.country=DE -Dlogging.config=/opt/sae/logback-spring.xml -Dsae.pidfile=/var/run/sae/smartapplianceenabler.pid -Dsae.home=
+           ├─24026 sudo -u sae /usr/bin/java -Djava.awt.headless=true -Xmx512m -Duser.language=de -Duser.country=DE -Dlogging.config=/opt/sae/logback-spring.xml -Dsae.pidfile=/var/run/sae/smartapplianceenabler.pid -Dsae.home=
            └─24028 /usr/bin/java -Djava.awt.headless=true -Xmx256m -Duser.language=de -Duser.country=DE -Dlogging.config=/opt/sae/logback-spring.xml -Dsae.pidfile=/var/run/sae/smartapplianceenabler.pid -Dsae.home=/opt/sae -ja
 ```
 

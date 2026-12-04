@@ -36,7 +36,8 @@ The following graphic from the [Sunny Portal](https://www.sunnyportal.com/) show
 
 ## Requirements
 
-The *Smart Appliance Enabler* was implemented in **Java** and basically runs on any device for which a Java runtime with version >= 11 exists. In addition to the compiled code, various scripts are provided in which **Linux** is assumed to be the operating system. If devices are to be connected via [GPIO](https://www.itwissen.info/GPIO-general-purpose-input-output.html), the *Smart Appliance Enabler* requires a [**Raspberry Pi**]( doc/Raspberry_EN.md) as hardware.
+The *Smart Appliance Enabler* basically runs on any device with a **64-bit CPU** (*Smart Appliance Enabler* up to version 2.5.x only requires a 32-bit CPU) for which a **Java runtime with version >= 25** exists (*Smart Appliance Enabler* up to version 2.5.x only requires a Java runtime with version >= 11).
+In addition to the compiled code, various scripts are provided in which **Linux** is assumed to be the operating system. If devices are to be connected via [GPIO](https://www.itwissen.info/GPIO-general-purpose-input-output.html), the *Smart Appliance Enabler* requires a [**Raspberry Pi**]( doc/Raspberry_EN.md) as hardware.
 
 ## Electricity meter
 
@@ -46,7 +47,7 @@ The *Smart Appliance Enabler* currently supports the following options for measu
 |--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | GPIO         | [S0 meter](doc/S0Meter_EN.md)                                                                                                                                                                                                                         |
 | Modbus       | [Modbus meter](doc/ModbusMeter_EN.md)                                                                                                                                                                                                                 |
-| HTTP         | [HTTP meter](doc/HttpMeter_EN.md) in general<ul></ul>compatible products<ul><li>[Shelly Plug/3EM/4PM/Plus 1PM](doc/Shelly_EN.md)</li><li>[Edimax SP-2101W](doc/EdimaxSP2101W_EN.md)</li></ul>all products using [Tasmota](doc/Tasmota_EN.md) firmware |
+| HTTP         | [HTTP meter](doc/HttpMeter_EN.md) in general<ul></ul>compatible products<ul><li>[Shelly Plug/3EM/4PM/Plus 1PM](doc/Shelly_EN.md)</li></ul>all products using [Tasmota](doc/Tasmota_EN.md) firmware |
 | MQTT         | [MQTT meter](doc/MqttMeter_EN.md)                                                                                                                                                                                                              |
  
 [More details about these meters and other software based meters (e.g. master/slave meter)](doc/Meter_EN.md)
@@ -59,7 +60,7 @@ The *Smart Appliance Enabler* currently supports the following options for switc
 |----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | GPIO     | [GPIO switch](doc/GPIOSwitch_EN.md)<br>[level switch](doc/LevelSwitch_EN.md)<br>[PWM switch](doc/PwmSwitch_EN.md)                                                                                                                                                                                               |
 | Modbus   | [Modbus switch](doc/ModbusSwitch_EN.md)<br>[level switch](doc/LevelSwitch_EN.md)<br><br>[wallbox](doc/EVCharger_EN.md)                                                                                                                                                                                          |
-| HTTP     | [HTTP switch](doc/HttpSwitch_EN.md)<br>[level switch](doc/LevelSwitch_EN.md)<ul></ul>compatible products<ul><li>[Shelly Plug/4PM](doc/Shelly_EN.md)</li><li>[Edimax SP-2101W](doc/EdimaxSP2101W_EN.md)</li></ul>all products using [Tasmota](doc/Tasmota_EN.md) firmware<ul></ul>[wallbox](doc/EVCharger_EN.md) |
+| HTTP     | [HTTP switch](doc/HttpSwitch_EN.md)<br>[level switch](doc/LevelSwitch_EN.md)<ul></ul>compatible products<ul><li>[Shelly Plug/4PM](doc/Shelly_EN.md)</li></ul>all products using [Tasmota](doc/Tasmota_EN.md) firmware<ul></ul>[wallbox](doc/EVCharger_EN.md) |
 | MQTT     | [MQTT switch](doc/MqttSwitch_EN.md)<br>[level switch](doc/LevelSwitch_EN.md)                                                                                                                                                                                                                                    |                                                                                                                                                                                                           |
 
 [More details about these switches and other software based switches (e.g. starting current detection, "smart grid ready" support of heat pumps)](doc/Control_EN.md)

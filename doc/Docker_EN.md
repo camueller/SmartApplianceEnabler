@@ -1,5 +1,5 @@
 # Docker images
-For the *Smart Appliance Enabler* docker images are provided for `arm` (including Raspberry Pi) and `amd64`, each containing the appropriate Java version (therefore platform-specific images).
+For the *Smart Appliance Enabler* docker images are provided for `arm64` (including Raspberry Pi) and `amd64`, each containing the appropriate Java version (therefore platform-specific images).
 
 The repository for these images is [avanux/smartapplianceenabler](https://hub.docker.com/r/avanux/smartapplianceenabler)
 
@@ -7,25 +7,16 @@ The repository for these images is [avanux/smartapplianceenabler](https://hub.do
 Before the *Smart Appliance Enabler* can be operated as a Docker container, Docker must be installed.
 
 ## Raspberry Pi
-The Docker installation is very simple, but must be done in a root shell:
+The Docker installation is very simple:
 
-```console
-pi@raspberrypi:~ $ sudo bash
-root@raspberrypi:/home/pi# curl -sSL https://get.docker.com | sh
-# Executing docker install script, commit: 6bf300318ebaab958c4adc341a8c7bb9f3a54a1a
-[...]
-If you would like to use Docker as a non-root user, you should now consider
-adding your user to the "docker" group with something like:
+```bash
+curl -sSL https://get.docker.com | sudo sh
+```
 
-  sudo usermod -aG docker your-user
+To be able to use Docker with the unprivileged user account, it must be added to the group `docker`:
 
-Remember that you will have to log out and back in for this to take effect!
-
-WARNING: Adding a user to the "docker" group will grant the ability to run
-         containers which can be used to obtain root privileges on the
-         docker host.
-         Refer to https://docs.docker.com/engine/security/security/#docker-daemon-attack-surface
-         for more information.
+```bash
+$ sudo usermod -aG docker sae
 ```
 
 After giving the user the `docker` role as suggested by the Docker installation, you have to log out and log in before you can check the Docker installation:
@@ -213,13 +204,6 @@ The *Smart Appliance Enabler* requires an MQTT broker. You can also start this a
 docker run --rm --detach --network macvlan0 --ip 192.168.0.201 --name mosquitto eclipse-mosquitto mosquitto -c /mosquitto-no-auth.conf
 ```
 
-### Starting pigpiod
-The *Smart Appliance Enabler* needs `pigpiod` to access the GPIOs of the Raspberry Pi. This can also be started as a Docker container, whereby you have to assign it an IP address from the Docker network `macvlan0`:
-
-```console
-docker run --rm --detach --network macvlan0 --ip 192.168.0.202 --name pigpiod --privileged --device /dev/gpiochip0 zinen2/alpine-pigpiod
-```
-
 ### Start/Stop/Status of Smart Appliance Enabler
 #### Starting the container
 When starting the *Smart Appliance Enabler* in a new container named _sae_ the docker container needs to be assigned an IP address from the docker network `macvlan0`:
@@ -292,6 +276,16 @@ Dec 25 17:19:38 raspberrypi docker[9567]: 16:19:38.952 [http-nio-8080-exec-1] IN
 ```
 
 # Useful commands
+## Start a container from the Smart Appliance Enabler image with a shell for testing
+```bash
+$ docker run --rm -it -v sae:/opt/sae/data --name=sae avanux/smartapplianceenabler:2.6.0-arm64 /bin/bash
+```
+
+## Start a container from the Smart Appliance Enabler image for testing that has access to the local MQTT broker
+```bash
+$ docker run --rm -it -v sae:/opt/sae/data --net=host --privileged --name=sae avanux/smartapplianceenabler:2.6.0-arm64
+```
+
 ## Shell in running Smart Appliance Enabler container
 If you want to execute a command in the running container of the *Smart Appliance Enabler*, you can create a corresponding shell with the following command:
 ```console

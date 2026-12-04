@@ -1,33 +1,55 @@
 # PWM switch
-A PWM switch enables consumers with **variable power consumption** to be controlled if they can be controlled via [PWM (pulse width modulation)](https://de.wikipedia.org/wiki/Pulsdurationmodulation). The **GPIO ports** of the Raspberry Pi can not only be switched on and off, but also send a PWM signal.
+A PWM switch enables the control of consumers with **variable power consumption** if they can be controlled via [PWM (pulse width modulation)](https://en.wikipedia.org/wiki/Pulse-width_modulation). For this purpose, the *Smart Appliance Enabler* uses the [Linuxfs provider of Pi4J](https://www.pi4j.com/documentation/io-types/pwm/), which only supports hardware PWM (available from Raspberry Pi 4).
 
-In the [Device Settings](Appliance_EN.md) a value for the *Min. Power consumption* can be entered. In addition, an [Excess Energy Schedule](Schedules_EN.md) must be configured.
+On the Raspberry Pi, [PWM must be enabled first](https://www.pi4j.com/documentation/io-types/pwm/#pwm-gpios-1). On my Raspberry Pi 5 with Raspberry Pi OS Trixie, I added the following line at the end of the file `/boot/firmware/config.txt` after `[all]` in order to configure GPIO 18 as PWM output:
+```shell
+dtoverlay=pwm,pin=18
+```
+The change only takes effect after a restart of the Raspberry Pi!
 
-The figure below shows the PWM settings for a model making servo:
+To configure a PWM switch in the *Smart Appliance Enabler*, the PWM chip and the PWM channel must be specified in addition to the GPIO port. These depend on the hardware used. The assignment of GPIO 18 to PWM chips and channels can be displayed with the following command:
+
+```bash
+$ pinctrl get 18
+18: a3    pd | lo // GPIO18 = PWM0_CHAN2
+```
+On a Raspberry Pi 5, GPIO 18 is assigned to PWM chip 0 and PWM channel 2.
+
+In addition to GPIO port, PWM chip and PWM channel, at least the PWM frequency must be specified, which determines how often per second the PWM signal is transmitted. The reciprocal of the PWM frequency is the maximum duration of a PWM signal, i.e. with a PWM frequency of 50Hz the maximum duration of a PWM signal is 1/50s = 20ms.
 
 ![PWM Switch](../pics/fe/PwmSwitch_EN.png)
 
-When configuring the GPIO connection, it is essential to observe the [Notes on the Raspberry Pi and the numbering of the GPIO connections](Raspberry_EN.md)!
+In the [Device Settings](Appliance_EN.md) a value for the *Min. power consumption* must be entered. In addition, an [Excess Energy Schedule](Schedules_EN.md) must be configured.
 
-The following image shows different duty cycles (0% to 100%) in blue, with the minimum duty cycle being 0% and the maximum duty cycle being 100%. Depending on the device or controller, it may be necessary not to fall below a minimum duty cycle (red color: approx. 25%) and/or not to exceed a maximum duty cycle (green color: approx. 60%).
+From the desired power consumption and the values configured in the *Smart Appliance Enabler* for *Min. power consumption*, *Max. power consumption*, *min. duty cycle* and *max. duty cycle*, the *Smart Appliance Enabler* calculates the duty cycle of the PWM signal, which is then output via the specified GPIO port. The higher the desired power consumption, the higher the duty cycle. If a duty cycle of 0 is calculated, the GPIO output is set to LOW.
 
-![PWM signal](../pics//pwm.png)
+## No min. and max. duty cycle specified
+The desired power consumption is translated by the *Smart Appliance Enabler* in such a way that a duty cycle of 0% corresponds to the *Min. power consumption* configured in the *Smart Appliance Enabler* and a duty cycle of 100% corresponds to the *Max. power consumption* configured in the *Smart Appliance Enabler*.
 
-The range that can be used for control by the *Smart Appliance Enabler* starts at the minimum duty cycle and ends at the maximum duty cycle.
+## Min. and/or max. duty cycle specified
+The desired power consumption is translated by the *Smart Appliance Enabler* in such a way that the min. duty cycle corresponds to the *Min. power consumption* configured in the *Smart Appliance Enabler* and the max. duty cycle corresponds to the *Max. power consumption* configured in the *Smart Appliance Enabler*.
 
-In the simplest case, the minimum duty cycle is 0% and the maximum duty cycle is 100%. Here the *Smart Appliance Enabler* can map the power consumption range between min. power consumption (in the simplest case 0W) and max. power consumption to this 100%.
 
-It is more complicated if a minimum duty cycle (red color: approx. 25%) and a maximum duty cycle (green color: approx. 60%) have to be taken into account. This means that only 60%-25%=35% duty cycle is available to map the range between min. power consumption (e.g. 1000W) and max. power consumption (e.g. 4000W). A power consumption of 1000W corresponds to a duty cycle of 25% and a power consumption of 4000W to a duty cycle of 60%.
-
-At least the `PWM frequency` must be specified for the configuration of the PWM signal.
+## Example: model making servo
+Model making servos are controlled via PWM signals, whereby the position of the servo arm is determined by the duty cycle of the PWM signal. The PWM frequency is usually 50Hz. The left stop has a duty cycle of approx. 3% (1ms pulse duration), the middle position a duty cycle of approx. 7.25% (1.5ms pulse duration) and the right stop a duty cycle of approx. 11.5% (2ms pulse duration).
 
 ## Log
-If a device (here `F-00000001-000000000001-00`) is controlled with a configured PWM switch, the control commands can be displayed in [Log](Logging_EN.md) with the following command:
+If a device (here `F-00000001-000000000003-00`) is controlled with a configured PWM switch, the control commands can be displayed in the [Log](Logging_EN.md) with the following command:
 
 ```console
-sae@raspi2:~ $ grep "c.PwmSwitch" /tmp/rolling-2022-03-27.log | grep F-00000001-000000000001-00
-2022-03-27 08:00:49,798 INFO [MQTT Call: F-00000001-000000000001-00-PwmSwitch] d.a.s.c.PwmSwitch [PwmSwitch.java:144] F-00000001-000000000001-00: Setting power to 2000
-2022-03-27 08:00:49,799 INFO [MQTT Call: F-00000001-000000000001-00-PwmSwitch] d.a.s.c.PwmSwitch [PwmSwitch.java:158] F-00000001-000000000001-00: Setting GPIO 17 duty cycle to 310
+$ grep "c.PwmSwitch" /tmp/rolling-2026-05-27.log | grep F-00000001-000000000003-00
+2026-05-27 14:38:15,290 DEBUG [Thread-3] d.a.s.c.PwmSwitch [PwmSwitch.java:121] F-00000001-000000000003-00: configured: minPowerConsumption=2000 maxPowerConsumption=10000
+2026-05-27 14:38:15,786 DEBUG [Thread-3] d.a.s.c.PwmSwitch [PwmSwitch.java:134] F-00000001-000000000003-00: Starting for GPIO 18
+2026-05-27 14:38:15,797 INFO [Thread-3] d.a.s.c.PwmSwitch [PwmSwitch.java:218] F-00000001-000000000003-00: Setting GPIO 18 duty cycle to 0.0% (0 ms)
+2026-05-27 14:38:15,797 DEBUG [Thread-3] d.a.s.c.PwmSwitch [PwmSwitch.java:139] F-00000001-000000000003-00: GPIO=18 pwmChip=0 pwmChannel=2 pwmFrequency=50 minDutyCycle=3.0(0 ms) maxDutyCycle=11.5(2 ms)
+[...]
+2026-05-27 15:01:28,233 INFO [MQTT Call: F-00000001-000000000003-00-PwmSwitch-0] d.a.s.c.PwmSwitch [PwmSwitch.java:194] F-00000001-000000000003-00: Setting power to 2000W
+2026-05-27 15:01:28,233 DEBUG [MQTT Call: F-00000001-000000000003-00-PwmSwitch-0] d.a.s.c.PwmSwitch [PwmSwitch.java:213] F-00000001-000000000003-00: Calculated duty cycle=3.0% from power ratio=0.0
+2026-05-27 15:01:28,233 INFO [MQTT Call: F-00000001-000000000003-00-PwmSwitch-0] d.a.s.c.PwmSwitch [PwmSwitch.java:218] F-00000001-000000000003-00: Setting GPIO 18 duty cycle to 3.0% (0 ms)
+[...]
+026-05-27 14:41:38,656 INFO [MQTT Call: F-00000001-000000000003-00-PwmSwitch-0] d.a.s.c.PwmSwitch [PwmSwitch.java:194] F-00000001-000000000003-00: Setting power to 10000W
+2026-05-27 14:41:38,656 DEBUG [MQTT Call: F-00000001-000000000003-00-PwmSwitch-0] d.a.s.c.PwmSwitch [PwmSwitch.java:213] F-00000001-000000000003-00: Calculated duty cycle=11.5% from power ratio=1.0
+2026-05-27 14:41:38,657 INFO [MQTT Call: F-00000001-000000000003-00-PwmSwitch-0] d.a.s.c.PwmSwitch [PwmSwitch.java:218] F-00000001-000000000003-00: Setting GPIO 18 duty cycle to 11.5% (2 ms)
 ```
 
 *Webmin*: In [View Logfile](Logging_EN.md#user-content-webmin-logs) enter `c.PwmSwitch` after `Only show lines with text` and press refresh.

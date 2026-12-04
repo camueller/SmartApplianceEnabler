@@ -32,9 +32,9 @@ $ docker run \
 ### Raspberry Pi OS
 Von den [Raspberry Pi OS](https://www.raspberrypi.org/software) Images ist die **Lite-Version** ausreichend, sodass man eine *4GB-SD-Karte* verwenden kann.
 
-_**Für Smart Appliancer Enabler bis Version 2.5.x gilt:**_ Es ist mindestens Raspberry Pi OS **Buster** erforderlich. Allerdings sollte aktuell nicht Raspberry Pi OS **Trixie** verwendet werden, da es nicht das Package pigpiod enthält, was für den Zugriff auf die GPIO-Pins benötigt wird.
+_**Für Smart Appliancer Enabler ab Version 2.6.x gilt:**_ Es ist mindestens Raspberry Pi OS **Trixie** erforderlich in der **64-bit** Variante. Falls kein Zugriff auf GPIO erforderlich ist, reicht möglicherweise auch die 32-bit Variante (ist ungetestet!).
 
-_**Für Smart Appliancer Enabler > Version 2.5.x gilt:**_ Es ist mindestens Raspberry Pi OS **Trixie** erforderlich.
+_**Für Smart Appliancer Enabler bis Version 2.5.x gilt:**_ Es ist mindestens Raspberry Pi OS **Buster** erforderlich. Allerdings sollte aktuell nicht Raspberry Pi OS **Trixie** verwendet werden, da es nicht das Package pigpiod enthält, was für den Zugriff auf die GPIO-Pins benötigt wird.
 
 Zum Schreiben des Images auf eine SD-Karte eignet sich der [Raspberry Pi Imager](https://www.raspberrypi.org/software). Alternativ kann man mit dem nachfolgenden Befehl unter Linux das Image auf eine SD-Karte schreiben:
 ```console
