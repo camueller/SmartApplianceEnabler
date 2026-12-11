@@ -405,6 +405,7 @@
   "ScheduleComponent.timeframeType": "Timeframe",
   "de.avanux.smartapplianceenabler.schedule.DayTimeframe": "Day",
   "de.avanux.smartapplianceenabler.schedule.ConsecutiveDaysTimeframe": "Consecutive days",
+  "de.avanux.smartapplianceenabler.schedule.DurationTimeframe": "Duration",
 
   "ScheduleComponent.requestType": "Request type",
   "de.avanux.smartapplianceenabler.schedule.RuntimeRequest": "Runtime",
@@ -434,6 +435,9 @@
   "ScheduleRequestRuntimeComponent.maxRuntime.tooltip": "The maximum runtime will be guaranteed if no minimal runtime is configured. If a minimal runtime is configured it may be extended up to the maximum runtime if excess energy is available.",
   "ScheduleRequestRuntimeComponent.error.minRuntime_pattern": "The minimal runtime has to be specified as 'Hours:Minutes'",
   "ScheduleRequestRuntimeComponent.error.maxRuntime_pattern": "The maximum runtime has to be specified as 'Hours:Minutes'",
+
+  "ScheduleTimeframeDurationComponent.duration": "Duration [HH:MM]",
+  "ScheduleTimeframeDurationComponent.error.duration_pattern": "The duration has to be specified as 'Hours:Minutes'",
 
   "ScheduleRequestEnergyComponent.enabled": "enabled externally",
   "ScheduleRequestEnergyComponent.minEnergy": "Min. Energy [Wh]",

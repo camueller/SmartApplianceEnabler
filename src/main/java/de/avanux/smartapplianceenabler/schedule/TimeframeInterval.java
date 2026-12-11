@@ -18,7 +18,6 @@
 package de.avanux.smartapplianceenabler.schedule;
 
 import de.avanux.smartapplianceenabler.appliance.ApplianceIdConsumer;
-import de.avanux.smartapplianceenabler.control.ev.EVChargerState;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.slf4j.Logger;
@@ -37,6 +36,7 @@ public class TimeframeInterval implements ApplianceIdConsumer {
     private Request request;
     private transient Vector<TimeframeIntervalState> stateHistory;
     private transient String applianceId;
+    private transient Integer durationSeconds;
 
     public TimeframeInterval(Interval interval, Request request) {
         this.interval = interval;
@@ -62,6 +62,28 @@ public class TimeframeInterval implements ApplianceIdConsumer {
 
     public void setInterval(Interval interval) {
         this.interval = interval;
+    }
+
+    /**
+     * Marks this interval as a window of the given length starting when its request becomes enabled.
+     */
+    public void setDurationSeconds(Integer durationSeconds) {
+        this.durationSeconds = durationSeconds;
+    }
+
+    /**
+     * Moves the interval of a duration based timeframe so that it starts at the given time.
+     * Has no effect on other timeframe intervals.
+     */
+    public void adjustToDuration(LocalDateTime now) {
+        if(durationSeconds != null) {
+            interval.setStart(now);
+            interval.setEnd(now.plusSeconds(durationSeconds));
+        }
+    }
+
+    public boolean isDurationBased() {
+        return durationSeconds != null;
     }
 
     public Request getRequest() {

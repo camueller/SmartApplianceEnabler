@@ -12,6 +12,7 @@ import {EnergyRequest} from '../request/energy/energy-request';
 import {RuntimeRequest} from '../request/runtime/runtime-request';
 import {Schedule, simpleTimeframeType} from '../schedule';
 import {ConsecutiveDaysTimeframe} from '../timeframe/consecutivedays/consecutive-days-timeframe';
+import {DurationTimeframe} from '../timeframe/duration/duration-timeframe';
 import {SocRequest} from '../request/soc/soc-request';
 import {ElectricVehicle} from '../../control/evcharger/electric-vehicle/electric-vehicle';
 import {Logger} from '../../log/logger';
@@ -39,10 +40,13 @@ export class SchedulesComponent  implements OnChanges, OnInit {
   schedules: Schedule[];
   control: Control;
   applianceId: string;
-  timeframeTypes: { key: string, value?: string }[] = [
+  allTimeframeTypes: { key: string, value?: string }[] = [
     {key: DayTimeframe.TYPE},
     {key: ConsecutiveDaysTimeframe.TYPE},
+    {key: DurationTimeframe.TYPE},
   ];
+  private cachedTimeframeTypes: { key: string, value?: string }[];
+  private cachedDurationUsable: boolean;
   requestTypesEv: { key: string, value?: string }[] = [
     {key: EnergyRequest.TYPE},
     {key: SocRequest.TYPE},
@@ -83,10 +87,10 @@ export class SchedulesComponent  implements OnChanges, OnInit {
       this.control = data.control;
       this.form = this.buildForm();
     });
-    const timeframeTypeKeys = this.timeframeTypes.map(timeframeType => timeframeType.key);
+    const timeframeTypeKeys = this.allTimeframeTypes.map(timeframeType => timeframeType.key);
     this.translate.get(timeframeTypeKeys).subscribe(
       translatedKeys => {
-        this.timeframeTypes.forEach(timeframeType => {
+        this.allTimeframeTypes.forEach(timeframeType => {
           timeframeType.value = translatedKeys[timeframeType.key];
           timeframeType.key = simpleTimeframeType(timeframeType.key);
         });
@@ -108,6 +112,20 @@ export class SchedulesComponent  implements OnChanges, OnInit {
           requestType.key = simpleTimeframeType(requestType.key);
         });
       });
+  }
+
+  get timeframeTypes() {
+    const durationUsable = this.isStartingCurrentSwitchUsed;
+    if (!this.cachedTimeframeTypes || this.cachedDurationUsable !== durationUsable) {
+      this.cachedDurationUsable = durationUsable;
+      this.cachedTimeframeTypes = this.allTimeframeTypes.filter(timeframeType =>
+        !timeframeType.key.endsWith('DurationTimeframe') || durationUsable);
+    }
+    return this.cachedTimeframeTypes;
+  }
+
+  get isStartingCurrentSwitchUsed(): boolean {
+    return !!this.control?.startingCurrentSwitchUsed;
   }
 
   get validRequestTypes() {

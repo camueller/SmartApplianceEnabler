@@ -528,6 +528,7 @@
             <xs:choice minOccurs="1" maxOccurs="1">
                 <xs:element name="DayTimeframe" type="DayTimeframeType" />
                 <xs:element name="ConsecutiveDaysTimeframe" type="ConsecutiveDaysTimeframeType" />
+                <xs:element name="DurationTimeframe" type="DurationTimeframeType" />
             </xs:choice>
         </xs:sequence>
         <xs:attribute name="id" type="xs:NCName" />
@@ -555,6 +556,10 @@
             <xs:element name="Start" type="TimeOfDayOfWeekType" />
             <xs:element name="End" type="TimeOfDayOfWeekType" />
         </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="DurationTimeframeType">
+        <xs:attribute name="duration" type="xs:int" use="required" />
     </xs:complexType>
 
     <xs:complexType name="TimeOfDayType">

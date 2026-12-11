@@ -223,6 +223,12 @@ public class TimeframeIntervalHandler implements ApplianceIdConsumer {
             logger.warn("{}: Considering timeframe intervals activatable withing {} seconds",
                     applianceId, considerTimeframeIntervalsActivatableWithinSeconds);
         }
+        // as long as the request is disabled, the window of a duration based timeframe must not start or expire
+        queue.stream()
+                .filter(timeframeInterval -> timeframeInterval.isDurationBased()
+                        && timeframeInterval.getState() != TimeframeIntervalState.EXPIRED
+                        && !timeframeInterval.getRequest().isEnabled())
+                .forEach(timeframeInterval -> timeframeInterval.adjustToDuration(now));
         queue.forEach(timeframeInterval -> timeframeInterval.getRequest().update());
         logger.debug("{}: Current Queue{}", applianceId, queue.size() > 0 ? ":" : " is empty");
         logQueue(now);

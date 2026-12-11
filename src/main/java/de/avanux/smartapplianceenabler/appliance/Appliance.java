@@ -297,6 +297,11 @@ public class Appliance implements Validateable, TimeframeIntervalChangedListener
         if(meter instanceof Validateable) {
             ((Validateable) meter).validate();
         }
+        if(schedules != null && !(control instanceof StartingCurrentSwitch)
+                && schedules.stream().anyMatch(schedule -> schedule.getTimeframe() instanceof DurationTimeframe)) {
+            logger.error("{}: DurationTimeframe is only allowed for appliances with starting current detection", id);
+            throw new ConfigurationException();
+        }
     }
 
     public void start(Timer timer) {

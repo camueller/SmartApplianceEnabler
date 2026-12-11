@@ -38,6 +38,8 @@ import {ScheduleTimeframeDayComponent} from './timeframe/day/schedule-timeframe-
 import {RuntimeRequest} from './request/runtime/runtime-request';
 import {EnergyRequest} from './request/energy/energy-request';
 import {DayTimeframe} from './timeframe/day/day-timeframe';
+import {DurationTimeframe} from './timeframe/duration/duration-timeframe';
+import {ScheduleTimeframeDurationComponent} from './timeframe/duration/schedule-timeframe-duration.component';
 import {ConsecutiveDaysTimeframe} from './timeframe/consecutivedays/consecutive-days-timeframe';
 import {ScheduleRequestEnergyComponent} from './request/energy/schedule-request-energy.component';
 import {ScheduleRequestRuntimeComponent} from './request/runtime/schedule-request-runtime.component';
@@ -73,6 +75,8 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
   timeframeDayComp: ScheduleTimeframeDayComponent;
   @ViewChild(ScheduleTimeframeConsecutivedaysComponent)
   timeframeConsecutiveDaysComp: ScheduleTimeframeConsecutivedaysComponent;
+  @ViewChild(ScheduleTimeframeDurationComponent)
+  timeframeDurationComp: ScheduleTimeframeDurationComponent;
   @ViewChild(ScheduleRequestRuntimeComponent)
   requestRuntimeComp: ScheduleRequestRuntimeComponent;
   @ViewChild(ScheduleRequestEnergyComponent)
@@ -129,6 +133,10 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
     return this.form.controls.timeframeType?.value === simpleTimeframeType(ConsecutiveDaysTimeframe.TYPE);
   }
 
+  isDurationTimeframe() {
+    return this.form.controls.timeframeType?.value === simpleTimeframeType(DurationTimeframe.TYPE);
+  }
+
   isRuntimeRequest() {
     return this.form.controls.requestType?.value === simpleRequestType(RuntimeRequest.TYPE);
   }
@@ -170,12 +178,15 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
   updateModelFromForm(): Schedule | undefined {
     const enabled = this.form.controls.enabled.value;
 
-    let timeframe: DayTimeframe | ConsecutiveDaysTimeframe;
+    let timeframe: DayTimeframe | ConsecutiveDaysTimeframe | DurationTimeframe;
     if (this.isDayTimeframe()) {
       timeframe = this.timeframeDayComp.updateModelFromForm();
     }
     if (this.isConsecutiveDaysTimeframe()) {
       timeframe = this.timeframeConsecutiveDaysComp.updateModelFromForm();
+    }
+    if (this.isDurationTimeframe()) {
+      timeframe = this.timeframeDurationComp.updateModelFromForm();
     }
 
     let request: RuntimeRequest | EnergyRequest | SocRequest;
