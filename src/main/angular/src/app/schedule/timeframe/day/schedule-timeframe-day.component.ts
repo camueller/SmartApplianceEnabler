@@ -48,7 +48,8 @@ export class ScheduleTimeframeDayComponent implements OnChanges, OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     this.form = this.parent.form;
     if (changes.dayTimeFrame) {
-      if (changes.dayTimeFrame.currentValue) {
+      // a timeframe of another type may still be set if the type was changed in the form
+      if (changes.dayTimeFrame.currentValue?.['@class'] === DayTimeframe.TYPE) {
         this.dayTimeFrame = changes.dayTimeFrame.currentValue;
       } else {
         this.dayTimeFrame = new DayTimeframe();

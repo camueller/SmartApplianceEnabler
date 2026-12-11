@@ -43,7 +43,8 @@ export class ScheduleRequestSocComponent implements OnChanges, OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     this.form = this.parent.form;
     if (changes.socRequest) {
-      if (changes.socRequest.currentValue) {
+      // a request of another type may still be set if the type was changed in the form
+      if (changes.socRequest.currentValue?.['@class'] === SocRequest.TYPE) {
         this.socRequest = changes.socRequest.currentValue;
       } else {
         this.socRequest = new SocRequest();

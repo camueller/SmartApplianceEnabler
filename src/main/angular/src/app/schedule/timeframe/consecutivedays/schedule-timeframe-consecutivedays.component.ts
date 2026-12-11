@@ -47,7 +47,8 @@ export class ScheduleTimeframeConsecutivedaysComponent implements OnChanges, OnI
   ngOnChanges(changes: SimpleChanges): void {
     this.form = this.parent.form;
     if (changes.consecutiveDaysTimeframe) {
-      if (changes.consecutiveDaysTimeframe.currentValue) {
+      // a timeframe of another type may still be set if the type was changed in the form
+      if (changes.consecutiveDaysTimeframe.currentValue?.['@class'] === ConsecutiveDaysTimeframe.TYPE) {
         this.consecutiveDaysTimeframe = changes.consecutiveDaysTimeframe.currentValue;
       } else {
         this.consecutiveDaysTimeframe = new ConsecutiveDaysTimeframe();
