@@ -140,7 +140,9 @@ public class MeterReportingSwitch implements Control, ApplianceIdConsumer, Notif
                     }
                 }
             };
-            timer.schedule(this.mqttPublishTimerTask, 0, this.mqttPublishTimerTask.getPeriod());
+            if(timer != null) {
+                timer.schedule(this.mqttPublishTimerTask, 0, this.mqttPublishTimerTask.getPeriod());
+            }
         }
     }
 
