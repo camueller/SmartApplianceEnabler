@@ -36,7 +36,7 @@ The following graphic from the [Sunny Portal](https://www.sunnyportal.com/) show
 
 ## Requirements
 
-The *Smart Appliance Enabler* basically runs on any device with a **64-bit CPU** (*Smart Appliance Enabler* up to version 2.5.x only requires a 32-bit CPU) for which a **Java runtime with version >= 25** exists (*Smart Appliance Enabler* up to version 2.5.x only requires a Java runtime with version >= 11).
+The *Smart Appliance Enabler* basically runs on any device with a **64-bit CPU** (*Smart Appliance Enabler* up to version 2.x only requires a 32-bit CPU) for which a **Java runtime with version >= 25** exists (*Smart Appliance Enabler* up to version 2.x only requires a Java runtime with version >= 11).
 In addition to the compiled code, various scripts are provided in which **Linux** is assumed to be the operating system. If devices are to be connected via [GPIO](https://www.itwissen.info/GPIO-general-purpose-input-output.html), the *Smart Appliance Enabler* requires a [**Raspberry Pi**]( doc/Raspberry_EN.md) as hardware.
 
 ## Electricity meter

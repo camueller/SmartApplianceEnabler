@@ -20,9 +20,9 @@ Linux raspi3 4.19.75-v7+ #1270 SMP Tue Sep 24 18:45:11 BST 2019 armv7l GNU/Linux
 ### Raspberry Pi OS
 Among the [Raspberry Pi OS](https://www.raspberrypi.org/software) images, the **Lite version** is sufficient, allowing you to use a *4GB SD card*.
 
-_**For Smart Appliancer Enabler from version 2.6.x, the following applies:**_ At least Raspberry Pi OS **Trixie** in the **64-bit** variant is required. If no access to GPIO is required, the 32-bit variant may also be sufficient (untested!).
+_**For Smart Appliancer Enabler from version 3.x, the following applies:**_ At least Raspberry Pi OS **Trixie** in the **64-bit** variant is required. If no access to GPIO is required, the 32-bit variant may also be sufficient (untested!).
 
-_**For Smart Appliancer Enabler up to version 2.5.x, the following applies:**_ At least Raspberry Pi OS **Buster** is required. However, Raspberry Pi OS **Trixie** should currently not be used, as it does not include the `pigpiod` package, which is required for accessing the GPIO pins.
+_**For Smart Appliancer Enabler up to version 2.x, the following applies:**_ At least Raspberry Pi OS **Buster** is required. However, Raspberry Pi OS **Trixie** should currently not be used, as it does not include the `pigpiod` package, which is required for accessing the GPIO pins.
 
 The [Raspberry Pi Imager](https://www.raspberrypi.org/software) is suitable for writing the image to an SD card. Alternatively, you can use the following command to write the image to an SD card under Linux:
 ```console
