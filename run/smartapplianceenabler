@@ -14,7 +14,7 @@ if [ -f /etc/default/$NAME ]; then
 	. /etc/default/$NAME
 fi
 
-SAE_JAR=`/usr/bin/find $SAE_HOME -name "SmartApplianceEnabler-*ar" | /usr/bin/head -n 1`
+SAE_JAR=`/usr/bin/find $SAE_HOME -maxdepth 1 -name "SmartApplianceEnabler-*ar" | /usr/bin/head -n 1`
 if [ -z "$SAE_JAR" ]; then
 	echo "$SAE_HOME/SmartApplianceEnabler-*ar was not found"
 	exit 1
