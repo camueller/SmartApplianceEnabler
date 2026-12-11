@@ -302,6 +302,19 @@ public class Appliance implements Validateable, TimeframeIntervalChangedListener
             logger.error("{}: DurationTimeframe is only allowed for appliances with starting current detection", id);
             throw new ConfigurationException();
         }
+        if(schedules != null) {
+            for(Schedule schedule : schedules) {
+                if(schedule.getTimeframe() instanceof DurationTimeframe
+                        && schedule.getRequest() instanceof RuntimeRequest) {
+                    Integer duration = ((DurationTimeframe) schedule.getTimeframe()).getDuration();
+                    Integer max = ((RuntimeRequest) schedule.getRequest()).getMax(LocalDateTime.now());
+                    if(duration != null && max != null && max > duration) {
+                        logger.error("{}: Max runtime {}s exceeds duration {}s of DurationTimeframe", id, max, duration);
+                        throw new ConfigurationException();
+                    }
+                }
+            }
+        }
     }
 
     public void start(Timer timer) {

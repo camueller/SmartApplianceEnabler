@@ -434,6 +434,7 @@
   "ScheduleRequestRuntimeComponent.maxRuntime": "Max. runtime [HH:MM]",
   "ScheduleRequestRuntimeComponent.maxRuntime.tooltip": "The maximum runtime will be guaranteed if no minimal runtime is configured. If a minimal runtime is configured it may be extended up to the maximum runtime if excess energy is available.",
   "ScheduleRequestRuntimeComponent.error.minRuntime_pattern": "The minimal runtime has to be specified as 'Hours:Minutes'",
+  "ScheduleRequestRuntimeComponent.error.maxRuntime_custom": "The maximum runtime must not be greater than the duration of the timeframe",
   "ScheduleRequestRuntimeComponent.error.maxRuntime_pattern": "The maximum runtime has to be specified as 'Hours:Minutes'",
 
   "ScheduleTimeframeDurationComponent.duration": "Duration [HH:MM]",

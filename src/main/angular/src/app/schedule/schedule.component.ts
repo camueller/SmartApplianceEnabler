@@ -38,6 +38,7 @@ import {ScheduleTimeframeDayComponent} from './timeframe/day/schedule-timeframe-
 import {RuntimeRequest} from './request/runtime/runtime-request';
 import {EnergyRequest} from './request/energy/energy-request';
 import {DayTimeframe} from './timeframe/day/day-timeframe';
+import {TimeUtil} from '../shared/time-util';
 import {DurationTimeframe} from './timeframe/duration/duration-timeframe';
 import {ScheduleTimeframeDurationComponent} from './timeframe/duration/schedule-timeframe-duration.component';
 import {ConsecutiveDaysTimeframe} from './timeframe/consecutivedays/consecutive-days-timeframe';
@@ -169,10 +170,36 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
     this.form.addControl('enabled', new FormControl(this.schedule.enabled));
     this.form.addControl('timeframeType', new FormControl(this.timeframeType, Validators.required));
     this.form.addControl('requestType', new FormControl(this.requestType, Validators.required));
+    this.form.valueChanges.subscribe(() => this.validateRuntimeWithinDuration(true));
     this.form.controls.enabled.valueChanges.subscribe(value => {
       this.setEnabled(value);
       this.form.markAsDirty();
     });
+  }
+
+  /**
+   * The maximum runtime of a runtime request must not exceed the duration of a duration timeframe.
+   * The controls are created by child components, so the error is set on the runtime control from here.
+   */
+  validateRuntimeWithinDuration(markAsDirty = false) {
+    const maxRuntimeControl = this.form.get('maxRuntime');
+    if (!maxRuntimeControl) {
+      return;
+    }
+    const maxRuntime: string = maxRuntimeControl.value;
+    const duration: string = this.form.get('duration')?.value;
+    const exceeded = this.isDurationTimeframe() && this.isRuntimeRequest()
+      && !!maxRuntime && !!duration
+      && TimeUtil.toSeconds(maxRuntime) > TimeUtil.toSeconds(duration);
+    const {custom, ...otherErrors} = maxRuntimeControl.errors || {};
+    if (exceeded === !!custom) {
+      return;
+    }
+    const errors = exceeded ? {...otherErrors, custom: true} : otherErrors;
+    maxRuntimeControl.setErrors(Object.keys(errors).length > 0 ? errors : null);
+    if (exceeded && markAsDirty) {
+      maxRuntimeControl.markAsDirty();
+    }
   }
 
   updateModelFromForm(): Schedule | undefined {

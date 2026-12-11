@@ -59,6 +59,7 @@ export class ScheduleRequestRuntimeComponent implements OnChanges, OnInit {
       new ErrorMessage('minRuntime', ValidatorType.pattern),
       new ErrorMessage('maxRuntime', ValidatorType.required, ERROR_INPUT_REQUIRED, true),
       new ErrorMessage('maxRuntime', ValidatorType.pattern),
+      new ErrorMessage('maxRuntime', ValidatorType.custom),
     ], this.translate);
     this.expandParentForm();
     this.form.statusChanges.subscribe(() => {

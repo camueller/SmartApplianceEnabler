@@ -437,6 +437,7 @@
   "ScheduleRequestRuntimeComponent.maxRuntime": "Maximale Laufzeit [HH:MM]",
   "ScheduleRequestRuntimeComponent.maxRuntime.tooltip": "Die maximale Laufzeit wird gerantiert, wenn keine Mindestlaufzeit angegeben ist. Wenn eine Mindestlaufzeit angegeben ist, kann bei vorhandenem PV-Überschuss die Laufzeit bis zur maximalen Laufzeit erweitert werden.",
   "ScheduleRequestRuntimeComponent.error.minRuntime_pattern": "Die minimale Laufzeit muss in 'Stunden:Minuten' angegeben werden",
+  "ScheduleRequestRuntimeComponent.error.maxRuntime_custom": "Die maximale Laufzeit darf nicht größer sein als die Dauer des Zeitrahmens",
   "ScheduleRequestRuntimeComponent.error.maxRuntime_pattern": "Die maximale Laufzeit muss in 'Stunden:Minuten' angegeben werden",
 
   "ScheduleRequestEnergyComponent.enabled": "externe Aktivierung",
