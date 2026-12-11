@@ -570,9 +570,9 @@
 
     <xs:complexType name="TimeOfDayOfWeekType">
         <xs:attribute name="dayOfWeek" type="xs:int" use="required"/>
-        <xs:attribute name="hour" type="xs:int" use="required"/>
-        <xs:attribute name="minute" type="xs:int" use="required"/>
-        <xs:attribute name="second" type="xs:int" use="required"/>
+        <xs:attribute name="hour" type="xs:int"/>
+        <xs:attribute name="minute" type="xs:int"/>
+        <xs:attribute name="second" type="xs:int"/>
     </xs:complexType>
 
     <xs:complexType name="RuntimeRequestType">

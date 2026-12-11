@@ -130,6 +130,9 @@ export class TimeUtil {
   }
 
   static toTimeOfDayOfWeek(dayOfWeekValue: number, hhmmString: string): TimeOfDayOfWeek {
+    if (!hhmmString) {
+      return new TimeOfDayOfWeek(dayOfWeekValue);
+    }
     return new TimeOfDayOfWeek(dayOfWeekValue, TimeUtil.hours(hhmmString), TimeUtil.minutes(hhmmString), 0);
   }
 

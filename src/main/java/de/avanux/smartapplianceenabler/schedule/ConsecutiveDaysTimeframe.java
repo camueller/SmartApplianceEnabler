@@ -44,11 +44,22 @@ public class ConsecutiveDaysTimeframe extends AbstractTimeframe implements Timef
     }
 
     public TimeOfDayOfWeek getStart() {
-        return start;
+        return withDefaultTime(start, DayTimeframe.DEFAULT_START);
     }
 
     public TimeOfDayOfWeek getEnd() {
-        return end;
+        return withDefaultTime(end, DayTimeframe.DEFAULT_END);
+    }
+
+    /**
+     * The time of day is optional. If omitted, the default for start or end is used.
+     */
+    private TimeOfDayOfWeek withDefaultTime(TimeOfDayOfWeek timeOfDayOfWeek, TimeOfDay defaultTime) {
+        if(timeOfDayOfWeek != null && timeOfDayOfWeek.getHour() == null) {
+            return new TimeOfDayOfWeek(timeOfDayOfWeek.getDayOfWeek(),
+                    defaultTime.getHour(), defaultTime.getMinute(), defaultTime.getSecond());
+        }
+        return timeOfDayOfWeek;
     }
 
     public void setSchedule(Schedule schedule) {
@@ -60,6 +71,8 @@ public class ConsecutiveDaysTimeframe extends AbstractTimeframe implements Timef
     }
 
     public List<TimeframeInterval> getIntervals(LocalDateTime now) {
+        TimeOfDayOfWeek start = getStart();
+        TimeOfDayOfWeek end = getEnd();
         if(start != null && end != null) {
             LocalDateTime earliestStartNextOccurrence = start.toNextOccurrence(now);
             LocalDateTime latestEndNextOccurrence = end.toNextOccurrence(now);
@@ -79,15 +92,15 @@ public class ConsecutiveDaysTimeframe extends AbstractTimeframe implements Timef
     public String toString() {
         String text = "";
 
-        if(start != null) {
-            text += start.toString();
+        if(getStart() != null) {
+            text += getStart().toString();
         }
         else {
             text += "?";
         }
         text += "-";
-        if(end != null) {
-            text += end.toString();
+        if(getEnd() != null) {
+            text += getEnd().toString();
         }
         else {
             text += "?";

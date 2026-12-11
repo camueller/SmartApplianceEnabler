@@ -12,8 +12,9 @@
   </mat-form-field>
   <app-timepicker label="{{'ScheduleTimeframeConsecutivedaysComponent.startTime' | translate}}"
     formControlNameTP="startTime"
+    [placeholder]="defaultStartTime"
     [value]="startTime"
-    [required]="true"
+    [required]="false"
     [enabled]="enabled"
     [width]="'6rem'"
     [errorMessages]="errorMessages"
@@ -32,8 +33,9 @@
   </mat-form-field>
   <app-timepicker label="{{'ScheduleTimeframeConsecutivedaysComponent.endTime' | translate}}"
     formControlNameTP="endTime"
+    [placeholder]="defaultEndTime"
     [value]="endTime"
-    [required]="true"
+    [required]="false"
     [enabled]="enabled"
     [width]="'6rem'"
     [errorMessages]="errorMessages"
