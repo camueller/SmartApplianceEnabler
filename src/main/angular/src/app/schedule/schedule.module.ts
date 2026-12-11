@@ -10,6 +10,7 @@ import {ScheduleTimeframeDayComponent} from './timeframe/day/schedule-timeframe-
 import {ScheduleRequestEnergyComponent} from './request/energy/schedule-request-energy.component';
 import {ScheduleRequestRuntimeComponent} from './request/runtime/schedule-request-runtime.component';
 import {ScheduleRequestSocComponent} from './request/soc/schedule-request-soc.component';
+import {ScheduleTimeframeDurationComponent} from './timeframe/duration/schedule-timeframe-duration.component';
 import {ScheduleTimeframeConsecutivedaysComponent} from './timeframe/consecutivedays/schedule-timeframe-consecutivedays.component';
 import {ScheduleService} from './schedule-service';
 import {ScheduleResolver} from './schedule-resolver.service';
@@ -24,6 +25,7 @@ import {SharedModule} from '../shared/shared.module';
         ScheduleRequestSocComponent,
         ScheduleTimeframeConsecutivedaysComponent,
         ScheduleTimeframeDayComponent,
+        ScheduleTimeframeDurationComponent,
     ], imports: [CommonModule,
         MaterialModule,
         ReactiveFormsModule,

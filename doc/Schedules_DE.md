@@ -6,9 +6,12 @@ Falls ein Schalter-Typ konfiguriert wurde, der die Steuerung des Gerätes erlaub
 Ein Zeitplan hat einen Zeitrahmen, auf den er sich bezieht:
 - `Tagesplan`: bezieht sich auf einen/alle Wochentage
 - `Mehrtagesplan`: bezieht sich auf eine Dauer länger als 24 Stunden aber höchstens eine Woche
+- `Zeitdauerplan`: bezieht sich auf eine Dauer, die sofort beginnt und in einer bestimmte Anzahl von Stunden/Minuten endet
 
-Für einen Tagesplan kann angegeben werden, dass dieser an Feiertagen gelten soll.
+Für einen `Tagesplan` kann angegeben werden, dass dieser an Feiertagen gelten soll.
 Dieser hat Vorrang vor anderen Tagesplänen, die entsprechend des Wochentages gelten würden. Voraussetzung dafür ist, dass das [Feiertagshandling in der Konfiguration aktiviert](Settings_DE.md#user-content-holidays) wurde.
+
+Ein `Zeitdauerplan` kann nur für Geräte mit Anlaufstromerkennung ausgewählt werden. Damit kann beispielsweise für einen Geschirrspüler, dessen Anlaufstom abends erkannt wird, festgelegt werden, dass diese innerhalb von 12 Stunden fertig sein muss.
 
 Neben dem Zeitrahmen hat ein Zeitplan auch eine `Anforderungsart`, die (außer für [Appliances mit variabler Leistungsaufnahme](#-besonderheiten-f%C3%BCr-verbraucher-mit-variabler-leistungsaufnahme)) immer `Laufzeit` ist. Dabei wird über die `Startzeit` und die `Endzeit` ein Zeitfenster definiert, innerhalb dessen der *Sunny Home Manager* die `maximale Laufzeit` unabhängig vom Vorhandensein von PV-Strom sicherstellen muss. Wird zusätzlich die (optionale) `minimale Laufzeit` angegeben, wird der *Sunny Home Manager* nur diese Laufzeit sicherstellen, aber bei Vorhandensein von *Überschussenenergie* die Laufzeit bis zur `maximalen Laufzeit` erweitern. Das Setzen einer `minimalen Laufzeit` von 0 führt dazu, dass das Gerät ausschliesslich mit Überschussenergie betrieben wird. Wenn diese nicht vorhanden ist, wird das Gerät nicht eingeschaltet.
 

@@ -40,7 +40,8 @@ export class ScheduleRequestEnergyComponent implements OnChanges, OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     this.form = this.parent.form;
     if (changes.energyRequest) {
-      if (changes.energyRequest.currentValue) {
+      // a request of another type may still be set if the type was changed in the form
+      if (changes.energyRequest.currentValue?.['@class'] === EnergyRequest.TYPE) {
         this.energyRequest = changes.energyRequest.currentValue;
       } else {
         this.energyRequest = new EnergyRequest();

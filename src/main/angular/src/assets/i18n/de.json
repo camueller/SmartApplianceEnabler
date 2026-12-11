@@ -407,12 +407,15 @@
   "ScheduleComponent.timeframeType": "Zeitrahmen",
   "de.avanux.smartapplianceenabler.schedule.DayTimeframe": "Tagesplan",
   "de.avanux.smartapplianceenabler.schedule.ConsecutiveDaysTimeframe": "Mehrtagesplan",
+  "de.avanux.smartapplianceenabler.schedule.DurationTimeframe": "Zeitdauerplan",
 
   "ScheduleComponent.requestType": "Anforderungsart",
   "de.avanux.smartapplianceenabler.schedule.RuntimeRequest": "Laufzeit",
   "de.avanux.smartapplianceenabler.schedule.EnergyRequest": "Energie",
   "de.avanux.smartapplianceenabler.schedule.SocRequest": "Soll-SOC",
 
+  "ScheduleTimeframeDayComponent.allDay": "ganztags",
+  "ScheduleTimeframeDayComponent.startEnd": "Start/Ende",
   "ScheduleTimeframeDayComponent.startTime": "Startzeit [HH:MM]",
   "ScheduleTimeframeDayComponent.endTime": "Endzeit [HH:MM]",
   "ScheduleTimeframeDayComponent.daysOfWeekValues": "Wochen-/Feiertag(e)",
@@ -429,12 +432,16 @@
   "ScheduleTimeframeConsecutivedaysComponent.error.startTime_pattern": "Die Startzeit muss in 'Stunden:Minuten' angegeben werden",
   "ScheduleTimeframeConsecutivedaysComponent.error.endTime_pattern": "Die Endzeit muss in 'Stunden:Minuten' angegeben werden",
 
+  "ScheduleTimeframeDurationComponent.duration": "Dauer [HH:MM]",
+  "ScheduleTimeframeDurationComponent.error.duration_pattern": "Die Dauer muss als 'Stunden:Minuten' angegeben werden",
+
   "ScheduleRequestRuntimeComponent.enabled": "externe Aktivierung",
   "ScheduleRequestRuntimeComponent.minRuntime": "Mindestlaufzeit [HH:MM]",
   "ScheduleRequestRuntimeComponent.minRuntime.tooltip": "Wenn eine Mindestlaufzeit angegeben wird, wird diese Laufzeit sichergestellt. Sie kann bei vorhandenem PV-Überschuss bis zur maximalen Laufzeit erweitert werden. Bei Angabe von 0:00 wird das Gerät ausschliesslich bei vorhandenem PV-Überschuss laufen.",
   "ScheduleRequestRuntimeComponent.maxRuntime": "Maximale Laufzeit [HH:MM]",
   "ScheduleRequestRuntimeComponent.maxRuntime.tooltip": "Die maximale Laufzeit wird gerantiert, wenn keine Mindestlaufzeit angegeben ist. Wenn eine Mindestlaufzeit angegeben ist, kann bei vorhandenem PV-Überschuss die Laufzeit bis zur maximalen Laufzeit erweitert werden.",
   "ScheduleRequestRuntimeComponent.error.minRuntime_pattern": "Die minimale Laufzeit muss in 'Stunden:Minuten' angegeben werden",
+  "ScheduleRequestRuntimeComponent.error.maxRuntime_custom": "Die maximale Laufzeit darf nicht größer sein als die Dauer des Zeitrahmens",
   "ScheduleRequestRuntimeComponent.error.maxRuntime_pattern": "Die maximale Laufzeit muss in 'Stunden:Minuten' angegeben werden",
 
   "ScheduleRequestEnergyComponent.enabled": "externe Aktivierung",

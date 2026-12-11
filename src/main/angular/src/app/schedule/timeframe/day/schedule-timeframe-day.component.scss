@@ -1,4 +1,7 @@
 .ScheduleTimeframeDayComponent {
+  &__allDay {
+    align-self: center;
+  }
   &__daysOfWeekValues {
     width: 38rem;
   }

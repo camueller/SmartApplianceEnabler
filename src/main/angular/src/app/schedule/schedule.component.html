@@ -57,6 +57,12 @@
         [enabled]="isEnabled()"
       ></app-schedule-timeframe-consecutivedays>
     }
+    @if (isDurationTimeframe()) {
+      <app-schedule-timeframe-duration
+        [durationTimeframe]="schedule.timeframe"
+        [enabled]="isEnabled()"
+      ></app-schedule-timeframe-duration>
+    }
     @if (isRuntimeRequest()) {
       <app-schedule-request-runtime
         [runtimeRequest]="schedule.request"

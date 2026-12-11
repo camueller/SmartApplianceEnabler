@@ -34,7 +34,8 @@ public class Schedule {
     private Request request;
     @XmlElements({
             @XmlElement(name = "DayTimeframe", type = DayTimeframe.class),
-            @XmlElement(name = "ConsecutiveDaysTimeframe", type = ConsecutiveDaysTimeframe.class)
+            @XmlElement(name = "ConsecutiveDaysTimeframe", type = ConsecutiveDaysTimeframe.class),
+            @XmlElement(name = "DurationTimeframe", type = DurationTimeframe.class)
     })
     private Timeframe timeframe;
 

@@ -24,6 +24,8 @@ import {isRequired} from 'src/app/shared/form-util';
     standalone: false
 })
 export class ScheduleTimeframeDayComponent implements OnChanges, OnInit {
+  static readonly DEFAULT_START = '00:00';
+  static readonly DEFAULT_END = '23:59';
   @Input()
   dayTimeFrame: DayTimeframe;
   @Input()
@@ -48,7 +50,8 @@ export class ScheduleTimeframeDayComponent implements OnChanges, OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     this.form = this.parent.form;
     if (changes.dayTimeFrame) {
-      if (changes.dayTimeFrame.currentValue) {
+      // a timeframe of another type may still be set if the type was changed in the form
+      if (changes.dayTimeFrame.currentValue?.['@class'] === DayTimeframe.TYPE) {
         this.dayTimeFrame = changes.dayTimeFrame.currentValue;
       } else {
         this.dayTimeFrame = new DayTimeframe();
@@ -74,11 +77,21 @@ export class ScheduleTimeframeDayComponent implements OnChanges, OnInit {
     });
   }
 
+  get allDay(): boolean {
+    return this.form.controls.allDay.value;
+  }
+
   get startTime() {
+    if (this.allDay) {
+      return ScheduleTimeframeDayComponent.DEFAULT_START;
+    }
     return this.dayTimeFrame.start && TimeUtil.timestringFromTimeOfDay(this.dayTimeFrame.start);
   }
 
   get endTime() {
+    if (this.allDay) {
+      return ScheduleTimeframeDayComponent.DEFAULT_END;
+    }
     return this.dayTimeFrame.end && TimeUtil.timestringFromTimeOfDay(this.dayTimeFrame.end);
   }
 
@@ -88,8 +101,10 @@ export class ScheduleTimeframeDayComponent implements OnChanges, OnInit {
 
   setEnabled(enabled: boolean) {
     if (enabled) {
+      this.form.controls.allDay.enable();
       this.form.controls.daysOfWeekValues.enable();
     } else {
+      this.form.controls.allDay.disable();
       this.form.controls.daysOfWeekValues.disable();
     }
   }
@@ -99,21 +114,24 @@ export class ScheduleTimeframeDayComponent implements OnChanges, OnInit {
   }
 
   expandParentForm() {
+    // start and end are optional; without them the timeframe covers the whole day
+    this.form.addControl('allDay', new FormControl(!(this.dayTimeFrame.start || this.dayTimeFrame.end)));
     this.form.addControl('daysOfWeekValues', new FormControl(this.daysOfWeekValues));
   }
 
   updateModelFromForm(): DayTimeframe | undefined {
     const daysOfWeekValues = this.form.controls.daysOfWeekValues.value;
-    const startTime = this.startTimeComp.updateModelFromForm();
-    const endTime = this.endTimeComp.updateModelFromForm();
+    const allDay = this.allDay;
+    const startTime = allDay ? undefined : this.startTimeComp.updateModelFromForm();
+    const endTime = allDay ? undefined : this.endTimeComp.updateModelFromForm();
 
-    if (!(daysOfWeekValues || startTime || endTime)) {
+    if (!(allDay || daysOfWeekValues || startTime || endTime)) {
       return undefined;
     }
 
     this.dayTimeFrame.daysOfWeek = TimeUtil.toDaysOfWeek(daysOfWeekValues);
-    this.dayTimeFrame.start = TimeOfDay.fromString(startTime);
-    this.dayTimeFrame.end = TimeOfDay.fromString(endTime);
+    this.dayTimeFrame.start = startTime ? TimeOfDay.fromString(startTime) : undefined;
+    this.dayTimeFrame.end = endTime ? TimeOfDay.fromString(endTime) : undefined;
     return this.dayTimeFrame;
   }
 }

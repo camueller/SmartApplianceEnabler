@@ -528,6 +528,7 @@
             <xs:choice minOccurs="1" maxOccurs="1">
                 <xs:element name="DayTimeframe" type="DayTimeframeType" />
                 <xs:element name="ConsecutiveDaysTimeframe" type="ConsecutiveDaysTimeframeType" />
+                <xs:element name="DurationTimeframe" type="DurationTimeframeType" />
             </xs:choice>
         </xs:sequence>
         <xs:attribute name="id" type="xs:NCName" />
@@ -544,8 +545,8 @@
 
     <xs:complexType name="DayTimeframeType">
         <xs:sequence>
-            <xs:element name="Start" type="TimeOfDayType" />
-            <xs:element name="End" type="TimeOfDayType" />
+            <xs:element name="Start" type="TimeOfDayType" minOccurs="0" />
+            <xs:element name="End" type="TimeOfDayType" minOccurs="0" />
             <xs:element name="DayOfWeek" type="xs:int" minOccurs="0" maxOccurs="7" />
         </xs:sequence>
     </xs:complexType>
@@ -557,6 +558,10 @@
         </xs:sequence>
     </xs:complexType>
 
+    <xs:complexType name="DurationTimeframeType">
+        <xs:attribute name="duration" type="xs:int" use="required" />
+    </xs:complexType>
+
     <xs:complexType name="TimeOfDayType">
         <xs:attribute name="hour" type="xs:int" use="required"/>
         <xs:attribute name="minute" type="xs:int" use="required"/>
@@ -565,9 +570,9 @@
 
     <xs:complexType name="TimeOfDayOfWeekType">
         <xs:attribute name="dayOfWeek" type="xs:int" use="required"/>
-        <xs:attribute name="hour" type="xs:int" use="required"/>
-        <xs:attribute name="minute" type="xs:int" use="required"/>
-        <xs:attribute name="second" type="xs:int" use="required"/>
+        <xs:attribute name="hour" type="xs:int"/>
+        <xs:attribute name="minute" type="xs:int"/>
+        <xs:attribute name="second" type="xs:int"/>
     </xs:complexType>
 
     <xs:complexType name="RuntimeRequestType">

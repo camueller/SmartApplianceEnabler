@@ -38,6 +38,9 @@ import {ScheduleTimeframeDayComponent} from './timeframe/day/schedule-timeframe-
 import {RuntimeRequest} from './request/runtime/runtime-request';
 import {EnergyRequest} from './request/energy/energy-request';
 import {DayTimeframe} from './timeframe/day/day-timeframe';
+import {TimeUtil} from '../shared/time-util';
+import {DurationTimeframe} from './timeframe/duration/duration-timeframe';
+import {ScheduleTimeframeDurationComponent} from './timeframe/duration/schedule-timeframe-duration.component';
 import {ConsecutiveDaysTimeframe} from './timeframe/consecutivedays/consecutive-days-timeframe';
 import {ScheduleRequestEnergyComponent} from './request/energy/schedule-request-energy.component';
 import {ScheduleRequestRuntimeComponent} from './request/runtime/schedule-request-runtime.component';
@@ -73,6 +76,8 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
   timeframeDayComp: ScheduleTimeframeDayComponent;
   @ViewChild(ScheduleTimeframeConsecutivedaysComponent)
   timeframeConsecutiveDaysComp: ScheduleTimeframeConsecutivedaysComponent;
+  @ViewChild(ScheduleTimeframeDurationComponent)
+  timeframeDurationComp: ScheduleTimeframeDurationComponent;
   @ViewChild(ScheduleRequestRuntimeComponent)
   requestRuntimeComp: ScheduleRequestRuntimeComponent;
   @ViewChild(ScheduleRequestEnergyComponent)
@@ -129,6 +134,10 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
     return this.form.controls.timeframeType?.value === simpleTimeframeType(ConsecutiveDaysTimeframe.TYPE);
   }
 
+  isDurationTimeframe() {
+    return this.form.controls.timeframeType?.value === simpleTimeframeType(DurationTimeframe.TYPE);
+  }
+
   isRuntimeRequest() {
     return this.form.controls.requestType?.value === simpleRequestType(RuntimeRequest.TYPE);
   }
@@ -161,21 +170,69 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
     this.form.addControl('enabled', new FormControl(this.schedule.enabled));
     this.form.addControl('timeframeType', new FormControl(this.timeframeType, Validators.required));
     this.form.addControl('requestType', new FormControl(this.requestType, Validators.required));
+    this.form.valueChanges.subscribe(() => this.validateRuntimeWithinDuration(true));
     this.form.controls.enabled.valueChanges.subscribe(value => {
       this.setEnabled(value);
       this.form.markAsDirty();
     });
   }
 
+  /**
+   * The maximum runtime of a runtime request must not exceed the length of a duration or day timeframe.
+   * The controls are created by child components, so the error is set on the runtime control from here.
+   */
+  validateRuntimeWithinDuration(markAsDirty = false) {
+    const maxRuntimeControl = this.form.get('maxRuntime');
+    if (!maxRuntimeControl) {
+      return;
+    }
+    const maxRuntime: string = maxRuntimeControl.value;
+    const windowSeconds = this.isRuntimeRequest() ? this.getTimeframeWindowSeconds() : undefined;
+    const exceeded = !!maxRuntime && windowSeconds !== undefined
+      && TimeUtil.toSeconds(maxRuntime) > windowSeconds;
+    const {custom, ...otherErrors} = maxRuntimeControl.errors || {};
+    if (exceeded === !!custom) {
+      return;
+    }
+    const errors = exceeded ? {...otherErrors, custom: true} : otherErrors;
+    maxRuntimeControl.setErrors(Object.keys(errors).length > 0 ? errors : null);
+    if (exceeded && markAsDirty) {
+      maxRuntimeControl.markAsDirty();
+    }
+  }
+
+  private getTimeframeWindowSeconds(): number | undefined {
+    if (this.isDurationTimeframe()) {
+      const duration: string = this.form.get('duration')?.value;
+      return duration ? TimeUtil.toSeconds(duration) : undefined;
+    }
+    if (this.isDayTimeframe()) {
+      if (this.form.get('allDay')?.value) {
+        return TimeUtil.toSeconds(ScheduleTimeframeDayComponent.DEFAULT_END);
+      }
+      const start: string = this.form.get('startTime')?.value;
+      const end: string = this.form.get('endTime')?.value;
+      if (!start || !end) {
+        return undefined;
+      }
+      const seconds = TimeUtil.toSeconds(end) - TimeUtil.toSeconds(start);
+      return seconds < 0 ? seconds + 24 * 3600 : seconds;
+    }
+    return undefined;
+  }
+
   updateModelFromForm(): Schedule | undefined {
     const enabled = this.form.controls.enabled.value;
 
-    let timeframe: DayTimeframe | ConsecutiveDaysTimeframe;
+    let timeframe: DayTimeframe | ConsecutiveDaysTimeframe | DurationTimeframe;
     if (this.isDayTimeframe()) {
       timeframe = this.timeframeDayComp.updateModelFromForm();
     }
     if (this.isConsecutiveDaysTimeframe()) {
       timeframe = this.timeframeConsecutiveDaysComp.updateModelFromForm();
+    }
+    if (this.isDurationTimeframe()) {
+      timeframe = this.timeframeDurationComp.updateModelFromForm();
     }
 
     let request: RuntimeRequest | EnergyRequest | SocRequest;

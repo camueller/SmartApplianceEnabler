@@ -5,11 +5,12 @@ import {ConsecutiveDaysTimeframe} from './consecutive-days-timeframe';
 import {ErrorMessages} from '../../../shared/error-messages';
 import {DayOfWeek, DaysOfWeek} from '../../../shared/days-of-week';
 import {TimeUtil} from '../../../shared/time-util';
-import {ERROR_INPUT_REQUIRED, ErrorMessage, ValidatorType} from '../../../shared/error-message';
+import {ErrorMessage, ValidatorType} from '../../../shared/error-message';
 import {ErrorMessageHandler} from '../../../shared/error-message-handler';
 import {Logger} from '../../../log/logger';
 import {TimepickerComponent} from '../../../material/timepicker/timepicker.component';
 import {getValidInt, isRequired} from '../../../shared/form-util';
+import {ScheduleTimeframeDayComponent} from '../day/schedule-timeframe-day.component';
 import {ScheduleTimeframeConsecutivedaysModel} from './schedule-timeframe-consecutivedays.model';
 
 @Component({
@@ -47,7 +48,8 @@ export class ScheduleTimeframeConsecutivedaysComponent implements OnChanges, OnI
   ngOnChanges(changes: SimpleChanges): void {
     this.form = this.parent.form;
     if (changes.consecutiveDaysTimeframe) {
-      if (changes.consecutiveDaysTimeframe.currentValue) {
+      // a timeframe of another type may still be set if the type was changed in the form
+      if (changes.consecutiveDaysTimeframe.currentValue?.['@class'] === ConsecutiveDaysTimeframe.TYPE) {
         this.consecutiveDaysTimeframe = changes.consecutiveDaysTimeframe.currentValue;
       } else {
         this.consecutiveDaysTimeframe = new ConsecutiveDaysTimeframe();
@@ -62,15 +64,21 @@ export class ScheduleTimeframeConsecutivedaysComponent implements OnChanges, OnI
   ngOnInit() {
     DaysOfWeek.getDows(this.translate).subscribe(daysOfWeek => this.daysOfWeek = daysOfWeek);
     this.errorMessages = new ErrorMessages('ScheduleTimeframeDayComponent.error.', [
-      new ErrorMessage('startTime', ValidatorType.required, ERROR_INPUT_REQUIRED, true),
       new ErrorMessage('startTime', ValidatorType.pattern),
-      new ErrorMessage('endTime', ValidatorType.required, ERROR_INPUT_REQUIRED, true),
       new ErrorMessage('endTime', ValidatorType.pattern),
     ], this.translate);
     this.expandParentForm();
     this.form.statusChanges.subscribe(() => {
       this.errors = this.errorMessageHandler.applyErrorMessages(this.form, this.errorMessages);
     });
+  }
+
+  get defaultStartTime() {
+    return ScheduleTimeframeDayComponent.DEFAULT_START;
+  }
+
+  get defaultEndTime() {
+    return ScheduleTimeframeDayComponent.DEFAULT_END;
   }
 
   get startDayOfWeek() {
@@ -114,7 +122,7 @@ export class ScheduleTimeframeConsecutivedaysComponent implements OnChanges, OnI
     const endDayOfWeek = getValidInt(this.form.controls.endDayOfWeek.value);
     const endTime = this.endTimeComp.updateModelFromForm();
 
-    if (!(startDayOfWeek || startTime || endDayOfWeek || endTime)) {
+    if (!(startDayOfWeek || endDayOfWeek)) {
       return undefined;
     }
 

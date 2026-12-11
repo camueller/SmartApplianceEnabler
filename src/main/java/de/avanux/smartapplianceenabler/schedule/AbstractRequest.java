@@ -125,7 +125,12 @@ abstract public class AbstractRequest implements Request {
 
     @Override
     public void setEnabled(boolean enabled) {
+        boolean newlyEnabled = enabled && !Boolean.TRUE.equals(this.enabled);
         this.enabled = enabled;
+        if(newlyEnabled && timeframeInterval != null) {
+            // the window of a duration based timeframe starts when the request is enabled
+            timeframeInterval.adjustToDuration(LocalDateTime.now());
+        }
     }
 
     @Override

@@ -20,6 +20,7 @@ import {RuntimeRequest} from './request/runtime/runtime-request';
 import {EnergyRequest} from './request/energy/energy-request';
 import {DayTimeframe} from './timeframe/day/day-timeframe';
 import {ConsecutiveDaysTimeframe} from './timeframe/consecutivedays/consecutive-days-timeframe';
+import {DurationTimeframe} from './timeframe/duration/duration-timeframe';
 import {SocRequest} from './request/soc/soc-request';
 
 export function simpleTimeframeType(timeframeType: string) {
@@ -34,7 +35,7 @@ export class Schedule {
   '@class' = 'de.avanux.smartapplianceenabler.schedule.Schedule';
   enabled: boolean;
   request: RuntimeRequest | EnergyRequest | SocRequest;
-  timeframe: DayTimeframe | ConsecutiveDaysTimeframe;
+  timeframe: DayTimeframe | ConsecutiveDaysTimeframe | DurationTimeframe;
 
   public constructor(init?: Partial<Schedule>) {
     Object.assign(this, init);
@@ -46,6 +47,8 @@ export class Schedule {
         return DayTimeframe.TYPE;
       } else if (this.timeframe['@class'] === ConsecutiveDaysTimeframe.TYPE) {
         return ConsecutiveDaysTimeframe.TYPE;
+      } else if (this.timeframe['@class'] === DurationTimeframe.TYPE) {
+        return DurationTimeframe.TYPE;
       }
     }
     return undefined;

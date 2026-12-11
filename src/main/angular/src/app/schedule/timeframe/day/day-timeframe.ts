@@ -26,8 +26,8 @@ export class DayTimeframe {
   }
 
   '@class' = DayTimeframe.TYPE;
-  start: TimeOfDay;
-  end: TimeOfDay;
+  start?: TimeOfDay;
+  end?: TimeOfDay;
   daysOfWeek: DayOfWeek[];
   daysOfWeekValues: number[];
 

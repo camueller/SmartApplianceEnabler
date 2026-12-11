@@ -6,9 +6,12 @@ If a control type has been configured that allows the device to be controlled, s
 A schedule has a time frame to which it refers:
 - `Day`: refers to one/all days of the week
 - `Consecutive days`: refers to a duration longer than 24 hours but no more than one week
+- `Duration`: refers to a period that starts immediately and ends after a specified number of hours/minutes
 
-A daily schedule can be specified to apply on public holidays.
+A `Day` schedule can be specified to apply on public holidays.
 This takes precedence over other daily schedules that would apply according to the day of the week. The prerequisite for this is that [holiday handling activated in the configuration](Settings_EN.md#user-content-holidays) has been activated.
+
+A `Duration` schedule can only be selected for devices with starting current detection. For example, for a dishwasher whose starting current is detected in the evening, it can be specified that it must be finished within 12 hours.
 
 In addition to the time frame, a schedule also has a `request type`, which (except for [appliances with variable power consumption](#-special-features--for-consumer-with-variable-power-consumption)) is always `runtime`. A time window is defined via the `start time` and the `end time` within which the *Sunny Home Manager* must ensure the `maximum runtime` regardless of the presence of PV power. If the (optional) `minimum runtime` is also specified, the *Sunny Home Manager* will only ensure this runtime, but will extend the runtime up to the `maximum runtime` if there is *excess energy*. Setting the 'minimum runtime' of 0 means that the device is only operated with excess energy. If this is not present, the device will not turn on.
 

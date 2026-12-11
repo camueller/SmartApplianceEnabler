@@ -21,6 +21,7 @@ package de.avanux.smartapplianceenabler.webservice;
 import com.google.gson.*;
 import de.avanux.smartapplianceenabler.schedule.ConsecutiveDaysTimeframe;
 import de.avanux.smartapplianceenabler.schedule.DayTimeframe;
+import de.avanux.smartapplianceenabler.schedule.DurationTimeframe;
 import de.avanux.smartapplianceenabler.schedule.Timeframe;
 
 import java.lang.reflect.Type;
@@ -39,6 +40,8 @@ public class TimeframeTypeAdapter extends TypeAdapter<Timeframe> implements
                     return context.deserialize(jsonObject, DayTimeframe.class);
                 case "de.avanux.smartapplianceenabler.schedule.ConsecutiveDaysTimeframe":
                     return context.deserialize(jsonObject, ConsecutiveDaysTimeframe.class);
+                case "de.avanux.smartapplianceenabler.schedule.DurationTimeframe":
+                    return context.deserialize(jsonObject, DurationTimeframe.class);
             }
         }
         throw new RuntimeException("Unhandled Timeframe " + clazz);
