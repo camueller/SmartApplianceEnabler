@@ -545,8 +545,8 @@
 
     <xs:complexType name="DayTimeframeType">
         <xs:sequence>
-            <xs:element name="Start" type="TimeOfDayType" />
-            <xs:element name="End" type="TimeOfDayType" />
+            <xs:element name="Start" type="TimeOfDayType" minOccurs="0" />
+            <xs:element name="End" type="TimeOfDayType" minOccurs="0" />
             <xs:element name="DayOfWeek" type="xs:int" minOccurs="0" maxOccurs="7" />
         </xs:sequence>
     </xs:complexType>

@@ -34,6 +34,8 @@ import java.util.List;
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DayTimeframe extends AbstractTimeframe implements Timeframe {
     public static final int DOW_HOLIDAYS = 8;
+    public static final TimeOfDay DEFAULT_START = new TimeOfDay(0, 0, 0);
+    public static final TimeOfDay DEFAULT_END = new TimeOfDay(23, 59, 59);
     @XmlElement(name = "Start")
     private TimeOfDay start;
     @XmlElement(name = "End")
@@ -61,12 +63,18 @@ public class DayTimeframe extends AbstractTimeframe implements Timeframe {
         }
     }
 
+    /**
+     * Returns the start time or {@link #DEFAULT_START} if none was configured.
+     */
     public TimeOfDay getStart() {
-        return start;
+        return start != null ? start : DEFAULT_START;
     }
 
+    /**
+     * Returns the end time or {@link #DEFAULT_END} if none was configured.
+     */
     public TimeOfDay getEnd() {
-        return end;
+        return end != null ? end : DEFAULT_END;
     }
 
     public List<Integer> getDaysOfWeekValues() {
@@ -89,51 +97,46 @@ public class DayTimeframe extends AbstractTimeframe implements Timeframe {
     }
 
     protected Interval buildMidnightAdjustedInterval(LocalDateTime now) {
-        if(start != null && end != null) {
-            LocalDateTime earliestStartDateTime = LocalDate.from(now).atTime(start.toLocalTime());
-            LocalDateTime latestEndDateTime = LocalDate.from(now).atTime(end.toLocalTime());
-            if(isOverMidnight(earliestStartDateTime, latestEndDateTime)) {
-                if(now.toLocalTime().isAfter(start.toLocalTime())) {
-                    // before midnight
-                    latestEndDateTime = latestEndDateTime.plusHours(24);
-                }
-                else if(now.toLocalTime().isBefore(end.toLocalTime())){
-                    // after midnight, before end
-                    earliestStartDateTime = earliestStartDateTime.minusHours(24);
-                }
-                else {
-                    // after midnight, after end
-                    latestEndDateTime = latestEndDateTime.plusHours(24);
-                }
+        LocalDateTime earliestStartDateTime = LocalDate.from(now).atTime(getStart().toLocalTime());
+        LocalDateTime latestEndDateTime = LocalDate.from(now).atTime(getEnd().toLocalTime());
+        if(isOverMidnight(earliestStartDateTime, latestEndDateTime)) {
+            if(now.toLocalTime().isAfter(getStart().toLocalTime())) {
+                // before midnight
+                latestEndDateTime = latestEndDateTime.plusHours(24);
             }
-            return new Interval(earliestStartDateTime, latestEndDateTime);
+            else if(now.toLocalTime().isBefore(getEnd().toLocalTime())){
+                // after midnight, before end
+                earliestStartDateTime = earliestStartDateTime.minusHours(24);
+            }
+            else {
+                // after midnight, after end
+                latestEndDateTime = latestEndDateTime.plusHours(24);
+            }
         }
-        return null;
+        return new Interval(earliestStartDateTime, latestEndDateTime);
     }
 
     @Override
     public List<TimeframeInterval> getIntervals(LocalDateTime now) {
         List<TimeframeInterval> intervals = new ArrayList<>();
-        if(start != null && end != null) {
-            Interval interval = buildMidnightAdjustedInterval(now);
-            List<Integer> dowValues = getDaysOfWeekValues();
-            // if today's interval already ended we ignore today
-            int dayOffset = (interval.getEnd().isBefore(now) ? 1 : 0);
-            for(int i=dayOffset; i<7+dayOffset; i++) {
-                LocalDateTime timeFrameStart = interval.getStart().plusDays(i);
-                LocalDateTime timeFrameEnd = interval.getEnd().plusDays(i);
-                if(dowValues != null) {
-                    int dow = timeFrameStart.getDayOfWeek().getValue();
-                    if(dowValues.contains(DOW_HOLIDAYS) && isHoliday(timeFrameStart.toLocalDate())) {
-                        dow = DOW_HOLIDAYS;
-                    }
-                    if(dowValues.contains(dow)) {
-                        intervals.add(createTimeframeInterval(new Interval(timeFrameStart, timeFrameEnd), schedule.getRequest()));
-                    }
+        Interval interval = buildMidnightAdjustedInterval(now);
+        List<Integer> dowValues = getDaysOfWeekValues();
+        // if today's interval already ended we ignore today
+        int dayOffset = (interval.getEnd().isBefore(now) ? 1 : 0);
+        for(int i=dayOffset; i<7+dayOffset; i++) {
+            LocalDateTime timeFrameStart = interval.getStart().plusDays(i);
+            LocalDateTime timeFrameEnd = interval.getEnd().plusDays(i);
+            if(dowValues != null) {
+                int dow = timeFrameStart.getDayOfWeek().getValue();
+                if(dowValues.contains(DOW_HOLIDAYS) && isHoliday(timeFrameStart.toLocalDate())) {
+                    dow = DOW_HOLIDAYS;
                 }
-                else {
+                if(dowValues.contains(dow)) {
                     intervals.add(createTimeframeInterval(new Interval(timeFrameStart, timeFrameEnd), schedule.getRequest()));
                 }
+            }
+            else {
+                intervals.add(createTimeframeInterval(new Interval(timeFrameStart, timeFrameEnd), schedule.getRequest()));
             }
         }
         return intervals;
@@ -168,19 +171,9 @@ public class DayTimeframe extends AbstractTimeframe implements Timeframe {
     public String toString() {
         String text = "";
 
-        if(start != null) {
-            text += start.toString();
-        }
-        else {
-            text += "?";
-        }
+        text += getStart().toString();
         text += "-";
-        if(end != null) {
-            text += end.toString();
-        }
-        else {
-            text += "?";
-        }
+        text += getEnd().toString();
         if(daysOfWeek != null) {
             List<String> dowStrings = new ArrayList<>();
             for(DayOfWeek dow : daysOfWeek) {

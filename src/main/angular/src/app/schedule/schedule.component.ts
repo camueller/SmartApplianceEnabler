@@ -178,7 +178,7 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
   }
 
   /**
-   * The maximum runtime of a runtime request must not exceed the duration of a duration timeframe.
+   * The maximum runtime of a runtime request must not exceed the length of a duration or day timeframe.
    * The controls are created by child components, so the error is set on the runtime control from here.
    */
   validateRuntimeWithinDuration(markAsDirty = false) {
@@ -187,10 +187,9 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
       return;
     }
     const maxRuntime: string = maxRuntimeControl.value;
-    const duration: string = this.form.get('duration')?.value;
-    const exceeded = this.isDurationTimeframe() && this.isRuntimeRequest()
-      && !!maxRuntime && !!duration
-      && TimeUtil.toSeconds(maxRuntime) > TimeUtil.toSeconds(duration);
+    const windowSeconds = this.isRuntimeRequest() ? this.getTimeframeWindowSeconds() : undefined;
+    const exceeded = !!maxRuntime && windowSeconds !== undefined
+      && TimeUtil.toSeconds(maxRuntime) > windowSeconds;
     const {custom, ...otherErrors} = maxRuntimeControl.errors || {};
     if (exceeded === !!custom) {
       return;
@@ -200,6 +199,26 @@ export class ScheduleComponent implements OnChanges, AfterViewInit {
     if (exceeded && markAsDirty) {
       maxRuntimeControl.markAsDirty();
     }
+  }
+
+  private getTimeframeWindowSeconds(): number | undefined {
+    if (this.isDurationTimeframe()) {
+      const duration: string = this.form.get('duration')?.value;
+      return duration ? TimeUtil.toSeconds(duration) : undefined;
+    }
+    if (this.isDayTimeframe()) {
+      if (this.form.get('allDay')?.value) {
+        return TimeUtil.toSeconds(ScheduleTimeframeDayComponent.DEFAULT_END);
+      }
+      const start: string = this.form.get('startTime')?.value;
+      const end: string = this.form.get('endTime')?.value;
+      if (!start || !end) {
+        return undefined;
+      }
+      const seconds = TimeUtil.toSeconds(end) - TimeUtil.toSeconds(start);
+      return seconds < 0 ? seconds + 24 * 3600 : seconds;
+    }
+    return undefined;
   }
 
   updateModelFromForm(): Schedule | undefined {

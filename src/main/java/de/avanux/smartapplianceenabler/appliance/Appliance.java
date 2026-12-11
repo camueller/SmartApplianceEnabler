@@ -304,17 +304,29 @@ public class Appliance implements Validateable, TimeframeIntervalChangedListener
         }
         if(schedules != null) {
             for(Schedule schedule : schedules) {
-                if(schedule.getTimeframe() instanceof DurationTimeframe
-                        && schedule.getRequest() instanceof RuntimeRequest) {
-                    Integer duration = ((DurationTimeframe) schedule.getTimeframe()).getDuration();
+                if(schedule.getRequest() instanceof RuntimeRequest) {
+                    Integer window = getTimeframeWindowSeconds(schedule.getTimeframe());
                     Integer max = ((RuntimeRequest) schedule.getRequest()).getMax(LocalDateTime.now());
-                    if(duration != null && max != null && max > duration) {
-                        logger.error("{}: Max runtime {}s exceeds duration {}s of DurationTimeframe", id, max, duration);
+                    if(window != null && max != null && max > window) {
+                        logger.error("{}: Max runtime {}s exceeds timeframe duration {}s", id, max, window);
                         throw new ConfigurationException();
                     }
                 }
             }
         }
+    }
+
+    private Integer getTimeframeWindowSeconds(Timeframe timeframe) {
+        if(timeframe instanceof DurationTimeframe) {
+            return ((DurationTimeframe) timeframe).getDuration();
+        }
+        if(timeframe instanceof DayTimeframe) {
+            DayTimeframe dayTimeframe = (DayTimeframe) timeframe;
+            int seconds = dayTimeframe.getEnd().toLocalTime().toSecondOfDay()
+                    - dayTimeframe.getStart().toLocalTime().toSecondOfDay();
+            return seconds < 0 ? seconds + 24 * 3600 : seconds;
+        }
+        return null;
     }
 
     public void start(Timer timer) {

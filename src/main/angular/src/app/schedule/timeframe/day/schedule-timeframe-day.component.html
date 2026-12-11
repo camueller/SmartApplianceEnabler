@@ -1,9 +1,13 @@
 <div class="ScheduleTimeframeDayComponent sae__fields">
+  <mat-radio-group formControlName="allDay" class="ScheduleTimeframeDayComponent__allDay">
+    <mat-radio-button [value]="true">{{'ScheduleTimeframeDayComponent.allDay' | translate}}</mat-radio-button>
+    <mat-radio-button [value]="false">{{'ScheduleTimeframeDayComponent.startEnd' | translate}}</mat-radio-button>
+  </mat-radio-group>
   <app-timepicker label="{{'ScheduleTimeframeDayComponent.startTime' | translate}}"
     formControlNameTP="startTime"
     [value]="startTime"
     [required]="true"
-    [enabled]="enabled"
+    [enabled]="enabled && !allDay"
     [width]="'7rem'"
     [errorMessages]="errorMessages"
     #startTimeComponent
@@ -12,7 +16,7 @@
     formControlNameTP="endTime"
     [value]="endTime"
     [required]="true"
-    [enabled]="enabled"
+    [enabled]="enabled && !allDay"
     [width]="'7rem'"
     [errorMessages]="errorMessages"
     #endTimeComponent

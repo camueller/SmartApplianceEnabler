@@ -412,6 +412,8 @@
   "de.avanux.smartapplianceenabler.schedule.EnergyRequest": "Energie",
   "de.avanux.smartapplianceenabler.schedule.SocRequest": "Soll-SOC",
 
+  "ScheduleTimeframeDayComponent.allDay": "ganztags",
+  "ScheduleTimeframeDayComponent.startEnd": "Start/Ende",
   "ScheduleTimeframeDayComponent.startTime": "Startzeit [HH:MM]",
   "ScheduleTimeframeDayComponent.endTime": "Endzeit [HH:MM]",
   "ScheduleTimeframeDayComponent.daysOfWeekValues": "Wochen-/Feiertag(e)",
