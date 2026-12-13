@@ -706,10 +706,29 @@ public class TimeframeIntervalHandler implements ApplianceIdConsumer {
     }
 
     public void setRuntimeDemand(LocalDateTime now, Integer runtime, Integer latestEnd, boolean acceptControlRecommendations) {
+        setRuntimeDemand(now, runtime, latestEnd, acceptControlRecommendations, false);
+    }
+
+    public void setRuntimeDemand(LocalDateTime now, Integer runtime, Integer latestEnd, boolean acceptControlRecommendations,
+                                 boolean additional) {
         final int additionalIntervalSeconds = UPDATE_QUEUE_INTERVAL_SECONDS + 1; // in order to make interval sufficient!
         final LocalDateTime requiredIntervalEnd = now.plusSeconds(
                 latestEnd != null ? latestEnd : runtime + additionalIntervalSeconds);
         TimeframeInterval timeframeInterval = getFirstTimeframeInterval();
+        if(additional) {
+            RuntimeRequest request = new RuntimeRequest(null, runtime);
+            request.setAcceptControlRecommendations(acceptControlRecommendations);
+            TimeframeInterval additionalInterval = new TimeframeInterval(new Interval(now, requiredIntervalEnd), request);
+            addTimeframeInterval(now, additionalInterval, true, false);
+            if(timeframeInterval != null) {
+                LocalDateTime start = timeframeInterval.getInterval().getStart();
+                if(!start.isAfter(requiredIntervalEnd)) {
+                    adjustSecondTimeframeIntervalStart(additionalInterval, timeframeInterval);
+                }
+            }
+            updateQueue(now);
+            return;
+        }
         if(timeframeInterval != null) {
             if(timeframeInterval.getRequest() instanceof RuntimeRequest) {
                 RuntimeRequest request;

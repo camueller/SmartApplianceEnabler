@@ -1,4 +1,9 @@
 .StatusEditComponent {
+  &__inputs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
   &__error {
     padding-bottom: 0.5rem;
   }

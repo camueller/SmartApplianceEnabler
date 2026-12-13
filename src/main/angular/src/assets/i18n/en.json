@@ -505,6 +505,7 @@
   "StatusComponent.socUnit": "%",
   "StatusComponent.chargeLatestStartRequested": "from ",
   "StatusComponent.chargeLatestEndRequested": "until ",
+  "StatusComponent.additional": "Additionally",
   "StatusComponent.buttonStart": "Start",
   "StatusComponent.buttonCancel": "Cancel",
   "StatusComponent.explanation": "Notes",

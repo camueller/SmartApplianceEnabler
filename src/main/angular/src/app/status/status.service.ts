@@ -30,8 +30,8 @@ export class StatusService extends SaeService {
       .pipe(tap(next => this.logger.debug('Suggested runtime: ' + next)));
   }
 
-  setRuntime(id: string, runtime: number): Observable<any> {
-    const url = `${SaeService.API}/runtime?id=${id}&runtime=${runtime}`;
+  setRuntime(id: string, runtime: number, additional = false): Observable<any> {
+    const url = `${SaeService.API}/runtime?id=${id}&runtime=${runtime}&additional=${additional}`;
     this.logger.debug('Set runtime using ' + url);
     return this.http.put(url, '', {responseType: 'text'});
   }

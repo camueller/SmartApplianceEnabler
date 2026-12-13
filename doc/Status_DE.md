@@ -10,19 +10,23 @@ Bei Geräten mit aktivierter [Anlaufstromerkennung](StartingCurrentDetection_DE.
 
 ## <a name="click-green"></a> Manuelles Schalten
 
-Die Ampel ermöglicht auch das **manuelle Schalten** von Geräten. Durch einen **Klick auf die grüne Lampe** kann das Gerät unabhängig von konfigurierten Zeitplänen sofort eingeschaltet werden:
+Die Ampel ermöglicht auch das **manuelle Schalten** von Geräten.
 
 ![Klick auf grünes Ampellicht](../pics/fe/StatusViewGreenHover_DE.png)
 
-Ein Klick auf die rote Lampe bewirkt das Ausschalten des Gerätes, wobei auch das Wiedereinschalten durch den *Sunny Home Manager* für das aktive Zeitfenster unterbunden wird.
-
-![Klick auf rotes Ampellicht](../pics/fe/StatusViewRedHover_DE.png)
-
-Die geplante Laufzeit muss eingegeben werden, damit der *Smart Appliance Enabler* dem *Sunny Home Manager* diese mitteilen kann. Falls für das Gerät ein Zeitplan existiert, wird das Eingabefeld mit dessen Wert für Laufzeit vorbelegt.
+Durch einen **Klick auf die grüne Lampe** öffnet sich der Dialog zum Start des Gerätes. 
 
 ![Eingabe der Laufzeit bei Ampel](../pics/fe/StatusEdit_DE.png)
 
-Durch Klick auf die `Starten`-Schaltfläche wird das Gerät sofort eingeschaltet.
+Die geplante Laufzeit muss eingegeben werden, damit der *Smart Appliance Enabler* dem *Sunny Home Manager* diese mitteilen kann.
+
+Wenn ein Zeitplan für das Gerät konfiguriert wurde, wird die dort konfigurierte Laufzeit vorbelegt. Falls das Gerät für den konfigurierten Zeitplan bereits eingeschaltet wurde, wird die Restlaufzeit vorbelegt. Die vorbelegten Werte können natürlich geändert werden. Wenn `Zusätzlich` angeklickt wird, wird die Laufzeit zusätzlich zu bereits geplanten Einschaltungen eingeplant. Ansonsten wird die nächste geplante Einschaltung vorgezogen und die eingegebene Laufzeit dafür verwendet (die ursprünlich geplante Einschaltung entfällt dementsprechend).
+
+Durch Klick auf die `Start`-Schaltfläche wird das Gerät sofort eingeschaltet.
+
+![Klick auf rotes Ampellicht](../pics/fe/StatusViewRedHover_DE.png)
+
+Ein Klick auf die rote Lampe bewirkt das Ausschalten des Gerätes, wobei auch das Wiedereinschalten durch den *Sunny Home Manager* für das aktive Zeitfenster unterbunden wird.
 
 ## <a name="click-green-ev"></a> Besonderheiten für Wallboxen
 
