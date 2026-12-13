@@ -20,6 +20,8 @@ import {StatusEditModel} from './status-edit.model';
 export class StatusEditComponent implements OnInit {
   @Input()
   applianceId: string;
+  @Input()
+  durationBased = false;
   @Output()
   beforeFormSubmit = new EventEmitter<any>();
   @Output()
@@ -72,7 +74,7 @@ export class StatusEditComponent implements OnInit {
     this.beforeFormSubmit.emit();
     const runtime = this.runtimeComp.updateModelFromForm();
     const seconds = TimeUtil.toSeconds(runtime);
-    this.statusService.setRuntime(this.applianceId, seconds, !!this.form.controls.additional.value).subscribe(() => {
+    this.statusService.setRuntime(this.applianceId, seconds, !this.durationBased && !!this.form.controls.additional.value).subscribe(() => {
       this.statusService.toggleAppliance(this.applianceId, true).subscribe(
         () => this.formSubmitted.emit(true));
     });
