@@ -1006,6 +1006,7 @@ public class SaeController {
                             applianceStatus.setLatestStart(firstTimeframeInterval.getLatestStartSeconds(now));
                         }
                         applianceStatus.setOptionalEnergy(firstTimeframeInterval.getRequest().isUsingOptionalEnergy(now));
+                        applianceStatus.setDurationBased(firstTimeframeInterval.isDurationBased());
                         if (firstTimeframeInterval.getState() == TimeframeIntervalState.QUEUED) {
                             addRequestValuesToApplianceStatus(now, applianceStatus, control, firstTimeframeInterval.getRequest(), 0);
                         }

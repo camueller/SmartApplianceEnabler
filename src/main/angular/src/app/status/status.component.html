@@ -60,6 +60,7 @@
                       @if (isEditMode(applianceStatus)) {
                         <app-status-edit
                           [applianceId]="applianceStatus.id"
+                          [durationBased]="applianceStatus.durationBased"
                           (beforeFormSubmit)="onBeforeFormSubmit()"
                           (formSubmitted)="onFormSubmitted($event)"
                           (formCancelled)="onFormCancel()"

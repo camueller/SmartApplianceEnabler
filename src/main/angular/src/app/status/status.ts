@@ -20,6 +20,7 @@ export class Status {
   variablePowerConsumer: boolean;
   interruptedSince: number;
   optionalEnergy: boolean;
+  durationBased: boolean;
   evIdCharging: number;
   state: string;
   stateLastChangedTimestamp: number;

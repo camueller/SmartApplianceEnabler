@@ -41,6 +41,7 @@ public class ApplianceStatus {
     private boolean variablePowerConsumer;
     private Integer interruptedSince;
     private boolean optionalEnergy;
+    private boolean durationBased;
     private Integer evIdCharging;
     private String state;
     private Long stateLastChangedTimestamp;
@@ -217,6 +218,14 @@ public class ApplianceStatus {
 
     public void setOptionalEnergy(boolean optionalEnergy) {
         this.optionalEnergy = optionalEnergy;
+    }
+
+    public boolean isDurationBased() {
+        return durationBased;
+    }
+
+    public void setDurationBased(boolean durationBased) {
+        this.durationBased = durationBased;
     }
 
     public Integer getEvIdCharging() {
