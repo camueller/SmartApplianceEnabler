@@ -3,10 +3,10 @@
     <DeviceInfo>
         <Identification>
             <DeviceId>F-00000001-000000000008-00</DeviceId>
-            <DeviceName>Tasmota</DeviceName>
-            <DeviceType>Other</DeviceType>
-            <DeviceSerial>222222</DeviceSerial>
-            <DeviceVendor>Viessmann</DeviceVendor>
+            <DeviceName>SMI53M72EU</DeviceName>
+            <DeviceType>DishWasher</DeviceType>
+            <DeviceSerial>016120242942002153</DeviceSerial>
+            <DeviceVendor>Bosch</DeviceVendor>
         </Identification>
         <Characteristics>
             <MaxPowerConsumption>2200</MaxPowerConsumption>

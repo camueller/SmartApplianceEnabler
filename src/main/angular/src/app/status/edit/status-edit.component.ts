@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy} from '@angular/core';
-import {FormGroup} from '@angular/forms';
+import {FormControl, FormGroup} from '@angular/forms';
 import {StatusService} from '../status.service';
 import {TimeUtil} from '../../shared/time-util';
 import {ErrorMessages} from '../../shared/error-messages';
@@ -52,7 +52,7 @@ export class StatusEditComponent implements OnInit {
   }
 
   buildForm() {
-    this.form = new FormGroup({});
+    this.form = new FormGroup({additional: new FormControl<boolean>(false)});
   }
 
   get hasErrors(): boolean {
@@ -72,7 +72,7 @@ export class StatusEditComponent implements OnInit {
     this.beforeFormSubmit.emit();
     const runtime = this.runtimeComp.updateModelFromForm();
     const seconds = TimeUtil.toSeconds(runtime);
-    this.statusService.setRuntime(this.applianceId, seconds).subscribe(() => {
+    this.statusService.setRuntime(this.applianceId, seconds, !!this.form.controls.additional.value).subscribe(() => {
       this.statusService.toggleAppliance(this.applianceId, true).subscribe(
         () => this.formSubmitted.emit(true));
     });

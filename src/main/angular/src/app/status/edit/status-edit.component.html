@@ -1,5 +1,5 @@
 <form class="StatusEditComponent" [formGroup]="form" (ngSubmit)="submitForm()">
-  <div class="StatusComponent__appliance-details-row">
+  <div class="StatusEditComponent__inputs">
     <app-timepicker label="{{'StatusComponent.plannedRunningTime' | translate}}"
       formControlNameTP="runtime"
       [value]="suggestedRuntime"
@@ -7,6 +7,7 @@
       [errorMessages]="errorMessages"
       #runtimeComponent
     ></app-timepicker>
+    <mat-checkbox formControlName="additional">{{'StatusComponent.additional' | translate}}</mat-checkbox>
   </div>
   @if (hasErrors) {
     <div class="StatusEditComponent__error">

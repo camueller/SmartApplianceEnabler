@@ -614,10 +614,16 @@ public class SaeController {
     @CrossOrigin(origins = CROSS_ORIGIN_URL)
     public void setRuntimeDemand(HttpServletResponse response,
                                  @RequestParam(value = "id") String applianceId,
-                                 @RequestParam(value = "runtime") Integer runtime) {
+                                 @RequestParam(value = "runtime") Integer runtime,
+                                 @RequestParam(value = "additional", required = false, defaultValue = "false") boolean additional) {
         synchronized (lock) {
             try {
-                if (!setRuntimeDemand(LocalDateTime.now(), applianceId, runtime, null)) {
+                logger.debug("{}: Received request to set runtime to {}s (additional={})", applianceId, runtime, additional);
+                Appliance appliance = ApplianceManager.getInstance().findAppliance(applianceId);
+                if (appliance != null) {
+                    appliance.getTimeframeIntervalHandler().setRuntimeDemand(LocalDateTime.now(), runtime, null, false, additional);
+                } else {
+                    logger.error("{}: Appliance not found", applianceId);
                     response.setStatus(HttpServletResponse.SC_NOT_FOUND);
                 }
             } catch (Throwable e) {

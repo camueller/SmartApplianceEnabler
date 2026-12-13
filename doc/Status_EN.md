@@ -10,19 +10,23 @@ For devices with activated [Starting CurrentDetection](StartingCurrentDetection_
 
 ## <a name="click-green"></a> Manual switching
 
-The traffic light also enables **manual switching** of appliances. With a **click on the green lamp**, the device can be switched on immediately, regardless of configured schedules:
+The traffic light also enables **manual switching** of appliances.
 
 ![Klick auf grünes Ampellicht](../pics/fe/StatusViewGreenHover_EN.png)
 
-A click on the red lamp causes the appliance to be switched off, whereby the *Sunny Home Manager* also prevents it from being switched on again for the active timeframe.
-
-![Klick auf rotes Ampellicht](../pics/fe/StatusViewRedHover_EN.png)
-
-The planned runtime must be entered so that the *Smart Appliance Enabler* can communicate this to the *Sunny Home Manager*. If a schedule exists for the device, the input field is pre-assigned its value for runtime.
+With a **click on the green lamp** opens the dialog for starting the appliance.
 
 ![Eingabe der Laufzeit bei Ampel](../pics/fe/StatusEdit_EN.png)
 
+The planned runtime must be entered so that the *Smart Appliance Enabler* can communicate this to the *Sunny Home Manager*.
+
+If a schedule has been configured for the appliance, the runtime defined in that schedule will be pre-filled. If the appliance has already been switched on for the configured schedule, the remaining runtime will be pre-filled instead. These pre-filled values can, of course, be modified. If `Additionally` is selected, the runtime will be scheduled in addition to any already planned switch-on times. Otherwise, the next scheduled switch-on time will be brought forward and set to the specified runtime (the originally planned switch-on time will be removed accordingly).
+
 By clicking on the `Start` button, the device is switched on immediately.
+
+![Klick auf rotes Ampellicht](../pics/fe/StatusViewRedHover_EN.png)
+
+A click on the red lamp causes the appliance to be switched off, whereby the *Sunny Home Manager* also prevents it from being switched on again for the active timeframe.
 
 ## <a name="click-green-ev"></a> Special features for wallboxes
 
