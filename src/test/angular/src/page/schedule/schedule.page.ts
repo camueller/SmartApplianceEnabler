@@ -16,6 +16,8 @@ import {RuntimeRequest} from '../../../../../main/angular/src/app/schedule/reque
 import {RuntimeRequestPage} from './runtime-request.page';
 import {ConsecutiveDaysTimeframe} from '../../../../../main/angular/src/app/schedule/timeframe/consecutivedays/consecutive-days-timeframe';
 import {ConsecutiveDaysTimeframePage} from './consecutive-days-timeframe.page';
+import {DurationTimeframe} from '../../../../../main/angular/src/app/schedule/timeframe/duration/duration-timeframe';
+import {DurationTimeframePage} from './duration-timeframe.page';
 import {SocRequest} from '../../../../../main/angular/src/app/schedule/request/soc/soc-request';
 import {SocRequestPage} from './soc-request.page';
 import {EnergyRequest} from '../../../../../main/angular/src/app/schedule/request/energy/energy-request';
@@ -43,6 +45,9 @@ export class SchedulePage {
       await ConsecutiveDaysTimeframePage.setConsecutiveDaysTimeframe(t, schedule.timeframe as ConsecutiveDaysTimeframe,
         this.selectorBase(scheduleIndex));
     }
+    if (schedule.timeframeType === DurationTimeframe.TYPE) {
+      await DurationTimeframePage.setDurationTimeframe(t, schedule.timeframe as DurationTimeframe, this.selectorBase(scheduleIndex));
+    }
 
     if (schedule.requestType === RuntimeRequest.TYPE) {
       await RuntimeRequestPage.setRuntimeRequest(t, schedule.request as RuntimeRequest, this.selectorBase(scheduleIndex));
@@ -69,6 +74,9 @@ export class SchedulePage {
     if (schedule.timeframeType === ConsecutiveDaysTimeframe.TYPE) {
       await ConsecutiveDaysTimeframePage.assertConsecutiveDaysTimeframe(t, schedule.timeframe as ConsecutiveDaysTimeframe,
         this.selectorBase(scheduleIndex));
+    }
+    if (schedule.timeframeType === DurationTimeframe.TYPE) {
+      await DurationTimeframePage.assertDurationTimeframe(t, schedule.timeframe as DurationTimeframe, this.selectorBase(scheduleIndex));
     }
 
     if (schedule.requestType === RuntimeRequest.TYPE) {

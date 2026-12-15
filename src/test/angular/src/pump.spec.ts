@@ -3,7 +3,7 @@ import {
   configurationKey,
   createAndAssertAppliance,
   createAndAssertControl,
-  createAndAssertMeter,
+  createAndAssertMeter, createAndAssertSchedules,
   fixtureName,
   testSpeed
 } from './shared/helper';
@@ -16,6 +16,7 @@ import {modbusSwitch_2modbusWrite_complete} from './fixture/control/modbus-contr
 import {ModbusSwitch} from '../../../main/angular/src/app/control/modbus/modbus-switch';
 import {Notifications} from '../../../main/angular/src/app/notification/notifications';
 import {NotificationType} from '../../../main/angular/src/app/notification/notification-type';
+import {runtimeRequest_dayTimeframe_allday} from './fixture/schedule/runtimeRequest_dayTimeframe_allday';
 
 fixture('Pump')
     .beforeEach(async t => {
@@ -31,6 +32,7 @@ function createPump(): ApplianceConfiguration {
       notifications: new Notifications()},
     control: {type: ModbusSwitch.TYPE, startingCurrentSwitchUsed: false, modbusSwitch: modbusSwitch_2modbusWrite_complete,
       notifications: new Notifications({types: [NotificationType.CONTROL_ON]})},
+    schedules: runtimeRequest_dayTimeframe_allday
   });
 }
 
@@ -44,4 +46,8 @@ test('Create Modbus meter with specific poll interval and all notifications enab
 
 test('Create Modbus control with selected notifications enabled', async t => {
   await createAndAssertControl(t, t.fixtureCtx[configurationKey(t, fixtureName(t))]);
+});
+
+test('Create Schedule for whole day everyday', async t => {
+  await createAndAssertSchedules(t, t.fixtureCtx[configurationKey(t, fixtureName(t))]);
 });

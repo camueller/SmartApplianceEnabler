@@ -1,6 +1,7 @@
 import {
-  assertInput, assertSelectOptionMulti,
-  inputText, selectOptionMulti,
+  assertInput, assertRadioSelected, assertSelectOptionMulti,
+  inputText, selectOptionMulti, setRadioSelected,
+  selectorRadioButtonsByFormControlName,
   selectorInputByFormControlName,
   selectorSelectByFormControlName,
   selectorSelectedByFormControlName
@@ -13,16 +14,29 @@ import {TimeUtil} from '../../../../../main/angular/src/app/shared/time-util';
 export class DayTimeframePage {
 
   public static async setDayTimeframe(t: TestController, dayTimeframe: DayTimeframe, selectorPrefix: string) {
-    await this.setStartTime(t, TimeUtil.timestringFromTimeOfDay(dayTimeframe.start), selectorPrefix);
-    await this.setEndTime(t, TimeUtil.timestringFromTimeOfDay(dayTimeframe.end), selectorPrefix);
-    await this.setDaysOfWeek(t, dayTimeframe.daysOfWeekValues, selectorPrefix);
+    const allDay = this.isAllDay(dayTimeframe);
+    await setRadioSelected(t, selectorRadioButtonsByFormControlName('allDay', selectorPrefix), allDay ? 0 : 1);
+    if (!allDay) {
+      await this.setStartTime(t, TimeUtil.timestringFromTimeOfDay(dayTimeframe.start!), selectorPrefix);
+      await this.setEndTime(t, TimeUtil.timestringFromTimeOfDay(dayTimeframe.end!), selectorPrefix);
+    }
+    if(dayTimeframe.daysOfWeekValues) {
+      await this.setDaysOfWeek(t, dayTimeframe.daysOfWeekValues, selectorPrefix);
+    }
   }
   public static async assertDayTimeframe(t: TestController, dayTimeframe: DayTimeframe, selectorPrefix: string) {
-    await this.assertStartTime(t, TimeUtil.timestringFromTimeOfDay(dayTimeframe.start), selectorPrefix);
-    await this.assertEndTime(t, TimeUtil.timestringFromTimeOfDay(dayTimeframe.end), selectorPrefix);
-    await this.assertDaysOfWeek(t, dayTimeframe.daysOfWeekValues, selectorPrefix);
+    const allDay = this.isAllDay(dayTimeframe);
+    await assertRadioSelected(t, selectorRadioButtonsByFormControlName('allDay', selectorPrefix), allDay ? 0 : 1);
+    await this.assertStartTime(t, allDay ? '00:00' : TimeUtil.timestringFromTimeOfDay(dayTimeframe.start!), selectorPrefix);
+    await this.assertEndTime(t, allDay ? '23:59' : TimeUtil.timestringFromTimeOfDay(dayTimeframe.end!), selectorPrefix);
+    if(dayTimeframe.daysOfWeekValues) {
+      await this.assertDaysOfWeek(t, dayTimeframe.daysOfWeekValues, selectorPrefix);
+    }
   }
 
+  private static isAllDay(dayTimeframe: DayTimeframe) {
+    return !(dayTimeframe.start || dayTimeframe.end);
+  }
 
   public static async setStartTime(t: TestController, startTime: string, selectorPrefix: string) {
     await inputText(t, selectorInputByFormControlName('startTime', selectorPrefix), startTime);

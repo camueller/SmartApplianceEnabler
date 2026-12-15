@@ -2,7 +2,7 @@ import {
     configurationKey,
     createAndAssertAppliance,
     createAndAssertControl,
-    createAndAssertMeter,
+    createAndAssertMeter, createAndAssertSchedules,
     fixtureName,
     testSpeed
 } from './shared/helper';
@@ -15,6 +15,7 @@ import {MqttElectricityMeter} from '../../../main/angular/src/app/meter/mqtt/mqt
 import {MqttSwitch} from '../../../main/angular/src/app/control/mqtt/mqtt-switch';
 import {mqttMeter} from './fixture/meter/mqtt-meter';
 import {mqttSwitch} from './fixture/control/mqtt-switch';
+import {runtimeRequest_durationTimeframe} from './fixture/schedule/runtimeRequest_durationTimeframe';
 
 
 fixture('Tasmota')
@@ -28,7 +29,8 @@ function createTasmota(): ApplianceConfiguration {
     return new ApplianceConfiguration({
         appliance: {...tasmota, id: generateApplianceId()},
         meter: {type: MqttElectricityMeter.TYPE, mqttElectricityMeter: mqttMeter},
-        control: {type: MqttSwitch.TYPE, mqttSwitch, startingCurrentSwitchUsed: false}
+        control: {type: MqttSwitch.TYPE, mqttSwitch, startingCurrentSwitchUsed: true},
+        schedules: runtimeRequest_durationTimeframe
     });
 }
 
@@ -42,4 +44,8 @@ test('Create MQTT meter', async t => {
 
 test('Create MQTT switch', async t => {
     await createAndAssertControl(t, t.fixtureCtx[configurationKey(t, fixtureName(t))]);
+});
+
+test('Create Schedule for the night', async t => {
+    await createAndAssertSchedules(t, t.fixtureCtx[configurationKey(t, fixtureName(t))]);
 });
