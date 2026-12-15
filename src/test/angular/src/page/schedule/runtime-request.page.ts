@@ -8,13 +8,13 @@ export class RuntimeRequestPage {
     if (runtimeRequest.min) {
       await this.setMinRuntime(t, runtimeRequest.min.toString(), selectorPrefix);
     }
-    await this.setMaxRuntime(t, runtimeRequest.max && TimeUtil.toHourMinute(runtimeRequest.max), selectorPrefix);
+    await this.setMaxRuntime(t, TimeUtil.toHourMinute(runtimeRequest.max), selectorPrefix);
   }
   public static async assertRuntimeRequest(t: TestController, runtimeRequest: RuntimeRequest, selectorPrefix: string) {
     if (runtimeRequest.min) {
       await this.assertMinRuntime(t, runtimeRequest.min.toString(), selectorPrefix);
     }
-    await this.assertMaxRuntime(t, runtimeRequest.max && TimeUtil.toHourMinute(runtimeRequest.max), selectorPrefix);
+    await this.assertMaxRuntime(t, TimeUtil.toHourMinute(runtimeRequest.max), selectorPrefix);
   }
 
   public static async setMinRuntime(t: TestController, minRuntime: string, selectorPrefix: string) {

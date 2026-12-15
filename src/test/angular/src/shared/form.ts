@@ -14,6 +14,10 @@ export function selectorCheckboxCheckedByFormControlName(formControlName: string
   return selectorByFormControlName(formControlName, 'mat-checkbox', 'input', selectorPrefix, selectorBase);
 }
 
+export function selectorRadioButtonsByFormControlName(formControlName: string, selectorPrefix?: string, selectorBase?: string) {
+  return selectorByFormControlName(formControlName, 'mat-radio-group', 'mat-radio-button', selectorPrefix, selectorBase);
+}
+
 export function selectorSelectByFormControlName(formControlName: string, selectorPrefix?: string, selectorBase?: string) {
   return selectorByFormControlName(formControlName, 'mat-select', undefined, selectorPrefix, selectorBase);
 }
@@ -69,7 +73,7 @@ export async function assertInput(t: TestController, selector: Selector, text: s
   await t.expect(await Selector(selector).exists).ok();
   const actual = await selector.value;
   const expected = text || '';
-  await t.expect(actual.toString()).eql(expected.toString());
+  await t.expect(actual?.toString()).eql(expected.toString());
 }
 
 export async function setCheckboxEnabled(t: TestController, selector: Selector, check: boolean) {
@@ -91,6 +95,24 @@ export async function assertCheckbox(t: TestController, selector: Selector, enab
 
 function isCheckboxChecked(t: TestController, selector: Selector) {
   return selector.filter('.mdc-checkbox--selected, .mat-mdc-checkbox-checked').exists;
+}
+
+export async function setRadioSelected(t: TestController, selector: Selector, optionIndex: number) {
+  const radioButton = selector.nth(optionIndex);
+  await t.expect(await radioButton.exists).ok();
+  if (!await isRadioChecked(radioButton)) {
+    await clickSelector(t, radioButton.find('label'), 'radio button');
+  }
+}
+
+export async function assertRadioSelected(t: TestController, selector: Selector, optionIndex: number) {
+  const radioButton = selector.nth(optionIndex);
+  await t.expect(await radioButton.exists).ok();
+  await t.expect(await isRadioChecked(radioButton)).ok();
+}
+
+function isRadioChecked(radioButton: Selector) {
+  return radioButton.filter('.mat-mdc-radio-checked').exists;
 }
 
 export async function selectOption(t: TestController, selector: Selector, value: string) {

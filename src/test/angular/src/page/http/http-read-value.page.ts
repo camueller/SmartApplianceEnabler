@@ -52,13 +52,13 @@ export class HttpReadValuePage {
       HttpReadValuePage.selectorBase(httpReadValueIndex)), name, i18nPrefix);
   }
 
-  public static async setData(t: TestController, data: string, httpReadValueIndex: number,
+  public static async setData(t: TestController, data: string | undefined, httpReadValueIndex: number,
                               selectorPrefix?: string) {
     await inputText(t, selectorInputByFormControlName('data', selectorPrefix,
       HttpReadValuePage.selectorBase(httpReadValueIndex)), data);
   }
 
-  public static async assertData(t: TestController, data: string, httpReadValueIndex: number,
+  public static async assertData(t: TestController, data: string | undefined, httpReadValueIndex: number,
                                  selectorPrefix?: string) {
     await assertInput(t, selectorInputByFormControlName('data', selectorPrefix,
       HttpReadValuePage.selectorBase(httpReadValueIndex)), data);
@@ -76,27 +76,27 @@ export class HttpReadValuePage {
       HttpReadValuePage.selectorBase(httpReadValueIndex)), path);
   }
 
-  public static async setExtractionRegex(t: TestController, extractionRegex: string, httpReadValueIndex: number,
+  public static async setExtractionRegex(t: TestController, extractionRegex: string| undefined, httpReadValueIndex: number,
                                          selectorPrefix?: string) {
     await inputText(t, selectorInputByFormControlName('extractionRegex', selectorPrefix,
       HttpReadValuePage.selectorBase(httpReadValueIndex)), extractionRegex);
   }
 
-  public static async assertExtractionRegex(t: TestController, extractionRegex: string, httpReadValueIndex: number,
+  public static async assertExtractionRegex(t: TestController, extractionRegex: string| undefined, httpReadValueIndex: number,
                                             selectorPrefix?: string) {
     await assertInput(t, selectorInputByFormControlName('extractionRegex', selectorPrefix,
       HttpReadValuePage.selectorBase(httpReadValueIndex)), extractionRegex);
   }
 
-  public static async setFactorToValue(t: TestController, factorToValue: number, httpReadValueIndex: number,
+  public static async setFactorToValue(t: TestController, factorToValue: number | undefined, httpReadValueIndex: number,
                                        selectorPrefix?: string) {
     await inputText(t, selectorInputByFormControlName('factorToValue', selectorPrefix,
-      HttpReadValuePage.selectorBase(httpReadValueIndex)), factorToValue && factorToValue.toString());
+      HttpReadValuePage.selectorBase(httpReadValueIndex)), factorToValue?.toString());
   }
 
-  public static async assertFactorToValue(t: TestController, factorToValue: number, httpReadValueIndex: number,
+  public static async assertFactorToValue(t: TestController, factorToValue: number | undefined, httpReadValueIndex: number,
                                           selectorPrefix?: string) {
     await assertInput(t, selectorInputByFormControlName('factorToValue', selectorPrefix,
-      HttpReadValuePage.selectorBase(httpReadValueIndex)), factorToValue && factorToValue.toString());
+      HttpReadValuePage.selectorBase(httpReadValueIndex)), factorToValue?.toString());
   }
 }

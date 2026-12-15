@@ -43,10 +43,10 @@ export class ModbusPage {
 
   public static async setPort(t: TestController, port: number, modbusSettingsIndex: number) {
     await inputText(t, selectorInputByFormControlName('modbusTcpPort', undefined,
-      ModbusPage.selectorBase(modbusSettingsIndex)), port && port.toString());
+      ModbusPage.selectorBase(modbusSettingsIndex)), port.toString());
   }
   public static async assertPort(t: TestController, port: number, modbusSettingsIndex: number) {
     await assertInput(t, selectorInputByFormControlName('modbusTcpPort', undefined,
-      ModbusPage.selectorBase(modbusSettingsIndex)), port && port.toString());
+      ModbusPage.selectorBase(modbusSettingsIndex)), port.toString());
   }
 }

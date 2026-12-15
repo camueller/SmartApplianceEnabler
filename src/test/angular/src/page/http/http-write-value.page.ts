@@ -59,12 +59,12 @@ export class HttpWriteValuePage {
       HttpWriteValuePage.selectorBase(httpWriteValueIndex)), method);
   }
 
-  public static async setFactorToValue(t: TestController, factorToValue: number, httpWriteValueIndex: number, selectorPrefix?: string) {
+  public static async setFactorToValue(t: TestController, factorToValue: number | undefined, httpWriteValueIndex: number, selectorPrefix?: string) {
     await inputText(t, selectorInputByFormControlName('factorToValue', selectorPrefix,
-      HttpWriteValuePage.selectorBase(httpWriteValueIndex)), factorToValue && factorToValue.toString());
+      HttpWriteValuePage.selectorBase(httpWriteValueIndex)), factorToValue?.toString());
   }
-  public static async assertFactorToValue(t: TestController, factorToValue: number, httpWriteValueIndex: number, selectorPrefix?: string) {
+  public static async assertFactorToValue(t: TestController, factorToValue: number | undefined, httpWriteValueIndex: number, selectorPrefix?: string) {
     await assertInput(t, selectorInputByFormControlName('factorToValue', selectorPrefix,
-      HttpWriteValuePage.selectorBase(httpWriteValueIndex)), factorToValue && factorToValue.toString());
+      HttpWriteValuePage.selectorBase(httpWriteValueIndex)), factorToValue?.toString());
   }
 }

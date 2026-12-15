@@ -57,23 +57,35 @@ export class MasterMeterPage {
 
   public static async setMasterSwitchOn(t: TestController, masterSwitchOn: boolean | undefined) {
     if (masterSwitchOn !== undefined) {
-      await selectOption(t, selectorSelectByFormControlName('masterSwitchOn'), MasterMeterPage.toSwitchOnKey(masterSwitchOn));
+      const switchOnKey = MasterMeterPage.toSwitchOnKey(masterSwitchOn);
+      if(switchOnKey) {
+        await selectOption(t, selectorSelectByFormControlName('masterSwitchOn'), switchOnKey);
+      }
     }
   }
   public static async assertMasterSwitchOn(t: TestController, masterSwitchOn: boolean | undefined) {
     if (masterSwitchOn !== undefined) {
-      await assertSelectOption(t, selectorSelectByFormControlName('masterSwitchOn'), MasterMeterPage.toSwitchOnKey(masterSwitchOn), 'MeterMasterComponent.');
+      const switchOnKey = MasterMeterPage.toSwitchOnKey(masterSwitchOn);
+      if(switchOnKey) {
+        await assertSelectOption(t, selectorSelectByFormControlName('masterSwitchOn'), switchOnKey, 'MeterMasterComponent.');
+      }
     }
   }
 
   public static async setSlaveSwitchOn(t: TestController, slaveSwitchOn: boolean | undefined) {
     if (slaveSwitchOn !== undefined) {
-      await selectOption(t, selectorSelectByFormControlName('slaveSwitchOn'), MasterMeterPage.toSwitchOnKey(slaveSwitchOn));
+      const switchOnKey = MasterMeterPage.toSwitchOnKey(slaveSwitchOn);
+      if(switchOnKey) {
+        await selectOption(t, selectorSelectByFormControlName('slaveSwitchOn'), switchOnKey);
+      }
     }
   }
   public static async assertSlaveSwitchOn(t: TestController, slaveSwitchOn: boolean | undefined) {
     if (slaveSwitchOn !== undefined) {
-      await assertSelectOption(t, selectorSelectByFormControlName('slaveSwitchOn'), MasterMeterPage.toSwitchOnKey(slaveSwitchOn), 'MeterMasterComponent.');
+      const switchOnKey = MasterMeterPage.toSwitchOnKey(slaveSwitchOn);
+      if(switchOnKey) {
+        await assertSelectOption(t, selectorSelectByFormControlName('slaveSwitchOn'), switchOnKey, 'MeterMasterComponent.');
+      }
     }
   }
 

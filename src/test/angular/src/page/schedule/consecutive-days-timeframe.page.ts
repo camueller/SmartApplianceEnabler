@@ -15,26 +15,36 @@ export class ConsecutiveDaysTimeframePage {
   public static async setConsecutiveDaysTimeframe(t: TestController, consecutiveDaysTimeframe: ConsecutiveDaysTimeframe,
                                                   selectorPrefix: string) {
     await this.setStartDayOfWeek(t, consecutiveDaysTimeframe.start.dayOfWeek, selectorPrefix);
-    await this.setStartTime(t, TimeUtil.timestringFromTimeOfDay(consecutiveDaysTimeframe.start.time), selectorPrefix);
+    if(consecutiveDaysTimeframe.start.time) {
+      await this.setStartTime(t, TimeUtil.timestringFromTimeOfDay(consecutiveDaysTimeframe.start.time), selectorPrefix);
+    }
 
     await this.setEndDayOfWeek(t, consecutiveDaysTimeframe.end.dayOfWeek, selectorPrefix);
-    await this.setEndTime(t, TimeUtil.timestringFromTimeOfDay(consecutiveDaysTimeframe.end.time), selectorPrefix);
+    if(consecutiveDaysTimeframe.end.time) {
+      await this.setEndTime(t, TimeUtil.timestringFromTimeOfDay(consecutiveDaysTimeframe.end.time), selectorPrefix);
+    }
   }
   public static async assertConsecutiveDaysTimeframe(t: TestController, consecutiveDaysTimeframe: ConsecutiveDaysTimeframe,
                                                   selectorPrefix: string) {
     await this.assertStartDayOfWeek(t, consecutiveDaysTimeframe.start.dayOfWeek, selectorPrefix, 'daysOfWeek_');
-    await this.assertStartTime(t, TimeUtil.timestringFromTimeOfDay(consecutiveDaysTimeframe.start.time), selectorPrefix);
+    if(consecutiveDaysTimeframe.start.time) {
+      await this.assertStartTime(t, TimeUtil.timestringFromTimeOfDay(consecutiveDaysTimeframe.start.time), selectorPrefix);
+    }
 
     await this.assertEndDayOfWeek(t, consecutiveDaysTimeframe.end.dayOfWeek, selectorPrefix, 'daysOfWeek_');
-    await this.assertEndTime(t, TimeUtil.timestringFromTimeOfDay(consecutiveDaysTimeframe.end.time), selectorPrefix);
+    if(consecutiveDaysTimeframe.end.time) {
+      await this.assertEndTime(t, TimeUtil.timestringFromTimeOfDay(consecutiveDaysTimeframe.end.time), selectorPrefix);
+    }
   }
 
   public static async setStartDayOfWeek(t: TestController, startDayOfWeek: number, selectorPrefix: string) {
     await selectOption(t, selectorSelectByFormControlName('startDayOfWeek', selectorPrefix), startDayOfWeek.toString());
   }
   public static async assertStartDayOfWeek(t: TestController, startDayOfWeek: number, selectorPrefix: string, i18nPrefix?: string) {
-    await assertSelectOption(t, selectorSelectedByFormControlName('startDayOfWeek', selectorPrefix),
-      ConsecutiveDaysTimeframePage.toDayOfWeekString(startDayOfWeek, i18nPrefix), i18nPrefix);
+    const dowString = ConsecutiveDaysTimeframePage.toDayOfWeekString(startDayOfWeek, i18nPrefix);
+    if(dowString) {
+      await assertSelectOption(t, selectorSelectedByFormControlName('startDayOfWeek', selectorPrefix), dowString, i18nPrefix);
+    }
   }
 
   public static async setStartTime(t: TestController, startTime: string, selectorPrefix: string) {
@@ -49,8 +59,10 @@ export class ConsecutiveDaysTimeframePage {
     await selectOption(t, selectorSelectByFormControlName('endDayOfWeek', selectorPrefix), endDayOfWeek.toString());
   }
   public static async assertEndDayOfWeek(t: TestController, endDayOfWeek: number, selectorPrefix: string, i18nPrefix?: string) {
-    await assertSelectOption(t, selectorSelectedByFormControlName('endDayOfWeek', selectorPrefix),
-      ConsecutiveDaysTimeframePage.toDayOfWeekString(endDayOfWeek, i18nPrefix), i18nPrefix);
+    const dowString = ConsecutiveDaysTimeframePage.toDayOfWeekString(endDayOfWeek, i18nPrefix);
+    if(dowString) {
+      await assertSelectOption(t, selectorSelectedByFormControlName('endDayOfWeek', selectorPrefix), dowString, i18nPrefix);
+    }
   }
 
   public static async setEndTime(t: TestController, endTime: string, selectorPrefix: string) {

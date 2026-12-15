@@ -27,7 +27,7 @@ fixture('Wallbox go-eCharger')
     .page(baseUrl());
 
 function createApplianceConfiguration(): ApplianceConfiguration {
-  const goECharger = evChargerTemplates.find(template => template.name === 'go-eCharger').template as unknown as EvCharger;
+  const goECharger = evChargerTemplates.find(template => template.name === 'go-eCharger')!.template as unknown as EvCharger;
   const configuration = new ApplianceConfiguration({
     appliance: {...evchargerGoe, id: generateApplianceId()},
     meter: {type: HttpElectricityMeter.TYPE, httpElectricityMeter: httpMeter_goeCharger},
@@ -35,7 +35,7 @@ function createApplianceConfiguration(): ApplianceConfiguration {
     controlTemplate: 'go-eCharger',
     schedules: socRequest_consecutiveDaysTimeframe,
   });
-  configuration.control.evCharger.vehicles = [
+  configuration.control!.evCharger!.vehicles = [
     nissan_leaf,
   ];
   return configuration;
@@ -60,5 +60,5 @@ test('Add electric vehicle', async t => {
 
 test('Create Schedule with SOC request from friday to sunday', async t => {
   const configuration: ApplianceConfiguration = t.fixtureCtx[configurationKey(t, fixtureName(t))];
-  await createAndAssertSchedules(t, configuration, configuration.control.evCharger.vehicles[0].name);
+  await createAndAssertSchedules(t, configuration, configuration.control!.evCharger!.vehicles[0].name);
 });

@@ -6,6 +6,7 @@ import {
   selectorSelectedByFormControlName,
   selectorStringByFormControlNameOrNgReflectName
 } from '../../shared/form';
+// @ts-ignore
 import {simpleControlType} from '../../../../../main/angular/src/app/control/control';
 import {Selector} from 'testcafe';
 

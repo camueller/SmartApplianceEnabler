@@ -4,9 +4,9 @@ import {Appliance} from '../../../../main/angular/src/app/appliance/appliance';
 import {Schedule} from '../../../../main/angular/src/app/schedule/schedule';
 
 export class ApplianceConfiguration {
-  appliance: Appliance;
-  meter: Meter;
-  control: Control;
+  appliance: Appliance | undefined;
+  meter: Meter | undefined;
+  control: Control | undefined;
   controlTemplate?: string;
   schedules?: Schedule[];
 

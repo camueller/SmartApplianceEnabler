@@ -50,38 +50,46 @@ export class LevelControlPage extends ControlPage {
 
   public static async setLevelSwitch(t: TestController, levelSwitch: LevelSwitch) {
     await LevelControlPage.setType(t, LevelSwitch.TYPE);
-    const firstControlType = levelSwitch.controls[0]['@class'];
+    const firstControlType = levelSwitch.controls![0]['@class'];
     await LevelControlPage.setRealType(t, firstControlType);
-    for(let i=0; i<levelSwitch.controls.length; i++) {
-      await LevelControlPage.clickAddControl(t);
-      if (firstControlType === Switch.TYPE) {
-        await SwitchPage.setSwitch(t, levelSwitch.controls[i] as Switch,
-          LevelControlPage.controlSelectorPrefix(i, 'app-control-switch'), false);
+    if(levelSwitch.controls) {
+      for(let i=0; i<levelSwitch.controls.length; i++) {
+        await LevelControlPage.clickAddControl(t);
+        if (firstControlType === Switch.TYPE) {
+          await SwitchPage.setSwitch(t, levelSwitch.controls[i] as Switch,
+              LevelControlPage.controlSelectorPrefix(i, 'app-control-switch'), false);
+        }
       }
     }
-    for(let i=0; i<levelSwitch.powerLevels.length; i++) {
-      await LevelControlPage.clickAddPowerLevel(t);
-      await LevelControlPage.setPower(t, levelSwitch.powerLevels[i].power.toString(), LevelControlPage.powerLevelSelectorPrefix(i));
-      for(let j=0; j<levelSwitch.controls.length; j++) {
-        await LevelControlPage.setSwitchStatus(t, j, levelSwitch.powerLevels[i].switchStatuses[j].on, LevelControlPage.powerLevelSelectorPrefix(i));
+    if(levelSwitch.powerLevels) {
+      for(let i=0; i<levelSwitch.powerLevels.length; i++) {
+        await LevelControlPage.clickAddPowerLevel(t);
+        await LevelControlPage.setPower(t, levelSwitch.powerLevels[i].power.toString(), LevelControlPage.powerLevelSelectorPrefix(i));
+        for(let j=0; j<levelSwitch.controls!.length; j++) {
+          await LevelControlPage.setSwitchStatus(t, j, levelSwitch.powerLevels[i].switchStatuses[j].on, LevelControlPage.powerLevelSelectorPrefix(i));
+        }
       }
     }
   }
 
   public static async assertLevelSwitch(t: TestController, levelSwitch: LevelSwitch) {
     await LevelControlPage.assertType(t, LevelSwitch.TYPE);
-    const firstControlType = levelSwitch.controls[0]['@class'];
+    const firstControlType = levelSwitch.controls![0]['@class'];
     await LevelControlPage.assertRealType(t, firstControlType);
-    for(let i=0; i<levelSwitch.controls.length; i++) {
-      if (firstControlType === Switch.TYPE) {
-        await SwitchPage.assertSwitch(t, levelSwitch.controls[i] as Switch,
-          LevelControlPage.controlSelectorPrefix(i, 'app-control-switch'), false);
+    if(levelSwitch.controls) {
+      for (let i = 0; i < levelSwitch.controls!.length; i++) {
+        if (firstControlType === Switch.TYPE) {
+          await SwitchPage.assertSwitch(t, levelSwitch.controls[i] as Switch,
+              LevelControlPage.controlSelectorPrefix(i, 'app-control-switch'), false);
+        }
       }
-    }
-    for(let i=0; i<levelSwitch.powerLevels.length; i++) {
-      await LevelControlPage.assertPower(t, levelSwitch.powerLevels[i].power.toString(), LevelControlPage.powerLevelSelectorPrefix(i));
-      for(let j=0; j<levelSwitch.controls.length; j++) {
-        await LevelControlPage.assertSwitchStatus(t, j, levelSwitch.powerLevels[i].switchStatuses[j].on, LevelControlPage.powerLevelSelectorPrefix(i));
+      if(levelSwitch.powerLevels) {
+        for (let i = 0; i < levelSwitch.powerLevels.length; i++) {
+          await LevelControlPage.assertPower(t, levelSwitch.powerLevels[i].power.toString(), LevelControlPage.powerLevelSelectorPrefix(i));
+          for (let j = 0; j < levelSwitch.controls.length; j++) {
+            await LevelControlPage.assertSwitchStatus(t, j, levelSwitch.powerLevels[i].switchStatuses[j].on, LevelControlPage.powerLevelSelectorPrefix(i));
+          }
+        }
       }
     }
   }

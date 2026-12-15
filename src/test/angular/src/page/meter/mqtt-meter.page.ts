@@ -53,12 +53,16 @@ export class MqttMeterPage extends MeterPage {
             name, MqttMeterPage.i18nPrefix);
     }
 
-    public static async setContentProtocol(t: TestController, contentProtocol: string) {
-        await selectOption(t, selectorSelectByFormControlName('contentProtocol', MqttMeterPage.selectorPrefix), contentProtocol);
+    public static async setContentProtocol(t: TestController, contentProtocol?: string) {
+        if(contentProtocol) {
+            await selectOption(t, selectorSelectByFormControlName('contentProtocol', MqttMeterPage.selectorPrefix), contentProtocol);
+        }
     }
-    public static async assertContentProtocol(t: TestController, contentProtocol: string) {
-        await assertSelectOption(t, selectorSelectedByFormControlName('contentProtocol', MqttMeterPage.selectorPrefix),
-            contentProtocol, MqttMeterPage.i18nPrefix);
+    public static async assertContentProtocol(t: TestController, contentProtocol?: string) {
+        if(contentProtocol) {
+            await assertSelectOption(t, selectorSelectedByFormControlName('contentProtocol', MqttMeterPage.selectorPrefix),
+                contentProtocol, MqttMeterPage.i18nPrefix);
+        }
     }
 
     public static async setPath(t: TestController, path: string) {
@@ -68,10 +72,10 @@ export class MqttMeterPage extends MeterPage {
         await assertInput(t, selectorInputByFormControlName('path'), path);
     }
 
-    public static async setTimePath(t: TestController, timePath: string) {
+    public static async setTimePath(t: TestController, timePath?: string) {
         await inputText(t, selectorInputByFormControlName('timePath'), timePath);
     }
-    public static async assertTimePath(t: TestController, timePath: string) {
+    public static async assertTimePath(t: TestController, timePath?: string) {
         await assertInput(t, selectorInputByFormControlName('timePath'), timePath);
     }
 }
