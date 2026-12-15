@@ -1,13 +1,5 @@
 import {ControlPage} from './control.page';
-import {
-    assertCheckbox,
-    assertInput,
-    inputText,
-    selectorCheckboxByFormControlName,
-    selectorCheckboxCheckedByFormControlName,
-    selectorInputByFormControlName,
-    setCheckboxEnabled
-} from '../../shared/form';
+import {assertInput, inputText, selectorInputByFormControlName} from '../../shared/form';
 import {MqttSwitch} from '../../../../../main/angular/src/app/control/mqtt/mqtt-switch';
 
 export class MqttControlPage extends ControlPage {
@@ -52,17 +44,17 @@ export class MqttControlPage extends ControlPage {
         await assertInput(t, selectorInputByFormControlName('offPayload', selectorPrefix), offPayload);
     }
 
-    public static async setStatusTopic(t: TestController, statusTopic: string, selectorPrefix: string) {
+    public static async setStatusTopic(t: TestController, statusTopic: string | undefined, selectorPrefix: string) {
         await inputText(t, selectorInputByFormControlName('statusTopic', selectorPrefix), statusTopic);
     }
-    public static async assertStatusTopic(t: TestController, statusTopic: string, selectorPrefix: string) {
+    public static async assertStatusTopic(t: TestController, statusTopic: string | undefined, selectorPrefix: string) {
         await assertInput(t, selectorInputByFormControlName('statusTopic', selectorPrefix), statusTopic);
     }
 
-    public static async setStatusExtractionRegex(t: TestController, statusExtractionRegex: string, selectorPrefix: string) {
+    public static async setStatusExtractionRegex(t: TestController, statusExtractionRegex: string | undefined, selectorPrefix: string) {
         await inputText(t, selectorInputByFormControlName('statusExtractionRegex', selectorPrefix), statusExtractionRegex);
     }
-    public static async assertStatusExtractionRegex(t: TestController, statusExtractionRegex: string, selectorPrefix: string) {
+    public static async assertStatusExtractionRegex(t: TestController, statusExtractionRegex: string | undefined, selectorPrefix: string) {
         await assertInput(t, selectorInputByFormControlName('statusExtractionRegex', selectorPrefix), statusExtractionRegex);
     }
 }

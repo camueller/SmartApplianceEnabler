@@ -104,12 +104,12 @@ export class AppliancePage {
     await assertInput(t, selectorInputByFormControlName('serial'), serial);
   }
 
-  public static async setMinPowerConsumption(t: TestController, minPowerConsumption: number) {
+  public static async setMinPowerConsumption(t: TestController, minPowerConsumption?: number) {
     if (minPowerConsumption) {
       await inputText(t, selectorInputByFormControlName('minPowerConsumption'), minPowerConsumption.toString());
     }
   }
-  public static async assertMinPowerConsumption(t: TestController, minPowerConsumption: number) {
+  public static async assertMinPowerConsumption(t: TestController, minPowerConsumption?: number) {
     if (minPowerConsumption) {
       await assertInput(t, selectorInputByFormControlName('minPowerConsumption'), minPowerConsumption.toString());
     }
@@ -122,45 +122,55 @@ export class AppliancePage {
     await assertInput(t, selectorInputByFormControlName('maxPowerConsumption'), maxPowerConsumption.toString());
   }
 
-  public static async setInterruptionsAllowed(t: TestController, interruptionsAllowed: boolean) {
-    await setCheckboxEnabled(t, selectorCheckboxByFormControlName('interruptionsAllowed'), interruptionsAllowed);
+  public static async setInterruptionsAllowed(t: TestController, interruptionsAllowed?: boolean) {
+    if(interruptionsAllowed !== undefined) {
+      await setCheckboxEnabled(t, selectorCheckboxByFormControlName('interruptionsAllowed'), interruptionsAllowed);
+    }
   }
-  public static async assertInterruptionsAllowed(t: TestController, interruptionsAllowed: boolean) {
+  public static async assertInterruptionsAllowed(t: TestController, interruptionsAllowed = false) {
     await assertCheckbox(t, selectorCheckboxCheckedByFormControlName('interruptionsAllowed'), interruptionsAllowed);
   }
 
-  public static async setMinOnTime(t: TestController, minOnTime: number) {
-    await inputText(t, selectorInputByFormControlName('minOnTime'), minOnTime && minOnTime.toString());
+  public static async setMinOnTime(t: TestController, minOnTime?: number) {
+    if(minOnTime && minOnTime > 0) {
+      await inputText(t, selectorInputByFormControlName('minOnTime'), minOnTime.toString());
+    }
   }
-  public static async assertMinOnTime(t: TestController, minOnTime: number) {
+  public static async assertMinOnTime(t: TestController, minOnTime?: number) {
     await assertInput(t, selectorInputByFormControlName('minOnTime'), minOnTime ? minOnTime.toString() : '');
   }
 
-  public static async setMaxOnTime(t: TestController, maxOnTime: number) {
-    await inputText(t, selectorInputByFormControlName('maxOnTime'), maxOnTime && maxOnTime.toString());
+  public static async setMaxOnTime(t: TestController, maxOnTime?: number) {
+    if(maxOnTime && maxOnTime > 0) {
+      await inputText(t, selectorInputByFormControlName('maxOnTime'), maxOnTime.toString());
+    }
   }
-  public static async assertMaxOnTime(t: TestController, maxOnTime: number) {
+  public static async assertMaxOnTime(t: TestController, maxOnTime?: number) {
     await assertInput(t, selectorInputByFormControlName('maxOnTime'), maxOnTime ? maxOnTime.toString() : '');
   }
 
-  public static async setMinOffTime(t: TestController, minOffTime: number) {
-    await inputText(t, selectorInputByFormControlName('minOffTime'), minOffTime && minOffTime.toString());
+  public static async setMinOffTime(t: TestController, minOffTime?: number) {
+    if(minOffTime && minOffTime > 0) {
+      await inputText(t, selectorInputByFormControlName('minOffTime'), minOffTime.toString());
+    }
   }
-  public static async assertMinOffTime(t: TestController, minOffTime: number) {
+  public static async assertMinOffTime(t: TestController, minOffTime?: number) {
     await assertInput(t, selectorInputByFormControlName('minOffTime'), minOffTime ? minOffTime.toString() : '');
   }
 
-  public static async setMaxOffTime(t: TestController, maxOffTime: number) {
-    await inputText(t, selectorInputByFormControlName('maxOffTime'), maxOffTime && maxOffTime.toString());
+  public static async setMaxOffTime(t: TestController, maxOffTime?: number) {
+    if(maxOffTime && maxOffTime > 0) {
+      await inputText(t, selectorInputByFormControlName('maxOffTime'), maxOffTime.toString());
+    }
   }
-  public static async assertMaxOffTime(t: TestController, maxOffTime: number) {
+  public static async assertMaxOffTime(t: TestController, maxOffTime?: number) {
     await assertInput(t, selectorInputByFormControlName('maxOffTime'), maxOffTime ? maxOffTime.toString() : '');
   }
 
-  public static async setNotificationSenderId(t: TestController, notificationSenderId: string) {
+  public static async setNotificationSenderId(t: TestController, notificationSenderId?: string) {
     await inputText(t, selectorInputByFormControlName('notificationSenderId'), notificationSenderId);
   }
-  public static async assertNotificationSenderId(t: TestController, notificationSenderId: string) {
+  public static async assertNotificationSenderId(t: TestController, notificationSenderId?: string) {
     await assertInput(t, selectorInputByFormControlName('notificationSenderId'), notificationSenderId);
   }
 

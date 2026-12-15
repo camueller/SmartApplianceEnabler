@@ -59,17 +59,17 @@ export class ModbusWritePage {
       ModbusWritePage.selectorBase(modbusWriteIndex)), type, 'ModbusWriteComponent.type.');
   }
 
-  public static async setFactorToValue(t: TestController, factorToValue: number, modbusWriteIndex: number,
+  public static async setFactorToValue(t: TestController, factorToValue: number | undefined, modbusWriteIndex: number,
                                        selectorPrefix?: string) {
     if (factorToValue) {
       await inputText(t, selectorInputByFormControlName('factorToValue', selectorPrefix,
-        ModbusWritePage.selectorBase(modbusWriteIndex)), factorToValue && factorToValue.toString());
+        ModbusWritePage.selectorBase(modbusWriteIndex)), factorToValue.toString());
     }
   }
-  public static async assertFactorToValue(t: TestController, factorToValue: number, modbusWriteIndex: number, selectorPrefix?: string) {
+  public static async assertFactorToValue(t: TestController, factorToValue: number | undefined, modbusWriteIndex: number, selectorPrefix?: string) {
     if (factorToValue) {
       await assertInput(t, selectorInputByFormControlName('factorToValue', selectorPrefix,
-        ModbusWritePage.selectorBase(modbusWriteIndex)), factorToValue && factorToValue.toString());
+        ModbusWritePage.selectorBase(modbusWriteIndex)), factorToValue.toString());
     }
   }
 

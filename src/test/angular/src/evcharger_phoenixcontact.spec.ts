@@ -26,7 +26,7 @@ fixture('Wallbox mit PhoenixContact-Ladecontroller')
     .page(baseUrl());
 
 function createApplianceConfiguration(): ApplianceConfiguration {
-  const phoenixContact = evChargerTemplates.find(template => template.name === 'Phoenix Contact EM-CP-PP-ETH').template as unknown as EvCharger;
+  const phoenixContact = evChargerTemplates.find(template => template.name === 'Phoenix Contact EM-CP-PP-ETH')!.template as unknown as EvCharger;
   const configuration =  new ApplianceConfiguration({
     appliance: {...evchargerPhoenixContact, id: generateApplianceId()},
     meter: {type: ModbusElectricityMeter.TYPE, modbusElectricityMeter: modbusMeter_complete},
@@ -34,8 +34,8 @@ function createApplianceConfiguration(): ApplianceConfiguration {
     controlTemplate: 'Phoenix Contact EM-CP-PP-ETH',
     schedules: energyRequest_dayTimeframe_nighthly,
   });
-  configuration.control.evCharger.modbusControl.idref = settings.modbusSettings[0].modbusTcpId;
-  configuration.control.evCharger.vehicles = [
+  configuration.control!.evCharger!.modbusControl.idref = settings.modbusSettings![0].modbusTcpId;
+  configuration.control!.evCharger!.vehicles = [
     tesla_model3,
   ];
   return configuration;
@@ -55,5 +55,5 @@ test('Create Modbus control', async t => {
 
 test('Create Schedule with nightly energy request', async t => {
   const configuration: ApplianceConfiguration = t.fixtureCtx[configurationKey(t, fixtureName(t))];
-  await createAndAssertSchedules(t, configuration, configuration.control.evCharger.vehicles[0].name);
+  await createAndAssertSchedules(t, configuration, configuration.control!.evCharger!.vehicles[0].name);
 });

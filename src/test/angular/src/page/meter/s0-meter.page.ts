@@ -27,32 +27,36 @@ export class S0MeterPage extends MeterPage {
     await S0MeterPage.assertMinPulseDuration(t, s0ElectricityMeter.minPulseDuration);
   }
 
-  public static async setGpio(t: TestController, gpio: number) {
-    await inputText(t, selectorInputByFormControlName('gpio'), gpio && gpio.toString());
+  public static async setGpio(t: TestController, gpio?: number) {
+    await inputText(t, selectorInputByFormControlName('gpio'), gpio?.toString());
   }
-  public static async assertGpio(t: TestController, gpio: number) {
-    await assertInput(t, selectorInputByFormControlName('gpio'), gpio && gpio.toString());
-  }
-
-  public static async setPinPullResistance(t: TestController, pinPullResistance: string) {
-    await selectOption(t, selectorSelectByFormControlName('pinPullResistance'), pinPullResistance);
-  }
-  public static async assertPinPullResistance(t: TestController, pinPullResistance: string) {
-    await assertSelectOption(t, selectorSelectedByFormControlName('pinPullResistance'), pinPullResistance,
-      'MeterS0Component.pinPullResistance.');
+  public static async assertGpio(t: TestController, gpio?: number) {
+    await assertInput(t, selectorInputByFormControlName('gpio'), gpio?.toString());
   }
 
-  public static async setImpulsesPerKwh(t: TestController, impulsesPerKwh: number) {
-    await inputText(t, selectorInputByFormControlName('impulsesPerKwh'), impulsesPerKwh && impulsesPerKwh.toString());
+  public static async setPinPullResistance(t: TestController, pinPullResistance?: string) {
+    if(pinPullResistance) {
+      await selectOption(t, selectorSelectByFormControlName('pinPullResistance'), pinPullResistance);
+    }
   }
-  public static async assertImpulsesPerKwh(t: TestController, impulsesPerKwh: number) {
-    await assertInput(t, selectorInputByFormControlName('impulsesPerKwh'), impulsesPerKwh && impulsesPerKwh.toString());
+  public static async assertPinPullResistance(t: TestController, pinPullResistance?: string) {
+    if(pinPullResistance) {
+      await assertSelectOption(t, selectorSelectedByFormControlName('pinPullResistance'), pinPullResistance,
+          'MeterS0Component.pinPullResistance.');
+    }
   }
 
-  public static async setMinPulseDuration(t: TestController, minPulseDuration: number) {
-    await inputText(t, selectorInputByFormControlName('minPulseDuration'), minPulseDuration && minPulseDuration.toString());
+  public static async setImpulsesPerKwh(t: TestController, impulsesPerKwh?: number) {
+    await inputText(t, selectorInputByFormControlName('impulsesPerKwh'), impulsesPerKwh?.toString());
   }
-  public static async assertMinPulseDuration(t: TestController, minPulseDuration: number) {
-    await assertInput(t, selectorInputByFormControlName('minPulseDuration'), minPulseDuration && minPulseDuration.toString());
+  public static async assertImpulsesPerKwh(t: TestController, impulsesPerKwh?: number) {
+    await assertInput(t, selectorInputByFormControlName('impulsesPerKwh'), impulsesPerKwh?.toString());
+  }
+
+  public static async setMinPulseDuration(t: TestController, minPulseDuration?: number) {
+    await inputText(t, selectorInputByFormControlName('minPulseDuration'), minPulseDuration?.toString());
+  }
+  public static async assertMinPulseDuration(t: TestController, minPulseDuration?: number) {
+    await assertInput(t, selectorInputByFormControlName('minPulseDuration'), minPulseDuration?.toString());
   }
 }

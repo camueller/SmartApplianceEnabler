@@ -73,7 +73,7 @@ export async function assertInput(t: TestController, selector: Selector, text: s
   await t.expect(await Selector(selector).exists).ok();
   const actual = await selector.value;
   const expected = text || '';
-  await t.expect(actual.toString()).eql(expected.toString());
+  await t.expect(actual?.toString()).eql(expected.toString());
 }
 
 export async function setCheckboxEnabled(t: TestController, selector: Selector, check: boolean) {

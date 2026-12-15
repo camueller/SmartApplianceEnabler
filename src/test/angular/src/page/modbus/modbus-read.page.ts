@@ -84,14 +84,14 @@ export class ModbusReadPage {
       ModbusReadPage.selectorBase(modbusReadIndex)), valueType, 'ModbusReadComponent.valueType.');
   }
 
-  public static async setWords(t: TestController, words: number, modbusReadIndex?: number,
+  public static async setWords(t: TestController, words: number | undefined, modbusReadIndex?: number,
                                selectorPrefix?: string) {
     await inputText(t, selectorInputByFormControlName('words', selectorPrefix,
-      ModbusReadPage.selectorBase(modbusReadIndex)), words && words.toString());
+      ModbusReadPage.selectorBase(modbusReadIndex)), words?.toString());
   }
-  public static async assertWords(t: TestController, words: number, modbusReadIndex?: number, selectorPrefix?: string) {
+  public static async assertWords(t: TestController, words: number | undefined, modbusReadIndex?: number, selectorPrefix?: string) {
     await assertInput(t, selectorInputByFormControlName('words', selectorPrefix,
-      ModbusReadPage.selectorBase(modbusReadIndex)), words && words.toString());
+      ModbusReadPage.selectorBase(modbusReadIndex)), words?.toString());
   }
 
   public static async setByteOrder(t: TestController, byteOrder: string, modbusReadIndex?: number,
@@ -104,14 +104,14 @@ export class ModbusReadPage {
       ModbusReadPage.selectorBase(modbusReadIndex)), byteOrder, 'ModbusReadComponent.byteOrder.');
   }
 
-  public static async setFactorToValue(t: TestController, factorToValue: number, modbusReadIndex?: number,
+  public static async setFactorToValue(t: TestController, factorToValue?: number, modbusReadIndex?: number,
                                        selectorPrefix?: string) {
     await inputText(t, selectorInputByFormControlName('factorToValue', selectorPrefix,
-      ModbusReadPage.selectorBase(modbusReadIndex)), factorToValue && factorToValue.toString());
+      ModbusReadPage.selectorBase(modbusReadIndex)), factorToValue?.toString());
   }
-  public static async assertFactorToValue(t: TestController, factorToValue: number, modbusReadIndex?: number, selectorPrefix?: string) {
+  public static async assertFactorToValue(t: TestController, factorToValue?: number, modbusReadIndex?: number, selectorPrefix?: string) {
     await assertInput(t, selectorInputByFormControlName('factorToValue', selectorPrefix,
-      ModbusReadPage.selectorBase(modbusReadIndex)), factorToValue && factorToValue.toString());
+      ModbusReadPage.selectorBase(modbusReadIndex)), factorToValue?.toString());
   }
 
   public static async clickAddModbusRead(t: TestController, selectorPrefix?: string, buttonClass?: string) {

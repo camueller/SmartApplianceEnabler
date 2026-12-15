@@ -5,6 +5,7 @@ import {
   selectorSelectByFormControlName,
   selectorSelectedByFormControlName
 } from '../../shared/form';
+// @ts-ignore
 import {simpleMeterType} from '../../../../../main/angular/src/app/meter/meter';
 
 export class MeterPage {

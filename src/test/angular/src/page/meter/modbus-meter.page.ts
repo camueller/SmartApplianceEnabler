@@ -21,7 +21,7 @@ export class ModbusMeterPage extends MeterPage {
   public static async setModbusElectricityMeter(t: TestController, modbusElectricityMeter: ModbusElectricityMeter) {
     await ModbusMeterPage.setType(t, ModbusElectricityMeter.TYPE);
 
-    await ModbusMeterPage.setIdRef(t, settings.modbusSettings[0].modbusTcpId);
+    await ModbusMeterPage.setIdRef(t, settings.modbusSettings![0].modbusTcpId);
     await ModbusMeterPage.setAddress(t, modbusElectricityMeter.slaveAddress);
 
     await ModbusReadPage.setModbusRead(t, modbusElectricityMeter.modbusReads[0]);
@@ -33,7 +33,7 @@ export class ModbusMeterPage extends MeterPage {
   public static async assertModbusElectricityMeter(t: TestController, modbusElectricityMeter: ModbusElectricityMeter) {
     await ModbusMeterPage.assertType(t, ModbusElectricityMeter.TYPE);
 
-    await ModbusMeterPage.assertIdRef(t, settings.modbusSettings[0].modbusTcpId);
+    await ModbusMeterPage.assertIdRef(t, settings.modbusSettings![0].modbusTcpId);
     await ModbusMeterPage.assertAddress(t, modbusElectricityMeter.slaveAddress);
     if (modbusElectricityMeter.pollInterval) {
       await ModbusMeterPage.assertPollInterval(t, modbusElectricityMeter.pollInterval);
@@ -66,10 +66,10 @@ export class ModbusMeterPage extends MeterPage {
     await assertInput(t, selectorInputByFormControlName('slaveAddress'), address);
   }
 
-  public static async setPollInterval(t: TestController, pollInterval: number) {
-    await inputText(t, selectorInputByFormControlName('pollInterval'), pollInterval && pollInterval.toString());
+  public static async setPollInterval(t: TestController, pollInterval?: number) {
+    await inputText(t, selectorInputByFormControlName('pollInterval'), pollInterval?.toString());
   }
-  public static async assertPollInterval(t: TestController, pollInterval: number) {
-    await assertInput(t, selectorInputByFormControlName('pollInterval'), pollInterval && pollInterval.toString());
+  public static async assertPollInterval(t: TestController, pollInterval?: number) {
+    await assertInput(t, selectorInputByFormControlName('pollInterval'), pollInterval?.toString());
   }
 }

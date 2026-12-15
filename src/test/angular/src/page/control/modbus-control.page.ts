@@ -21,35 +21,43 @@ export class ModbusControlPage extends ControlPage {
   public static async setModbusSwitch(t: TestController, modbusSwitch: ModbusSwitch) {
     await ModbusControlPage.setType(t, ModbusSwitch.TYPE);
 
-    await ModbusControlPage.setIdRef(t, settings.modbusSettings[0].modbusTcpId);
+    await ModbusControlPage.setIdRef(t, settings.modbusSettings![0].modbusTcpId);
     await ModbusControlPage.setAddress(t, modbusSwitch.slaveAddress);
 
     const onModbusWrite = modbusSwitch.modbusWrites.find(
       modbusWrite => modbusWrite.writeValues.find(modbusWriteValue => modbusWriteValue.name === ControlValueName.On));
     let modbusWriteIndex = 0;
-    await ModbusWritePage.setModbusWrite(t, onModbusWrite, modbusWriteIndex, this.selectorPrefix);
+    if(onModbusWrite) {
+      await ModbusWritePage.setModbusWrite(t, onModbusWrite, modbusWriteIndex, this.selectorPrefix);
+    }
 
     const offModbusWrite = modbusSwitch.modbusWrites.find(
     modbusWrite => modbusWrite.writeValues.find(modbusWriteValue => modbusWriteValue.name === ControlValueName.Off));
     modbusWriteIndex = 1;
-    await ModbusWritePage.clickAddModbusWrite(t, this.selectorPrefix, 'ControlModbusComponent__addModbusWrite');
-    await ModbusWritePage.setModbusWrite(t, offModbusWrite, modbusWriteIndex, this.selectorPrefix);
+    if(offModbusWrite) {
+      await ModbusWritePage.clickAddModbusWrite(t, this.selectorPrefix, 'ControlModbusComponent__addModbusWrite');
+      await ModbusWritePage.setModbusWrite(t, offModbusWrite, modbusWriteIndex, this.selectorPrefix);
+    }
   }
   public static async assertModbusSwitch(t: TestController, modbusSwitch: ModbusSwitch) {
     await ModbusControlPage.assertType(t, ModbusSwitch.TYPE);
 
-    await ModbusControlPage.assertIdRef(t, settings.modbusSettings[0].modbusTcpId);
+    await ModbusControlPage.assertIdRef(t, settings.modbusSettings![0].modbusTcpId);
     await ModbusControlPage.assertAddress(t, modbusSwitch.slaveAddress);
 
     const onModbusWrite = modbusSwitch.modbusWrites.find(
       modbusWrite => modbusWrite.writeValues.find(modbusWriteValue => modbusWriteValue.name === ControlValueName.On));
     let modbusWriteIndex = 0;
-    await ModbusWritePage.assertModbusWrite(t, onModbusWrite, modbusWriteIndex, this.selectorPrefix, this.i18nPrefix);
+    if(onModbusWrite) {
+      await ModbusWritePage.assertModbusWrite(t, onModbusWrite, modbusWriteIndex, this.selectorPrefix, this.i18nPrefix);
+    }
 
     const offModbusWrite = modbusSwitch.modbusWrites.find(
       modbusWrite => modbusWrite.writeValues.find(modbusWriteValue => modbusWriteValue.name === ControlValueName.Off));
     modbusWriteIndex = 1;
-    await ModbusWritePage.assertModbusWrite(t, offModbusWrite, modbusWriteIndex, this.selectorPrefix, this.i18nPrefix);
+    if(offModbusWrite) {
+      await ModbusWritePage.assertModbusWrite(t, offModbusWrite, modbusWriteIndex, this.selectorPrefix, this.i18nPrefix);
+    }
   }
 
   public static async setIdRef(t: TestController, idref: string) {

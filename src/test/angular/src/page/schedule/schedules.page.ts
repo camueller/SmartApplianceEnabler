@@ -1,4 +1,5 @@
 import {clickButton, selectorButton} from '../../shared/form';
+// @ts-ignore
 import {Schedule} from '../../../../../main/angular/src/app/schedule/schedule';
 import {SchedulePage} from './schedule.page';
 import {Selector} from 'testcafe';

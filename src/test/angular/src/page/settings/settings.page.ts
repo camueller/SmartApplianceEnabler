@@ -25,7 +25,7 @@ export class SettingsPage {
     await SideMenu.clickSettings(t);
     await this.waitForPage(t);
     await SettingsPage.setMqttBroker(t, settings.mqttSettings);
-    await SettingsPage.addModbus(t, settings.modbusSettings[0]);
+    await SettingsPage.addModbus(t, settings.modbusSettings![0]);
     await SettingsPage.setNotificationCommand(t, settings.notificationCommand);
     await clickButton(t, SettingsPage.SAVE_BUTTON_SELECTOR);
   }
@@ -35,11 +35,11 @@ export class SettingsPage {
     await this.waitForPage(t);
     await SettingsPage.assertMqttBroker(t, settings.mqttSettings);
     const modbusSettingsIndex = await ModbusPage.getModbusSettingsCount() - 1;
-    await ModbusPage.assertModbus(t, settings.modbusSettings[0], modbusSettingsIndex);
+    await ModbusPage.assertModbus(t, settings.modbusSettings![0], modbusSettingsIndex);
     await SettingsPage.assertNotificationCommand(t, settings.notificationCommand);
   }
 
-  private static async setMqttBroker(t: TestController, mqttSettings: MqttSettings) {
+  private static async setMqttBroker(t: TestController, mqttSettings?: MqttSettings) {
     if(mqttSettings) {
       await inputText(t, selectorInputByFormControlName('mqttHost'), undefined);
       if (mqttSettings.host) {
@@ -51,7 +51,7 @@ export class SettingsPage {
       }
     }
   }
-  private static async assertMqttBroker(t: TestController, mqttSettings: MqttSettings) {
+  private static async assertMqttBroker(t: TestController, mqttSettings?: MqttSettings) {
     if(mqttSettings) {
       if (mqttSettings.host) {
         await assertInput(t, selectorInputByFormControlName('mqttHost'), mqttSettings.host);
@@ -68,10 +68,10 @@ export class SettingsPage {
     await ModbusPage.addModbus(t, modbusSettings, modbusSettingsIndex);
   }
 
-  private static async setNotificationCommand(t: TestController, notificationCommand: string) {
+  private static async setNotificationCommand(t: TestController, notificationCommand?: string) {
     await inputText(t, selectorInputByFormControlName('notificationCommand'), notificationCommand);
   }
-  private static async assertNotificationCommand(t: TestController, notificationCommand: string) {
+  private static async assertNotificationCommand(t: TestController, notificationCommand?: string) {
     await assertInput(t, selectorInputByFormControlName('notificationCommand'), notificationCommand);
   }
 }

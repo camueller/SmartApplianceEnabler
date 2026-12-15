@@ -39,30 +39,30 @@ export class PwmControlPage extends ControlPage {
   }
 
   public static async setGpio(t: TestController, gpio: number) {
-    await inputText(t, selectorInputByFormControlName('gpio'), gpio && gpio.toString());
+    await inputText(t, selectorInputByFormControlName('gpio'), gpio.toString());
   }
   public static async assertGpio(t: TestController, gpio: number) {
-    await assertInput(t, selectorInputByFormControlName('gpio'), gpio && gpio.toString());
+    await assertInput(t, selectorInputByFormControlName('gpio'), gpio.toString());
   }
 
   public static async setPwmFrequency(t: TestController, pwmFrequency: number) {
-    await inputText(t, selectorInputByFormControlName('pwmFrequency'), pwmFrequency && pwmFrequency.toString());
+    await inputText(t, selectorInputByFormControlName('pwmFrequency'), pwmFrequency.toString());
   }
   public static async assertPwmFrequency(t: TestController, pwmFrequency: number) {
-    await assertInput(t, selectorInputByFormControlName('pwmFrequency'), pwmFrequency && pwmFrequency.toString());
+    await assertInput(t, selectorInputByFormControlName('pwmFrequency'), pwmFrequency.toString());
   }
 
   public static async setMinDutyCycle(t: TestController, minDutyCycle: number) {
-    await inputText(t, selectorInputByFormControlName('minDutyCycle'), minDutyCycle && minDutyCycle.toString());
+    await inputText(t, selectorInputByFormControlName('minDutyCycle'), minDutyCycle.toString());
   }
   public static async assertMinDutyCycle(t: TestController, minDutyCycle: number) {
-    await assertInput(t, selectorInputByFormControlName('minDutyCycle'), minDutyCycle && minDutyCycle.toString());
+    await assertInput(t, selectorInputByFormControlName('minDutyCycle'), minDutyCycle.toString());
   }
 
   public static async setMaxDutyCycle(t: TestController, maxDutyCycle: number) {
-    await inputText(t, selectorInputByFormControlName('maxDutyCycle'), maxDutyCycle && maxDutyCycle.toString());
+    await inputText(t, selectorInputByFormControlName('maxDutyCycle'), maxDutyCycle.toString());
   }
   public static async assertMaxDutyCycle(t: TestController, maxDutyCycle: number) {
-    await assertInput(t, selectorInputByFormControlName('maxDutyCycle'), maxDutyCycle && maxDutyCycle.toString());
+    await assertInput(t, selectorInputByFormControlName('maxDutyCycle'), maxDutyCycle.toString());
   }
 }

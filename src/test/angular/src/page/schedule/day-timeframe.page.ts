@@ -1,14 +1,16 @@
 import {
-  assertInput, assertRadioSelected, assertSelectOptionMulti,
-  inputText, selectOptionMulti, setRadioSelected,
-  selectorRadioButtonsByFormControlName,
+  assertInput,
+  assertRadioSelected,
+  assertSelectOptionMulti,
+  inputText,
+  selectOptionMulti,
   selectorInputByFormControlName,
+  selectorRadioButtonsByFormControlName,
   selectorSelectByFormControlName,
-  selectorSelectedByFormControlName
+  setRadioSelected
 } from '../../shared/form';
 import {DayTimeframe} from '../../../../../main/angular/src/app/schedule/timeframe/day/day-timeframe';
-import {isDebug} from '../../shared/helper';
-import {getTranslation} from '../../shared/ngx-translate';
+// @ts-ignore
 import {TimeUtil} from '../../../../../main/angular/src/app/shared/time-util';
 
 export class DayTimeframePage {

@@ -37,7 +37,7 @@ export class EvchargerPage extends ControlPage {
   public static async setEvChargerFromTemplate(t: TestController, evCharger: EvCharger, templateName: string) {
     await this.waitForPage(t);
     await selectOption(t, selectorSelectByFormControlName('template'), templateName);
-    if (this.isModbusControl(evCharger)) {
+    if (this.isModbusControl(evCharger) && settings.modbusSettings) {
       await EvchargerModbusPage.setIdRef(t, settings.modbusSettings[0].modbusTcpId);
     }
   }
@@ -50,12 +50,12 @@ export class EvchargerPage extends ControlPage {
     else if(this.isHttpControl(evCharger)) {
       await EvchargerPage.assertProtocol(t, EvChargerProtocol.HTTP.toString());
     }
-    await EvchargerPage.assertVoltage(t, evCharger.voltage && evCharger.voltage.toString());
-    await EvchargerPage.assertPhases(t, evCharger.phases && evCharger.phases.toString());
-    await EvchargerPage.assertPollInterval(t, evCharger.pollInterval && evCharger.pollInterval.toString());
+    await EvchargerPage.assertVoltage(t, evCharger.voltage);
+    await EvchargerPage.assertPhases(t, evCharger.phases);
+    await EvchargerPage.assertPollInterval(t, evCharger.pollInterval);
     await EvchargerPage.assertStartChargingStateDetectionDelay(t,
-      evCharger.startChargingStateDetectionDelay && evCharger.startChargingStateDetectionDelay.toString());
-    await EvchargerPage.assertForceInitialCharging(t, !!evCharger.forceInitialCharging);
+      evCharger.startChargingStateDetectionDelay);
+    await EvchargerPage.assertForceInitialCharging(t, evCharger.forceInitialCharging);
     if (evCharger.protocol === EvChargerProtocol.MODBUS) {
       await EvchargerModbusPage.assertEvChargerModbus(t, evCharger.modbusControl);
     }
@@ -93,15 +93,15 @@ export class EvchargerPage extends ControlPage {
       await clickButton(t, selectorButton(undefined, 'ControlEvchargerComponent__addElectricVehicle'));
     }
     await EvchargerPage.setName(t, ev.name, index);
-    await EvchargerPage.setBatteryCapacity(t, ev.batteryCapacity && ev.batteryCapacity.toString(), index);
-    await EvchargerPage.setPhasesEv(t, ev.phases && ev.phases.toString(), index);
-    await EvchargerPage.setMaxChargePower(t, ev.maxChargePower && ev.maxChargePower.toString(), index);
-    await EvchargerPage.setChargeLoss(t, ev.chargeLoss && ev.chargeLoss.toString(), index);
-    await EvchargerPage.setDefaultSocManual(t, ev.defaultSocManual && ev.defaultSocManual.toString(), index);
-    await EvchargerPage.setDefaultSocOptionalEnergy(t, ev.defaultSocOptionalEnergy && ev.defaultSocOptionalEnergy.toString(), index);
+    await EvchargerPage.setBatteryCapacity(t, index, ev.batteryCapacity);
+    await EvchargerPage.setPhasesEv(t, index, ev.phases);
+    await EvchargerPage.setMaxChargePower(t, index, ev.maxChargePower);
+    await EvchargerPage.setChargeLoss(t, index, ev.chargeLoss);
+    await EvchargerPage.setDefaultSocManual(t, index, ev.defaultSocManual);
+    await EvchargerPage.setDefaultSocOptionalEnergy(t, index, ev.defaultSocOptionalEnergy);
     if (ev.socScript) {
-      await EvchargerPage.setScriptFilename(t, ev.socScript.script, index);
-      await EvchargerPage.setScriptExtractionRegex(t, ev.socScript.extractionRegex, index);
+      await EvchargerPage.setScriptFilename(t, index, ev.socScript.script);
+      await EvchargerPage.setScriptExtractionRegex(t, index, ev.socScript.extractionRegex);
     }
     if (clickSave) {
       await this.clickSave(t);
@@ -114,15 +114,15 @@ export class EvchargerPage extends ControlPage {
     }
     await this.waitForPage(t);
     await EvchargerPage.assertName(t, ev.name, index);
-    await EvchargerPage.assertBatteryCapacity(t, ev.batteryCapacity && ev.batteryCapacity.toString(), index);
-    await EvchargerPage.assertPhasesEv(t, ev.phases && ev.phases.toString(), index);
-    await EvchargerPage.assertMaxChargePower(t, ev.maxChargePower && ev.maxChargePower.toString(), index);
-    await EvchargerPage.assertChargeLoss(t, ev.chargeLoss && ev.chargeLoss.toString(), index);
-    await EvchargerPage.assertDefaultSocManual(t, ev.defaultSocManual && ev.defaultSocManual.toString(), index);
-    await EvchargerPage.assertDefaultSocOptionalEnergy(t, ev.defaultSocOptionalEnergy && ev.defaultSocOptionalEnergy.toString(), index);
+    await EvchargerPage.assertBatteryCapacity(t, index, ev.batteryCapacity);
+    await EvchargerPage.assertPhasesEv(t, index, ev.phases);
+    await EvchargerPage.assertMaxChargePower(t, index, ev.maxChargePower);
+    await EvchargerPage.assertChargeLoss(t, index, ev.chargeLoss);
+    await EvchargerPage.assertDefaultSocManual(t, index, ev.defaultSocManual);
+    await EvchargerPage.assertDefaultSocOptionalEnergy(t, index, ev.defaultSocOptionalEnergy);
     if (ev.socScript) {
-      await EvchargerPage.assertScriptFilename(t, ev.socScript.script, index);
-      await EvchargerPage.assertScriptExtractionRegex(t, ev.socScript.extractionRegex, index);
+      await EvchargerPage.assertScriptFilename(t, index, ev.socScript.script);
+      await EvchargerPage.assertScriptExtractionRegex(t, index, ev.socScript.extractionRegex);
     }
   }
 
@@ -136,29 +136,37 @@ export class EvchargerPage extends ControlPage {
   public static async setVoltage(t: TestController, voltage: string) {
     await inputText(t, selectorInputByFormControlName('voltage'), voltage);
   }
-  public static async assertVoltage(t: TestController, voltage: string) {
-    await assertInput(t, selectorInputByFormControlName('voltage'), voltage);
+  public static async assertVoltage(t: TestController, voltage?: number) {
+    if(voltage) {
+      await assertInput(t, selectorInputByFormControlName('voltage'), voltage.toString());
+    }
   }
 
   public static async setPhases(t: TestController, phases: string) {
     await inputText(t, selectorInputByFormControlName('phases'), phases);
   }
-  public static async assertPhases(t: TestController, phases: string) {
-    await assertInput(t, selectorInputByFormControlName('phases'), phases);
+  public static async assertPhases(t: TestController, phases?: number) {
+    if(phases) {
+      await assertInput(t, selectorInputByFormControlName('phases'), phases.toString());
+    }
   }
 
   public static async setPollInterval(t: TestController, pollInterval: string) {
     await inputText(t, selectorInputByFormControlName('pollInterval'), pollInterval);
   }
-  public static async assertPollInterval(t: TestController, pollInterval: string) {
-    await assertInput(t, selectorInputByFormControlName('pollInterval'), pollInterval);
+  public static async assertPollInterval(t: TestController, pollInterval?: number) {
+    if(pollInterval) {
+      await assertInput(t, selectorInputByFormControlName('pollInterval'), pollInterval.toString());
+    }
   }
 
   public static async setStartChargingStateDetectionDelay(t: TestController, startChargingStateDetectionDelay: string) {
     await inputText(t, selectorInputByFormControlName('startChargingStateDetectionDelay'), startChargingStateDetectionDelay);
   }
-  public static async assertStartChargingStateDetectionDelay(t: TestController, startChargingStateDetectionDelay: string) {
-    await assertInput(t, selectorInputByFormControlName('startChargingStateDetectionDelay'), startChargingStateDetectionDelay);
+  public static async assertStartChargingStateDetectionDelay(t: TestController, startChargingStateDetectionDelay?: number) {
+    if(startChargingStateDetectionDelay) {
+      await assertInput(t, selectorInputByFormControlName('startChargingStateDetectionDelay'), startChargingStateDetectionDelay.toString());
+    }
   }
 
   public static async setForceInitialCharging(t: TestController, forceInitialCharging: boolean) {
@@ -181,74 +189,74 @@ export class EvchargerPage extends ControlPage {
       EvchargerPage.electricVehicleSelectorBase(evIndex)), name);
   }
 
-  public static async setBatteryCapacity(t: TestController, batteryCapacity: string, evIndex: number) {
+  public static async setBatteryCapacity(t: TestController, evIndex: number, batteryCapacity?: number) {
     await inputText(t, selectorInputByFormControlName('batteryCapacity', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), batteryCapacity);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), batteryCapacity?.toString());
   }
-  public static async assertBatteryCapacity(t: TestController, batteryCapacity: string, evIndex: number) {
+  public static async assertBatteryCapacity(t: TestController, evIndex: number, batteryCapacity?: number) {
     await assertInput(t, selectorInputByFormControlName('batteryCapacity', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), batteryCapacity);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), batteryCapacity?.toString());
   }
 
-  public static async setPhasesEv(t: TestController, phases: string, evIndex: number) {
+  public static async setPhasesEv(t: TestController, evIndex: number, phases?: number) {
     await inputText(t, selectorInputByFormControlName('phases', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), phases);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), phases?.toString());
   }
-  public static async assertPhasesEv(t: TestController, phases: string, evIndex: number) {
+  public static async assertPhasesEv(t: TestController, evIndex: number, phases?: number) {
     await assertInput(t, selectorInputByFormControlName('phases', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), phases);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), phases?.toString());
   }
 
-  public static async setMaxChargePower(t: TestController, maxChargePower: string, evIndex: number) {
+  public static async setMaxChargePower(t: TestController, evIndex: number, maxChargePower?: number) {
     await inputText(t, selectorInputByFormControlName('maxChargePower', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), maxChargePower);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), maxChargePower?.toString());
   }
-  public static async assertMaxChargePower(t: TestController, maxChargePower: string, evIndex: number) {
+  public static async assertMaxChargePower(t: TestController, evIndex: number, maxChargePower?: number) {
     await assertInput(t, selectorInputByFormControlName('maxChargePower', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), maxChargePower);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), maxChargePower?.toString());
   }
 
-  public static async setChargeLoss(t: TestController, chargeLoss: string, evIndex: number) {
+  public static async setChargeLoss(t: TestController, evIndex: number, chargeLoss?: number) {
     await inputText(t, selectorInputByFormControlName('chargeLoss', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), chargeLoss);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), chargeLoss?.toString());
   }
-  public static async assertChargeLoss(t: TestController, chargeLoss: string, evIndex: number) {
+  public static async assertChargeLoss(t: TestController, evIndex: number, chargeLoss?: number) {
     await assertInput(t, selectorInputByFormControlName('chargeLoss', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), chargeLoss);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), chargeLoss?.toString());
   }
 
-  public static async setDefaultSocManual(t: TestController, defaultSocManual: string, evIndex: number) {
+  public static async setDefaultSocManual(t: TestController, evIndex: number, defaultSocManual?: number) {
     await inputText(t, selectorInputByFormControlName('defaultSocManual', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), defaultSocManual);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), defaultSocManual?.toString());
   }
-  public static async assertDefaultSocManual(t: TestController, defaultSocManual: string, evIndex: number) {
+  public static async assertDefaultSocManual(t: TestController, evIndex: number, defaultSocManual?: number) {
     await assertInput(t, selectorInputByFormControlName('defaultSocManual', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), defaultSocManual);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), defaultSocManual?.toString());
   }
 
-  public static async setDefaultSocOptionalEnergy(t: TestController, defaultSocOptionalEnergy: string, evIndex: number) {
+  public static async setDefaultSocOptionalEnergy(t: TestController, evIndex: number, defaultSocOptionalEnergy?: number) {
     await inputText(t, selectorInputByFormControlName('defaultSocOptionalEnergy', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), defaultSocOptionalEnergy);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), defaultSocOptionalEnergy?.toString());
   }
-  public static async assertDefaultSocOptionalEnergy(t: TestController, defaultSocOptionalEnergy: string, evIndex: number) {
+  public static async assertDefaultSocOptionalEnergy(t: TestController, evIndex: number, defaultSocOptionalEnergy?: number) {
     await assertInput(t, selectorInputByFormControlName('defaultSocOptionalEnergy', undefined,
-      EvchargerPage.electricVehicleSelectorBase(evIndex)), defaultSocOptionalEnergy);
+      EvchargerPage.electricVehicleSelectorBase(evIndex)), defaultSocOptionalEnergy?.toString());
   }
 
-  public static async setScriptFilename(t: TestController, scriptFilename: string, evIndex: number) {
+  public static async setScriptFilename(t: TestController, evIndex: number, scriptFilename: string) {
     await inputText(t, selectorInputByFormControlName('scriptFilename', undefined,
       EvchargerPage.electricVehicleSelectorBase(evIndex)), scriptFilename);
   }
-  public static async assertScriptFilename(t: TestController, scriptFilename: string, evIndex: number) {
+  public static async assertScriptFilename(t: TestController, evIndex: number, scriptFilename: string) {
     await assertInput(t, selectorInputByFormControlName('scriptFilename', undefined,
       EvchargerPage.electricVehicleSelectorBase(evIndex)), scriptFilename);
   }
 
-  public static async setScriptExtractionRegex(t: TestController, scriptExtractionRegex: string, evIndex: number) {
+  public static async setScriptExtractionRegex(t: TestController, evIndex: number, scriptExtractionRegex: string) {
     await inputText(t, selectorInputByFormControlName('scriptExtractionRegex', undefined,
       EvchargerPage.electricVehicleSelectorBase(evIndex)), scriptExtractionRegex);
   }
-  public static async assertScriptExtractionRegex(t: TestController, scriptExtractionRegex: string, evIndex: number) {
+  public static async assertScriptExtractionRegex(t: TestController, evIndex: number, scriptExtractionRegex: string) {
     await assertInput(t, selectorInputByFormControlName('scriptExtractionRegex', undefined,
       EvchargerPage.electricVehicleSelectorBase(evIndex)), scriptExtractionRegex);
   }

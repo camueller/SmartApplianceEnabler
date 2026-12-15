@@ -30,13 +30,13 @@ import {NotificationType} from '../../../../../main/angular/src/app/notification
 
 export class NotificationPage {
 
-  public static async setNotifications(t: TestController, notifications: Notifications) {
+  public static async setNotifications(t: TestController, notifications?: Notifications) {
     await NotificationPage.setNotificationEnabled(t, !! notifications);
     if (notifications?.types) {
       await NotificationPage.setNotificationTypes(t, notifications.types);
     }
   }
-  public static async assertNotifications(t: TestController, notifications: Notifications) {
+  public static async assertNotifications(t: TestController, notifications?: Notifications) {
     await NotificationPage.assertNotificationEnabled(t, !! notifications);
     if (notifications?.types) {
       await NotificationPage.assertNotificationTypes(t, notifications.types);

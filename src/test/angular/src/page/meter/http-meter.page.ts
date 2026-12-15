@@ -1,5 +1,6 @@
 import {MeterPage} from './meter.page';
 import {HttpElectricityMeter} from '../../../../../main/angular/src/app/meter/http/http-electricity-meter';
+// @ts-ignore
 import {MeterValueName} from '../../../../../main/angular/src/app/meter/meter-value-name';
 import {HttpReadPage} from '../http/http-read.page';
 import {
@@ -62,10 +63,10 @@ export class HttpMeterPage extends MeterPage {
     await assertSelectOption(t, selectorSelectedByFormControlName('contentProtocol'), contentProtocol);
   }
 
-  public static async setPollInterval(t: TestController, pollInterval: number) {
-    await inputText(t, selectorInputByFormControlName('pollInterval'), pollInterval && pollInterval.toString());
+  public static async setPollInterval(t: TestController, pollInterval?: number) {
+    await inputText(t, selectorInputByFormControlName('pollInterval'), pollInterval?.toString());
   }
-  public static async assertPollInterval(t: TestController, pollInterval: number) {
-    await assertInput(t, selectorInputByFormControlName('pollInterval'), pollInterval && pollInterval.toString());
+  public static async assertPollInterval(t: TestController, pollInterval?: number) {
+    await assertInput(t, selectorInputByFormControlName('pollInterval'), pollInterval?.toString());
   }
 }
