@@ -21,13 +21,17 @@ A schedule is only taken into account if it is 'enabled'. This allows you to dea
 
 It is also possible to create several schedules for one appliance. Care must be taken that the schedules **do not overlap**, for example "schedule 1" must end at 13:59 if "schedule 2" is to start at 14:00.
 
-_Example of a daily schedule_
+***Example of a daily plan***
 
-![Schaltzeiten Tagesplan](../pics/fe/ScheduleDayRuntime_EN.png)
+![Schedule daily](../pics/fe/ScheduleDayRuntime_EN.png)
 
-_Example of a multi-day plan_
+***Example of a multi-day plan***
 
-![Schaltzeiten Mehrtagesplan](../pics/fe/ScheduleConsecutiveDaysRuntime_EN.png)
+![Schedule multi-day](../pics/fe/ScheduleConsecutiveDaysRuntime_EN.png)
+
+***Example of a duration plan***
+
+![Schedule duration](../pics/fe/ScheduleDurationRuntime_EN.png)
 
 The *Smart Appliance Enabler* reports the device runtime requirement for the next 48 hours to the Sunny Home Manager so that it can plan optimally on this basis.
 

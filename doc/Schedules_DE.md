@@ -11,7 +11,7 @@ Ein Zeitplan hat einen Zeitrahmen, auf den er sich bezieht:
 Für einen `Tagesplan` kann angegeben werden, dass dieser an Feiertagen gelten soll.
 Dieser hat Vorrang vor anderen Tagesplänen, die entsprechend des Wochentages gelten würden. Voraussetzung dafür ist, dass das [Feiertagshandling in der Konfiguration aktiviert](Settings_DE.md#user-content-holidays) wurde.
 
-Ein `Zeitdauerplan` kann nur für Geräte mit Anlaufstromerkennung ausgewählt werden. Damit kann beispielsweise für einen Geschirrspüler, dessen Anlaufstom abends erkannt wird, festgelegt werden, dass diese innerhalb von 12 Stunden fertig sein muss.
+Ein `Zeitdauerplan` kann nur für Geräte mit Anlaufstromerkennung ausgewählt werden. Damit kann beispielsweise für einen Geschirrspüler, dessen Anlaufstom abends erkannt wird, festgelegt werden, dass dieser innerhalb von 12 Stunden fertig sein muss.
 
 Neben dem Zeitrahmen hat ein Zeitplan auch eine `Anforderungsart`, die (außer für [Appliances mit variabler Leistungsaufnahme](#-besonderheiten-f%C3%BCr-verbraucher-mit-variabler-leistungsaufnahme)) immer `Laufzeit` ist. Dabei wird über die `Startzeit` und die `Endzeit` ein Zeitfenster definiert, innerhalb dessen der *Sunny Home Manager* die `maximale Laufzeit` unabhängig vom Vorhandensein von PV-Strom sicherstellen muss. Wird zusätzlich die (optionale) `minimale Laufzeit` angegeben, wird der *Sunny Home Manager* nur diese Laufzeit sicherstellen, aber bei Vorhandensein von *Überschussenenergie* die Laufzeit bis zur `maximalen Laufzeit` erweitern. Das Setzen einer `minimalen Laufzeit` von 0 führt dazu, dass das Gerät ausschliesslich mit Überschussenergie betrieben wird. Wenn diese nicht vorhanden ist, wird das Gerät nicht eingeschaltet.
 
@@ -21,13 +21,17 @@ Ein Zeitplan wird nur dann berücksichtigt, wenn er `aktiviert` ist. Damit kann 
 
 Es ist möglich für ein Gerät auch mehrere Zeitpläne anzulegen. Hierbei muss darauf geachtet werden, dass die Zeitpläne **nicht überlappen**, zum Beispiel muss "Zeitplan 1" um 13:59 Uhr enden, wenn "Zeitplan 2" um 14:00 Uhr beginnen soll.
 
-Beispiel für einen Tagesplan:
+***Beispiel für einen Tagesplan:***
 
 ![Schaltzeiten Tagesplan](../pics/fe/ScheduleDayRuntime_DE.png)
 
-Beispiel für einen Mehrtagesplan:
+***Beispiel für einen Mehrtagesplan:***
 
 ![Schaltzeiten Mehrtagesplan](../pics/fe/ScheduleConsecutiveDaysRuntime_DE.png)
+
+***Beispiel für einen Zeitdauerplan:***
+
+![Schaltzeiten Zeitdauerplan](../pics/fe/ScheduleDurationRuntime_DE.png)
 
 Der *Smart Appliance Enabler* meldet dem Sunny Home Manager den Geräte-Laufzeitbedarf für die nächsten 48 Stunden, damit er auf dieser Basis optimal planen kann.
 
