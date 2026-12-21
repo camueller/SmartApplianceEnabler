@@ -36,13 +36,15 @@ It is also possible to create several schedules for one appliance. Care must be 
 The *Smart Appliance Enabler* reports the device runtime requirement for the next 48 hours to the Sunny Home Manager so that it can plan optimally on this basis.
 
 ## <a name="variablePowerConsumption"></a> Special features  for consumer with variable power consumption
-
 In the case of loads with variable power consumption, the *Sunny Home Manager* also specifies the currently permissible power consumption.
 
 The *Smart Appliance Enabler* supports the use of the following switch types or devices with variable power consumption:
 * [Level switch](LevelSwitch_EN.md)
 * [PWM switch](PwmSwitch_EN.md)
 * [Wallboxes](EVCharger_EN.md)
+
+A **schedule for charging using PV excess energy** is automatically generated as soon as the vehicle is connected to the wallbox. If you wish to charge exclusively using PV excess energy, no other schedules should be configured.
+If additional custom schedules are set up, the PV excess energy charging schedule is automatically adjusted to apply only to the time periods outside of those configured schedules. Consequently, charging via PV excess energy becomes impossible if the configured schedules cover the entire day.
 
 For consumers with variable power consumption, two other are available for **request type**:
 

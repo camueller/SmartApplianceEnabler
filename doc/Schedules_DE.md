@@ -43,6 +43,9 @@ Der *Smart Appliance Enabler* unterstützt die Nutzung folgender Schaltertypen b
 * [PWM-Schalter](PwmSwitch_DE.md)
 * [Wallboxen](EVCharger_DE.md)
 
+Ein **Zeitplan zum Laden von PV-Überschuß** wird automatisch erzeugt, sobald das Fahrzeug mit der Wallbox verbunden wird. Wenn man ausschließlich PV-Überschuß laden möchte, darf dementsprechend kein Zeitplan konfiguriert werden. 
+Wenn zusätzlich eigene Zeitpläne konfiguriert werden, wird der Zeitplan für PV-Überschuß automatisch so angepaßt, dass er für die Zeiten außerhalb der konfigurierten Zeitpläne gilt. Daraus ergibt sich, daß das Laden von PV-Überschuß unmöglich ist, wenn die konfigurierten Zeitpläne den ganzen Tag umfassen. 
+
 Bei Verbrauchern mit variabler Leistungsaufnahme können als **Anforderungsart** zwei andere Optionen verfügbar sein:
 
 ### Soll-SOC
