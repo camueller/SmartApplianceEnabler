@@ -18,4 +18,4 @@
 
 import {PwmSwitch} from '../../../../../main/angular/src/app/control/pwm/pwm-switch';
 
-export const pwmSwitch = new PwmSwitch({gpio: 17, pwmFrequency: 50, minDutyCycle: 3, maxDutyCycle: 12.5})
+export const pwmSwitch = new PwmSwitch({gpio: 17, pwmChip: 0, pwmChannel: 2, pwmFrequency: 50, minDutyCycle: 3, maxDutyCycle: 12.5})

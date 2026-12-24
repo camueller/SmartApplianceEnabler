@@ -25,6 +25,8 @@ export class PwmControlPage extends ControlPage {
   public static async setPwmSwitch(t: TestController,  pwmSwitch: PwmSwitch) {
     await PwmControlPage.setType(t, PwmSwitch.TYPE);
     await PwmControlPage.setGpio(t, pwmSwitch.gpio);
+    await PwmControlPage.setPwmChip(t, pwmSwitch.pwmChip);
+    await PwmControlPage.setPwmChannel(t, pwmSwitch.pwmChannel);
     await PwmControlPage.setPwmFrequency(t, pwmSwitch.pwmFrequency);
     await PwmControlPage.setMinDutyCycle(t, pwmSwitch.minDutyCycle);
     await PwmControlPage.setMaxDutyCycle(t, pwmSwitch.maxDutyCycle);
@@ -33,6 +35,8 @@ export class PwmControlPage extends ControlPage {
   public static async assertPwmSwitch(t: TestController,  pwmSwitch: PwmSwitch) {
     await PwmControlPage.assertType(t, PwmSwitch.TYPE);
     await PwmControlPage.assertGpio(t, pwmSwitch.gpio);
+    await PwmControlPage.assertPwmChip(t, pwmSwitch.pwmChip);
+    await PwmControlPage.assertPwmChannel(t, pwmSwitch.pwmChannel);
     await PwmControlPage.assertPwmFrequency(t, pwmSwitch.pwmFrequency);
     await PwmControlPage.assertMinDutyCycle(t, pwmSwitch.minDutyCycle);
     await PwmControlPage.assertMaxDutyCycle(t, pwmSwitch.maxDutyCycle);
@@ -43,6 +47,20 @@ export class PwmControlPage extends ControlPage {
   }
   public static async assertGpio(t: TestController, gpio: number) {
     await assertInput(t, selectorInputByFormControlName('gpio'), gpio.toString());
+  }
+
+  public static async setPwmChip(t: TestController, pwmChip: number) {
+    await inputText(t, selectorInputByFormControlName('pwmChip'), pwmChip.toString());
+  }
+  public static async assertPwmChip(t: TestController, pwmChip: number) {
+    await assertInput(t, selectorInputByFormControlName('pwmChip'), pwmChip.toString());
+  }
+
+  public static async setPwmChannel(t: TestController, pwmChannel: number) {
+    await inputText(t, selectorInputByFormControlName('pwmChannel'), pwmChannel.toString());
+  }
+  public static async assertPwmChannel(t: TestController, pwmChannel: number) {
+    await assertInput(t, selectorInputByFormControlName('pwmChannel'), pwmChannel.toString());
   }
 
   public static async setPwmFrequency(t: TestController, pwmFrequency: number) {
