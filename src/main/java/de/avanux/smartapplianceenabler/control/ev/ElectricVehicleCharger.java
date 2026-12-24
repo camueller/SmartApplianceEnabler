@@ -622,6 +622,9 @@ public class ElectricVehicleCharger implements VariablePowerConsumer, ApplianceL
         if(chargeEnd == null) {
             DeviceInfo deviceInfo = ApplianceManager.getInstance().getDeviceInfo(applianceId);
             int maxChargePower = deviceInfo.getCharacteristics().getMaxPowerConsumption();
+            if(vehicle != null && vehicle.getMaxChargePower() != null && vehicle.getMaxChargePower() < maxChargePower) {
+                maxChargePower = vehicle.getMaxChargePower();
+            }
             chargeEnd = (chargeStart != null ? chargeStart : now).plusSeconds(calculateChargeSeconds(vehicle, request.getMax(now), maxChargePower));
             request.setAcceptControlRecommendations(false);
         }
@@ -655,13 +658,7 @@ public class ElectricVehicleCharger implements VariablePowerConsumer, ApplianceL
     }
 
     public int calculateChargeSeconds(ElectricVehicle vehicle, Integer energy, Integer chargePower) {
-        if(vehicle != null) {
-            Integer maxVehicleChargePower = vehicle.getMaxChargePower();
-            if(maxVehicleChargePower != null && maxVehicleChargePower < chargePower) {
-                chargePower = maxVehicleChargePower;
-            }
-        }
-        else {
+        if(vehicle == null) {
             logger.warn("{}: evId not set - using defaults", applianceId);
         }
         int chargeSeconds = Float.valueOf((float) energy / chargePower * 3600).intValue();
@@ -696,22 +693,14 @@ public class ElectricVehicleCharger implements VariablePowerConsumer, ApplianceL
 
     public synchronized void setPower(LocalDateTime now, int power) {
         int phases = getPhases();
-        int adjustedPower = power;
         ElectricVehicle chargingVehicle = this.evHandler.getConnectedVehicle();
-        if(chargingVehicle != null) {
-            if(chargingVehicle.getPhases() != null) {
-                phases = chargingVehicle.getPhases();
-            }
-            if(chargingVehicle.getMaxChargePower() != null && power > chargingVehicle.getMaxChargePower()) {
-                adjustedPower = chargingVehicle.getMaxChargePower();
-                logger.debug("{}: Limiting charge power to vehicle maximum of {}W",
-                        applianceId, chargingVehicle.getMaxChargePower());
-            }
+        if(chargingVehicle != null && chargingVehicle.getPhases() != null) {
+            phases = chargingVehicle.getPhases();
         }
-        int current = Float.valueOf((float) adjustedPower / (getVoltage() * phases)).intValue();
+        int current = Float.valueOf((float) power / (getVoltage() * phases)).intValue();
         logger.debug("{}: Set charge power: {}W corresponds to {}A using {} phases",
-                applianceId, adjustedPower, current, phases);
-        this.chargePower = adjustedPower;
+                applianceId, power, current, phases);
+        this.chargePower = power;
         if(this.chargePowerRepetition != null && this.timer != null) {
             logger.debug("{}: Scheduling charge power repetition ...", this.applianceId);
             if(this.chargePowerRepetitionTimerTask != null) {
