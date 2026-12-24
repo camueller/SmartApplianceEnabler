@@ -22,6 +22,7 @@ import de.avanux.smartapplianceenabler.appliance.ApplianceManager;
 import de.avanux.smartapplianceenabler.control.Control;
 import de.avanux.smartapplianceenabler.control.LevelSwitch;
 import de.avanux.smartapplianceenabler.control.VariablePowerConsumer;
+import de.avanux.smartapplianceenabler.control.ev.ElectricVehicleCharger;
 import de.avanux.smartapplianceenabler.meter.Meter;
 import de.avanux.smartapplianceenabler.mqtt.*;
 import de.avanux.smartapplianceenabler.schedule.AbstractEnergyRequest;
@@ -166,7 +167,8 @@ public class SempController {
             deviceInfo.setIdentification(persistentDeviceInfo.getIdentification());
             deviceInfo.setCharacteristics(createCharacteristics(persistentDeviceInfo,
                     appliance.getControl() != null && (appliance.getControl() instanceof VariablePowerConsumer)
-                            ? (VariablePowerConsumer) appliance.getControl() : null));
+                            ? (VariablePowerConsumer) appliance.getControl() : null,
+                    getMaxVehicleChargePower(appliance)));
             deviceInfo.setCapabilities(createCapabilities(persistentDeviceInfo, appliance.getMeter() != null,
                     appliance.canConsumeOptionalEnergy(now)));
             logger.debug("{}: {}", deviceId, deviceInfo.toString());
@@ -184,10 +186,24 @@ public class SempController {
         return deviceInfos;
     }
 
-    private Characteristics createCharacteristics(DeviceInfo deviceInfo, VariablePowerConsumer variablePowerConsumer) {
+    private Integer getMaxVehicleChargePower(Appliance appliance) {
+        if(appliance.getControl() instanceof ElectricVehicleCharger) {
+            var handler = ((ElectricVehicleCharger) appliance.getControl()).getElectricVehicleHandler();
+            var vehicle = handler != null ? handler.getConnectedVehicle() : null;
+            return vehicle != null ? vehicle.getMaxChargePower() : null;
+        }
+        return null;
+    }
+
+    private Characteristics createCharacteristics(DeviceInfo deviceInfo, VariablePowerConsumer variablePowerConsumer,
+                                                  Integer maxVehicleChargePower) {
         Characteristics characteristics = new Characteristics();
         if(deviceInfo.getCharacteristics() != null) {
-            characteristics.setMaxPowerConsumption(deviceInfo.getCharacteristics().getMaxPowerConsumption());
+            Integer maxPowerConsumption = deviceInfo.getCharacteristics().getMaxPowerConsumption();
+            if(maxVehicleChargePower != null && (maxPowerConsumption == null || maxVehicleChargePower < maxPowerConsumption)) {
+                maxPowerConsumption = maxVehicleChargePower;
+            }
+            characteristics.setMaxPowerConsumption(maxPowerConsumption);
             characteristics.setMinPowerConsumption(variablePowerConsumer != null ? deviceInfo.getCharacteristics().getMinPowerConsumption() : null);
             characteristics.setMinOnTime(deviceInfo.getCharacteristics().getMinOnTime());
             characteristics.setMinOffTime(deviceInfo.getCharacteristics().getMinOffTime());
