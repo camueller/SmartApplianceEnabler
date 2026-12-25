@@ -282,6 +282,10 @@ public class ApplianceManager implements Runnable {
             }
         }
 
+        if(holidaysUsed.value) {
+            downloadHolidays();
+        }
+
         for (Appliance appliance : getAppliances()) {
             logger.debug("{}: Starting appliance ...", appliance.getId());
             try {
