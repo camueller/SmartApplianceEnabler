@@ -128,7 +128,7 @@ public class DayTimeframe extends AbstractTimeframe implements Timeframe {
             LocalDateTime timeFrameEnd = interval.getEnd().plusDays(i);
             if(dowValues != null) {
                 int dow = timeFrameStart.getDayOfWeek().getValue();
-                if(dowValues.contains(DOW_HOLIDAYS) && isHoliday(timeFrameStart.toLocalDate())) {
+                if(isHoliday(timeFrameStart.toLocalDate())) {
                     dow = DOW_HOLIDAYS;
                 }
                 if(dowValues.contains(dow)) {
