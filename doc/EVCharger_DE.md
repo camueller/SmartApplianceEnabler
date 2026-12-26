@@ -1,9 +1,9 @@
 # Wallboxen
-Im *Smart Appliance Enabler* wird eine Wallbox als komplexer Schalter mit diversen Konfigurationsparametern und die Fahrzeuge repräsentiert.
+Im *Smart Appliance Enabler* wird eine Wallbox als komplexer Schalter mit diversen Konfigurationsparametern und  konfigurierten Fahrzeugen repräsentiert.
 
 Damit der Sunny Home Manager die Leistung von Wallboxen steuern kann, **muss zur Bestimmung der aktuellen Leistungsaufnahme ein Stromzähler im Smart Appliance Enabler konfiguriert werden**!
 
-Der *Sunny Home Manager* gibt dabei die aktuell einzustellende **Leistung in W** vor. Falls sie den im *Smart Appliance Enabler* für das Fahrzeug eingegebenen Wert für `Max. Leistung` übersteigt, wird sie auf den konfigurierten **Wert begrenzt**. 
+Der *Sunny Home Manager* gibt dabei die aktuell einzustellende **Leistung in W** vor. Diese ist begrenzt auf den  im *Smart Appliance Enabler* für das Fahrzeug konfigurierten Wert für `Max. Leistung`. Falls kein Fahrzeug-individueller Wert konfiguriert ist, wird der in Geräteeigenschaften der Wallbox für `Max. Leistungsaufnahme` konfigurierte Wert verwendet. 
 
 Der *Smart Appliance Enabler* **errechnet die an der Wallbox einzustellende Stromstärke** aus der Leistung und der Phasenanzahl. Massgeblich dabei ist die für das Fahrzeug eingestellte Phasenanzahl, ansonsten die für die Wallbox eingestellte Phasenanzahl. 
 
@@ -69,6 +69,23 @@ Wenn mehrere Fahrzeuge konfiguriert werden, ist eine automatische Erkennung des 
 Falls vorhanden, müssen diese Werte mit [Regulären Ausdrücken(Regex)](ValueExtraction_DE.md) extrahiert werden.
 
 ![Fahrzeugkonfiguration](../pics/fe/EV_DE.png)
+
+### Automatische Phasenumschaltung
+
+Bei dreiphasigen Wallbox liegt die Mindestladeleistung bei 3*6A=18A bzw. 4140W, d.h. erst bei einen PV-Überschuß in dieser Höhe, kann die Wallbox eingeschaltet werden. Bei einphasigem Laden würde sich die Rechnung vereinfachen zu 18A bzw. 1380W, d.h. die Wallbox kann bereits bei deutlich geringerem PV-Überschuß eingeschaltet werden.  
+
+Es gibt Wallboxen, welche die Umschaltung zwischen einphasigem und dreiphasigem Laden unterstützen. Der *Smart Appliance Enabler* **unterstützt diese Umschaltung nicht**. Aus meiner Sicht sind die Risiken größer als der mögliche Vorteil aus der Nutzung dieses Umschaltens.
+
+Ein sinnvoller Kompromiss kann **2-phasiges Laden** sein, um PV-Überschuß sinnvoll zu nutzen. Die Vorgehensweise ist dabei wie folgt:
+
+Im *Smart Appliance Enabler* werden zwei Konfigurationen für das Fahrzeug angelegt (in dieser Reihenfolge, das ist wichtig, weil die erste Konfiguration automatisch beim Verbinden gewählt wird).
+
+1. die *Konfiguration für Überschussladen*, d.h. reduzierte Phasenanzahl. Dementsprechend ist die minimale Leistungsaufnahme in der Fahrzeug-Konfiguration auf 2*6A=12A bzw. 2760W gesetzt, d.h. der *Sunny Home Manger* schickt nur Einschalt-Befehle mit mindestens dieser Leistung. Natürlich muss dafür bei Phase 3 manuell der Leistungsschutzschalter (umgangssprachlich die "Sicherung") im Schaltschrank ausgeschaltet werden!
+2. die *Konfiguration für Sofortladen*, d.h. alle 3 Phasen. Diese Konfiguration muss manuell in der Ampel-Steuerung gewählt werden beim Starten des Sofortladens oder zeitgesteuertes Ladens. Natürlich muss dafür auch bei Phase 3 manuell der Leistungsschutzschalter im Schaltschrank wieder eingeschaltet werden!
+
+Man kann natürlich auch immer nur 2-phasig Laden, dann braucht man nur die erste Konfiguration und spart sich vor allem das manuelle Ein-/Ausschalten des Leistungsschutzschalter im Schaltschrank.
+
+Zu beachten ist, dass verschiedene 3-phasige Zähler je nach Modell nur 1-phasig oder 3-phasig arbeiten können, nicht jedoch 2-phasig!. Ein Blick in die Anleitung sollte Klarheit darüber schaffen.
 
 ## Vebraucherkonfiguration im Sunny Home Manager
 
