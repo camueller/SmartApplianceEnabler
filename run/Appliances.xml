@@ -17,8 +17,11 @@
                     <ModbusWriteValue name="ChargingCurrent" value="0"/>
                 </ModbusWrite>
             </EVModbusControl>
-            <ElectricVehicle id="1" name="Nissan Leaf" batteryCapacity="36000" phases="1" maxChargePower="6600" chargeLoss="11">
-                <SocScript script="/data/IdeaProjects/SmartApplianceEnabler/src/test/soc.sh" updateEnabled="false"/>
+            <ElectricVehicle id="1" name="VW ID.7" batteryCapacity="77000" phases="2" maxChargePower="7400" chargeLoss="12" defaultSocOptionalEnergy="60">
+                <SocScript script="/data/IdeaProjects/SmartApplianceEnabler/run/soc/wican/soc.sh" updateEnabled="false"/>
+            </ElectricVehicle>
+            <ElectricVehicle id="2" name="VW ID.7 (3-phasig)" batteryCapacity="77000" phases="3" maxChargePower="11200" chargeLoss="12" defaultSocOptionalEnergy="80">
+                <SocScript script="/data/IdeaProjects/SmartApplianceEnabler/run/soc/wican/soc.sh" updateEnabled="false"/>
             </ElectricVehicle>
         </ElectricVehicleCharger>
         <ModbusElectricityMeter idref="modbus" slaveAddress="1">

@@ -43,6 +43,7 @@ public class ElectricVehicleHandler implements ApplianceIdConsumer, SocScriptExe
     private String applianceId;
     private List<ElectricVehicle> vehicles;
     private Map<Integer, SocScriptExecutor> evIdWithSocScriptExecutor = new HashMap<>();
+    private final Map<Integer, Integer> evIdWithRetrievedSoc = new java.util.concurrent.ConcurrentHashMap<>();
     /**
      * Is only set if connected vehicle has been identified
      */
@@ -113,6 +114,7 @@ public class ElectricVehicleHandler implements ApplianceIdConsumer, SocScriptExe
 
     public void onVehicleDisconnected() {
         this.connectedVehicleId = null;
+        this.evIdWithRetrievedSoc.clear();
         this.socValues = new SocValues();
         this.socRetrievalForChargingAlmostCompleted = false;
         this.socRetrievalEnergyMeterValue = 0.0f;
@@ -123,6 +125,10 @@ public class ElectricVehicleHandler implements ApplianceIdConsumer, SocScriptExe
 
     public void onChargingCompleted() {
         this.socRetrievalForChargingAlmostCompleted = false;
+    }
+
+    public Integer getRetrievedSoc(Integer evId) {
+        return evIdWithRetrievedSoc.get(evId);
     }
 
     public Integer getConnectedOrFirstVehicleId() {
@@ -303,6 +309,10 @@ public class ElectricVehicleHandler implements ApplianceIdConsumer, SocScriptExe
     public void onSocScriptExecutionSuccess(LocalDateTime now, int evId, SocScriptExecutionResult result) {
         logger.debug("{}: SOC script execution success: result={} previousSocScriptExecutionResult={}",
                 applianceId, result, previousSocScriptExecutionResult);
+
+        if(result.soc != null) {
+            evIdWithRetrievedSoc.put(evId, result.soc.intValue());
+        }
 
         var betterPluginStatus = isBetterPluginStatus(result, previousSocScriptExecutionResult);
         var pluginTimeJustNow = isPluginTimeJustNow(now, getPluginTime(result.pluginTime));

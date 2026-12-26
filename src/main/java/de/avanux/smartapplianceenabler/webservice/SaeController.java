@@ -792,8 +792,9 @@ public class SaeController {
                             response.setStatus(HttpServletResponse.SC_NOT_FOUND);
                         }
                     } else {
-                        logger.debug("{}: Return SOC=0 for alternate ev", applianceId);
-                        return 0.0f;
+                        Integer socRetrieved = evCharger.getElectricVehicleHandler().getRetrievedSoc(evId);
+                        logger.debug("{}: Return SOC={} for alternate ev", applianceId, socRetrieved);
+                        return socRetrieved != null ? socRetrieved.floatValue() : 0.0f;
                     }
                 } else {
                     logger.error("{}: Appliance has no electric vehicle charger", applianceId);
