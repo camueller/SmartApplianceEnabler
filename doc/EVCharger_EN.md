@@ -1,9 +1,9 @@
 # Wallboxes
-In the *Smart Appliance Enabler*, a wallbox is represented as a complex control with various configuration parameters and the vehicles.
+In *Smart Appliance Enabler*, a wallbox is represented as a complex control with various configuration parameters and configured vehicles.
 
 In order for the Sunny Home Manager to be able to control the power of wallboxes, **an electricity meter must be configured in the Smart Appliance Enabler** to determine the current power consumption!
 
-The *Sunny Home Manager* specifies the **power in W**  to be set. If it exceeds the `Max. power` configured for the electric vehicle in *Smart Appliance Enabler*, it will be limited to the configured **value**.
+The *Sunny Home Manager* specifies the **Power (in W)** to be set at any given time. This value is limited by the `Max. Power` setting configured for the vehicle within the *Smart Appliance Enabler*. If no vehicle-specific value has been configured, the value set for `Max. Power Consumption` in the wallbox’s device properties is used instead.
 
 The *Smart Appliance Enabler* **calculates the current** to be set on the wallbox from the power and the number of phases. The number of phases set for the vehicle is decisive here, otherwise the number of phases set for the wallbox.
 
@@ -44,8 +44,7 @@ Regardless of the specific wallbox, the following settings apply to all wallboxe
 - `Start state detection delay`: After switching on/off, the charging status is not queried for the specified period of time to give the wallbox time to bring about the desired status
 - `Charge current repetition`: If set, the charging current is set repeatedly after the duration specified by the value in seconds has elapsed, despite the value remaining the same. This may be necessary to prevent the wallbox from falling back to a lower current level.
 - `force initial charging`: After a connected vehicle is detected, charging starts immediately until the wall box reports back the status 'Charging'. After that, charging is stopped again until a switch-on command is received. Required for Renault Zoe!
-- `Latitude`: The geographic latitude of the Wallbox is used to identify the vehicle that is close to the Wallbox in the case of multiple configured vehicles.
-- `Longitude`: The geographic longitude of the Wallbox is used to identify the vehicle that is close to the Wallbox in the case of multiple configured vehicles.
+- `Latitude/Longitude`: The geographic latitude and Longitude of the Wallbox is used to identify the vehicle that is close to the Wallbox in the case of multiple configured vehicles.
 
 ### <a name="ev"></a> Vehicles
 
@@ -70,6 +69,23 @@ If several vehicles are configured, automatic detection of the vehicle connected
 If available, these values must be extracted using [Regular Expressions(Regex)](ValueExtraction_EN.md).
 
 ![Fahrzeugkonfiguration](../pics/fe/EV_EN.png)
+
+### Automatic Phase Switching
+
+For a three-phase wallbox, the minimum charging power is 3 × 6 A = 18 A (or 4140 W); this means the wallbox can only be activated once there is a PV surplus of at least this amount. With single-phase charging, the calculation changes to 18 A (or 1380 W), allowing the wallbox to be activated with a significantly lower PV surplus.
+
+Some wallboxes support switching between single-phase and three-phase charging. The *Smart Appliance Enabler* **does not support this type of switching**. In my view, the risks outweigh the potential benefits of using such a feature.
+
+A practical compromise is **2-phase charging**, which allows for the effective use of PV surplus. The procedure is as follows:
+
+In the *Smart Appliance Enabler*, create two configurations for the vehicle (it is important to follow this specific order, as the first configuration is selected automatically upon connection):
+
+1. The *configuration for surplus charging* (i.e., a reduced number of phases). Accordingly, the minimum power consumption in the vehicle configuration is set to 2 × 6 A = 12 A (or 2760 W). This ensures that the *Sunny Home Manager* only sends switch-on commands when at least this level of power is available. Naturally, this requires manually switching off the circuit breaker (often referred to as a "fuse") for phase 3 in your electrical distribution board!
+2. The *configuration for immediate charging* (i.e., using all 3 phases). This configuration must be selected manually via the traffic lights control interface when initiating "immediate charging" or "scheduled charging". Of course, for 3-phase operation, the circuit breaker in the electrical cabinet must also be switched back on manually!
+
+Alternatively, you can always charge using only 2 phases; in that case, you only need the initial configuration—and, most importantly, you avoid having to manually toggle the circuit breaker in the electrical cabinet.
+
+Please note that some 3-phase meters—depending on the specific model—may only support 1-phase or 3-phase operation, but not 2-phase. Checking the manual should provide clarification on this.
 
 ## Load configuration in Sunny Home Manager
 In the *Sunny Home Manager*, the consumer configuration for a wallbox should look like this:
