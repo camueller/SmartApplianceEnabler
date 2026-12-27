@@ -145,6 +145,7 @@ public class SocRequest extends AbstractEnergyRequest implements Request {
                     setEnabled(true);
                 }
                 this.socValues = new SocValues(event.socValues);
+                setChargeLoss(event.getChargeLoss());
                 updateForced();
             }
         });
@@ -185,9 +186,9 @@ public class SocRequest extends AbstractEnergyRequest implements Request {
     public Integer calculateEnergy(int batteryCapacity) {
         Integer currentSoc = getSocCurrentOrDefault();
         Integer targetSoc = getSocOrDefault();
-        int energy = Double.valueOf((targetSoc - currentSoc)/100.0 * batteryCapacity).intValue();
-        getLogger().debug("{}: energy calculation: {}Wh evId={} batteryCapactiy={}Wh currentSoc={}% targetSoc={}%",
-                getApplianceId(), energy, evId, batteryCapacity, currentSoc, targetSoc);
+        int energy = Double.valueOf((targetSoc - currentSoc)/100.0 * batteryCapacity * getChargeLossFactor()).intValue();
+        getLogger().debug("{}: energy calculation: {}Wh evId={} batteryCapactiy={}Wh currentSoc={}% targetSoc={}% chargeLoss={}%",
+                getApplianceId(), energy, evId, batteryCapacity, currentSoc, targetSoc, getChargeLoss());
         return energy;
     }
 

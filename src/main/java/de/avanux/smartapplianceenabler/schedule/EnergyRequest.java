@@ -19,7 +19,9 @@
 package de.avanux.smartapplianceenabler.schedule;
 
 import de.avanux.smartapplianceenabler.meter.Meter;
+import de.avanux.smartapplianceenabler.mqtt.EVChargerSocChangedEvent;
 import de.avanux.smartapplianceenabler.mqtt.MeterMessage;
+import de.avanux.smartapplianceenabler.mqtt.MqttEventName;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -61,11 +63,17 @@ public class EnergyRequest extends AbstractEnergyRequest implements Request {
                 }
             }
         });
+        getMqttClient().subscribe(MqttEventName.EVChargerSocChanged, (topic, message) -> {
+            if(message instanceof EVChargerSocChangedEvent) {
+                setChargeLoss(((EVChargerSocChangedEvent) message).getChargeLoss());
+            }
+        });
     }
 
     public void remove() {
         super.remove();
         getMqttClient().unsubscribe(Meter.TOPIC);
+        getMqttClient().unsubscribe(MqttEventName.EVChargerSocChanged);
     }
 
     @Override
@@ -81,7 +89,7 @@ public class EnergyRequest extends AbstractEnergyRequest implements Request {
 
     public Integer getMin(LocalDateTime now) {
         if(this.min != null) {
-            var min = this.min - getMeteredEnergy();
+            var min = applyChargeLoss(this.min) - getMeteredEnergy();
             return min > 0 ? min : 0;
         }
         return null;
@@ -92,8 +100,12 @@ public class EnergyRequest extends AbstractEnergyRequest implements Request {
     }
 
     public Integer getMax(LocalDateTime now) {
-        var max = this.max != null ? this.max - getMeteredEnergy() : 0;
+        var max = this.max != null ? applyChargeLoss(this.max) - getMeteredEnergy() : 0;
         return max > 0 ? max : 0;
+    }
+
+    private int applyChargeLoss(int energy) {
+        return Double.valueOf(energy * getChargeLossFactor()).intValue();
     }
 
     private int getMeteredEnergy() {
