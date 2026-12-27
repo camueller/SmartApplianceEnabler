@@ -685,6 +685,9 @@ public class TimeframeIntervalHandler implements ApplianceIdConsumer {
     }
 
     protected void updateSocRequest(SocRequest request, Integer batteryCapacity, Integer soc) {
+        if(control instanceof ElectricVehicleCharger) {
+            request.setChargeLoss(((ElectricVehicleCharger) control).getElectricVehicleHandler().getChargeLoss());
+        }
         if(soc != null) {
             request.setSoc(soc);
         }

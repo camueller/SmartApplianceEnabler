@@ -30,6 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 abstract public class AbstractEnergyRequest extends AbstractRequest {
 
     private transient boolean updateTimeframeIntervalEnd;
+    private transient double chargeLoss;
 
     protected Logger getLogger() {
         return LoggerFactory.getLogger(AbstractEnergyRequest.class);
@@ -37,6 +38,18 @@ abstract public class AbstractEnergyRequest extends AbstractRequest {
 
     public void setUpdateTimeframeIntervalEnd(boolean updateTimeframeIntervalEnd) {
         this.updateTimeframeIntervalEnd = updateTimeframeIntervalEnd;
+    }
+
+    public void setChargeLoss(Double chargeLoss) {
+        this.chargeLoss = chargeLoss != null ? chargeLoss : 0.0;
+    }
+
+    public double getChargeLoss() {
+        return chargeLoss;
+    }
+
+    protected double getChargeLossFactor() {
+        return 1 + chargeLoss / 100;
     }
 
     public boolean isUpdateTimeframeIntervalEnd() {

@@ -167,6 +167,10 @@ public class ElectricVehicleHandler implements ApplianceIdConsumer, SocScriptExe
     public void initConfiguration(LocalDateTime now, Integer connectedVehicleId, Integer socCurrent) {
         logger.debug("{}: initialize ev charger configuration: connectedVehicleId={} socCurrent={}", applianceId, connectedVehicleId, socCurrent);
         this.connectedVehicleId = connectedVehicleId;
+        var vehicle = getVehicle(connectedVehicleId);
+        if(vehicle != null) {
+            this.chargeLoss = vehicle.getChargeLoss() != null ? vehicle.getChargeLoss().doubleValue() : 0.0;
+        }
         this.socValues.initial = socCurrent;
         this.socValues.current = socCurrent;
         this.socValues.retrieved = socCurrent;
@@ -372,7 +376,8 @@ public class ElectricVehicleHandler implements ApplianceIdConsumer, SocScriptExe
                     logger.debug("{}: Ignoring calculated charge loss. Limit charge loss to {}", applianceId, chargeLoss);
                 }
                 else if(chargeLossCalculated < 0) {
-                    chargeLoss = getVehicle(evId).getChargeLoss();
+                    var configuredChargeLoss = getVehicle(evId).getChargeLoss();
+                    chargeLoss = configuredChargeLoss != null ? configuredChargeLoss : 0.0;
                     logger.debug("{}: Ignoring calculated charge loss. Using vehicle default value of {}", applianceId, chargeLoss);
                 }
                 else {

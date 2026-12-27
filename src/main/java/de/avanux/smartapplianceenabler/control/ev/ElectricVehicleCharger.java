@@ -612,6 +612,7 @@ public class ElectricVehicleCharger implements VariablePowerConsumer, ApplianceL
         request.setApplianceId(applianceId);
         request.setEvId(evId);
         request.setBatteryCapacity(vehicle.getBatteryCapacity());
+        request.setChargeLoss(vehicle.getChargeLoss() != null ? vehicle.getChargeLoss().doubleValue() : 0.0);
         request.setSoc(socTarget);
         request.setSocInitial(socCurrent);
         request.setSocCurrent(socCurrent);
@@ -625,7 +626,7 @@ public class ElectricVehicleCharger implements VariablePowerConsumer, ApplianceL
             if(vehicle != null && vehicle.getMaxChargePower() != null && vehicle.getMaxChargePower() < maxChargePower) {
                 maxChargePower = vehicle.getMaxChargePower();
             }
-            chargeEnd = (chargeStart != null ? chargeStart : now).plusSeconds(calculateChargeSeconds(vehicle, request.getMax(now), maxChargePower));
+            chargeEnd = (chargeStart != null ? chargeStart : now).plusSeconds(calculateChargeSeconds(request.getMax(now), maxChargePower));
             request.setAcceptControlRecommendations(false);
         }
 
@@ -642,7 +643,6 @@ public class ElectricVehicleCharger implements VariablePowerConsumer, ApplianceL
                 int chargePower = meterMessage != null ? meterMessage.power : 0;
                 if(request.isUpdateTimeframeIntervalEnd() && chargePower > 0) {
                     int chargeSeconds = calculateChargeSeconds(
-                            this.evHandler.getConnectedVehicle(),
                             activeTimeframeInterval.getRequest().getMax(now),
                             chargePower);
                     LocalDateTime chargeEnd = now.plusSeconds(chargeSeconds);
@@ -657,10 +657,7 @@ public class ElectricVehicleCharger implements VariablePowerConsumer, ApplianceL
         }
     }
 
-    public int calculateChargeSeconds(ElectricVehicle vehicle, Integer energy, Integer chargePower) {
-        if(vehicle == null) {
-            logger.warn("{}: evId not set - using defaults", applianceId);
-        }
+    public int calculateChargeSeconds(Integer energy, Integer chargePower) {
         int chargeSeconds = Float.valueOf((float) energy / chargePower * 3600).intValue();
         logger.debug("{}: Calculated duration: {}s energy={} chargePower={}",
                 applianceId, chargeSeconds, energy, chargePower);

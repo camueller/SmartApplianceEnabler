@@ -39,6 +39,10 @@ public class EVChargerSocChangedEvent extends MqttEvent {
         this.chargeLoss = chargeLoss;
     }
 
+    public Double getChargeLoss() {
+        return chargeLoss;
+    }
+
     @Override
     public String toString() {
         return "ControlStateChangedEvent{" +
