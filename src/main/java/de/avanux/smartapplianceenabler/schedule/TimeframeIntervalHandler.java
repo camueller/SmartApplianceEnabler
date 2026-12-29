@@ -228,7 +228,12 @@ public class TimeframeIntervalHandler implements ApplianceIdConsumer {
                 .filter(timeframeInterval -> timeframeInterval.isDurationBased()
                         && timeframeInterval.getState() != TimeframeIntervalState.EXPIRED
                         && !timeframeInterval.getRequest().isEnabled())
-                .forEach(timeframeInterval -> timeframeInterval.adjustToDuration(now));
+                .findFirst()
+                .ifPresent(timeframeInterval -> {
+                    timeframeInterval.adjustToDuration(now);
+                    // same state as a freshly cloned request
+                    timeframeInterval.getRequest().setAcceptControlRecommendations(null);
+                });
         queue.forEach(timeframeInterval -> timeframeInterval.getRequest().update());
         logger.debug("{}: Current Queue{}", applianceId, queue.size() > 0 ? ":" : " is empty");
         logQueue(now);
