@@ -122,8 +122,8 @@ public class FileHandler {
         return new File(getHomeDir() + System.getProperty("file.separator") + rootElementType.getSimpleName() + ".xml");
     }
 
-    public void saveHolidays(Map<LocalDate, String> holidayWithName) {
-        File holidayFile = getHolidayFile();
+    public void saveHolidays(int year, Map<LocalDate, String> holidayWithName) {
+        File holidayFile = getHolidayFile(year);
         try {
             Writer writer = new FileWriter(holidayFile);
             for(LocalDate date : holidayWithName.keySet()) {
@@ -138,8 +138,8 @@ public class FileHandler {
         }
     }
 
-    public List<LocalDate> loadHolidays() {
-        File holidayFile = getHolidayFile();
+    public List<LocalDate> loadHolidays(int year) {
+        File holidayFile = getHolidayFile(year);
         if(holidayFile.exists()) {
             logger.debug("Using holidays file " + holidayFile.getAbsolutePath());
             List<LocalDate> holidays = new ArrayList<>();
@@ -159,12 +159,11 @@ public class FileHandler {
         return null;
     }
 
-    public boolean isHolidayFileAvailable() {
-        return getHolidayFile().exists();
+    public boolean isHolidayFileAvailable(int year) {
+        return getHolidayFile(year).exists();
     }
 
-    private File getHolidayFile() {
-        int year = LocalDate.now().getYear();
+    private File getHolidayFile(int year) {
         return new File(getHomeDir(), "Holidays-" + year + ".txt");
     }
 

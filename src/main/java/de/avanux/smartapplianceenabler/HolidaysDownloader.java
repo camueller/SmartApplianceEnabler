@@ -48,15 +48,14 @@ public class HolidaysDownloader extends Downloader {
         logger.debug("Holidays download URL set to " + this.url);
     }
 
-    private String getResolvedUrl() {
-        int year = LocalDate.now().getYear();
+    private String getResolvedUrl(int year) {
         return MessageFormat.format(url != null ? url : DEFAULT_URL, Integer.valueOf(year).toString());
     }
 
-    public Map<LocalDate, String> downloadHolidays() {
+    public Map<LocalDate, String> downloadHolidays(int year) {
         Map<LocalDate, String> holidayWithName = new LinkedHashMap<>();
         try {
-            String resolvedUrl = getResolvedUrl();
+            String resolvedUrl = getResolvedUrl(year);
             logger.debug("Will download holidays from " + resolvedUrl);
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
 

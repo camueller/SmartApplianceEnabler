@@ -702,21 +702,29 @@ public class ApplianceManager implements Runnable {
      */
     private void downloadHolidays() {
         FileHandler fileHandler = new FileHandler();
-        if(! fileHandler.isHolidayFileAvailable()) {
-            HolidaysDownloader downloader = new HolidaysDownloader();
-            String downloadUrl = appliances.getConfigurationValue(ConfigurationParam.HOLIDAYS_URL.getVal());
-            if(downloadUrl != null) {
-                downloader.setUrl(downloadUrl);
+        int currentYear = LocalDate.now().getYear();
+        List<LocalDate> holidays = new ArrayList<>();
+        // next year is needed as well since timeframe intervals are created days in advance
+        for(int year : new int[] {currentYear, currentYear + 1}) {
+            if(! fileHandler.isHolidayFileAvailable(year)) {
+                HolidaysDownloader downloader = new HolidaysDownloader();
+                String downloadUrl = appliances.getConfigurationValue(ConfigurationParam.HOLIDAYS_URL.getVal());
+                if(downloadUrl != null) {
+                    downloader.setUrl(downloadUrl);
+                }
+                Map<LocalDate, String> holidayWithName = downloader.downloadHolidays(year);
+                if(holidayWithName.isEmpty()) {
+                    continue;
+                }
+                fileHandler.saveHolidays(year, holidayWithName);
             }
-            Map<LocalDate, String> holidayWithName = downloader.downloadHolidays();
-            fileHandler.saveHolidays(holidayWithName);
+            List<LocalDate> yearHolidays = fileHandler.loadHolidays(year);
+            if(yearHolidays != null) {
+                holidays.addAll(yearHolidays);
+            }
         }
-
-        List<LocalDate> holidays = fileHandler.loadHolidays();
-        if(holidays != null) {
-            for (Appliance appliance : getAppliances()) {
-                appliance.setHolidays(holidays);
-            }
+        for (Appliance appliance : getAppliances()) {
+            appliance.setHolidays(holidays);
         }
     }
 }
